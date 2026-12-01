@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.16.0, 2026-12-01
+
+- Added the `DeliverFlowRunSignal` endpoint, `POST /flow-runs/{flowRunId}/signals/{channelName}`. It delivers a signal to an active flow run on a channel. The API returns 404 if the flow run doesn't exist and 409 if it has finished. It adds `(*Client).DeliverFlowRunSignal`, `(*Client).DeliverFlowRunSignalWithBody`, `(*ClientWithResponses).DeliverFlowRunSignalWithResponse`, `(*ClientWithResponses).DeliverFlowRunSignalWithBodyWithResponse`, `NewDeliverFlowRunSignalRequest`, `NewDeliverFlowRunSignalRequestWithBody`, `ParseDeliverFlowRunSignalResponse`, `DeliverFlowRunSignalResponse` and `DeliverFlowRunSignalResponse429Headers`.
+- Added the body types `DeliverFlowRunSignalJSONBody` and `DeliverFlowRunSignalJSONRequestBody`. The optional `Payload` field (`*json.RawMessage`) holds a JSON value up to 250 KB. Omit it or send null to deliver a signal with no value.
+- Added `DeliverFlowRunSignal` and `DeliverFlowRunSignalWithBody` to `ClientInterface`, and `DeliverFlowRunSignalWithResponse` and `DeliverFlowRunSignalWithBodyWithResponse` to `ClientWithResponsesInterface`. Code that implements these interfaces, such as a mock, must change.
+- Generated from spec version 1.0.0.
+
 ## v0.15.0, 2026-11-24
 
 - Added an optional `Deploy` field to `TriggerBuildSourceBuildJSONBody` and `TriggerBuildSourceBuildJSONRequestBody`. Its `ServiceScope` picks which linked services the build deploys to, and `ServiceIds` lists the services when the scope is `custom`.
