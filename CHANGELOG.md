@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.16.1, 2026-12-02
+
+- Added the `N400TaskRunMetricsBadRequest` type, an alias of `Error`, for 400 responses from the task run metrics endpoints.
+- `GetTaskRunsCompletedResponse.JSON400`, `GetTaskRunsQueuedResponse.JSON400` and their `GetJSON400` methods now use `N400TaskRunMetricsBadRequest`. It is an alias of `Error`, as `N400BadRequest` is, so existing callers still compile.
+- Doc comment only: `CreateSandboxJSONBody.IdleTimeoutSeconds` now documents a minimum of 60 seconds for positive values, down from 300.
+- Generated from spec version 1.0.0.
+
 ## v0.16.0, 2026-12-01
 
 - Added the `DeliverFlowRunSignal` endpoint, `POST /flow-runs/{flowRunId}/signals/{channelName}`. It delivers a signal to an active flow run on a channel. The API returns 404 if the flow run doesn't exist and 409 if it has finished. It adds `(*Client).DeliverFlowRunSignal`, `(*Client).DeliverFlowRunSignalWithBody`, `(*ClientWithResponses).DeliverFlowRunSignalWithResponse`, `(*ClientWithResponses).DeliverFlowRunSignalWithBodyWithResponse`, `NewDeliverFlowRunSignalRequest`, `NewDeliverFlowRunSignalRequestWithBody`, `ParseDeliverFlowRunSignalResponse`, `DeliverFlowRunSignalResponse` and `DeliverFlowRunSignalResponse429Headers`.

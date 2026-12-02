@@ -12469,6 +12469,9 @@ type N400SandboxGroupBadRequest = Error
 // N400SandboxSnapshotBadRequest defines model for 400SandboxSnapshotBadRequest.
 type N400SandboxSnapshotBadRequest = Error
 
+// N400TaskRunMetricsBadRequest defines model for 400TaskRunMetricsBadRequest.
+type N400TaskRunMetricsBadRequest = Error
+
 // N401Unauthorized defines model for 401Unauthorized.
 type N401Unauthorized = Error
 
@@ -15515,7 +15518,7 @@ type CreateSandboxJSONBody struct {
 	// Env The environment variables to set when creating the sandbox.
 	Env *map[string]string `json:"env,omitempty"`
 
-	// IdleTimeoutSeconds The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 300 and 86400. Defaults to 900, or to the source sandbox's idle timeout when creating a sandbox from a snapshot.
+	// IdleTimeoutSeconds The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 60 and 86400. Defaults to 900, or to the source sandbox's idle timeout when creating a sandbox from a snapshot.
 	IdleTimeoutSeconds *int `json:"idleTimeoutSeconds,omitempty"`
 
 	// Name A label for the sandbox, such as `my-agent`, up to 64 characters. Names do not have to be unique; use the sandbox ID to identify a specific sandbox. Must not start with `sbx-`.
@@ -64047,7 +64050,7 @@ type GetTaskRunsCompletedResponse struct {
 		} `json:"values"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *N400BadRequest
+	JSON400 *N400TaskRunMetricsBadRequest
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
 }
@@ -64079,7 +64082,7 @@ func (r GetTaskRunsCompletedResponse) GetJSON200() *[]struct {
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r GetTaskRunsCompletedResponse) GetJSON400() *N400BadRequest {
+func (r GetTaskRunsCompletedResponse) GetJSON400() *N400TaskRunMetricsBadRequest {
 	return r.JSON400
 }
 
@@ -64144,7 +64147,7 @@ type GetTaskRunsQueuedResponse struct {
 		} `json:"values"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *N400BadRequest
+	JSON400 *N400TaskRunMetricsBadRequest
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
 }
@@ -64176,7 +64179,7 @@ func (r GetTaskRunsQueuedResponse) GetJSON200() *[]struct {
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r GetTaskRunsQueuedResponse) GetJSON400() *N400BadRequest {
+func (r GetTaskRunsQueuedResponse) GetJSON400() *N400TaskRunMetricsBadRequest {
 	return r.JSON400
 }
 
@@ -99236,7 +99239,7 @@ func ParseGetTaskRunsCompletedResponse(rsp *http.Response) (*GetTaskRunsComplete
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest N400BadRequest
+		var dest N400TaskRunMetricsBadRequest
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -99297,7 +99300,7 @@ func ParseGetTaskRunsQueuedResponse(rsp *http.Response) (*GetTaskRunsQueuedRespo
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest N400BadRequest
+		var dest N400TaskRunMetricsBadRequest
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
