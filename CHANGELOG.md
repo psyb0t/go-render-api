@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.17.0, 2026-12-03
+
+- Added the `StopSandboxExecution` endpoint, `POST /sandboxes/{sandboxId}/execs/{execId}/stop`. It stops a running command without terminating the sandbox. It is idempotent when the command has already finished, and it can't stop file-transfer executions. It adds `(*Client).StopSandboxExecution`, `(*ClientWithResponses).StopSandboxExecutionWithResponse`, `NewStopSandboxExecutionRequest`, `ParseStopSandboxExecutionResponse`, `StopSandboxExecutionParams` (with an optional `OwnerId`), `StopSandboxExecutionResponse` and `StopSandboxExecutionResponse429Headers`.
+- Added `StopSandboxExecution` to `ClientInterface` and `StopSandboxExecutionWithResponse` to `ClientWithResponsesInterface`. Code that implements these interfaces, such as a mock, must change.
+- Added an optional `CommitId` field (`*string`) to `WorkflowVersionWithCursor.WorkflowVersion` and to the 200 response of `GetWorkflowVersion`. It holds the Git commit ID used to build the version and is omitted for image-backed versions. This changes the anonymous struct type of `WorkflowVersionWithCursor.WorkflowVersion`, `GetWorkflowVersionResponse.JSON200` and `GetJSON200`. Code that assigns them to a variable of the old struct type must change.
+- `CreateWorkflowVersionResponse` now decodes a 201 response into the new `JSON201` field and `GetJSON201` method. The status values are the new `CreateWorkflowVersion201JSONResponseBodyStatus` constants `...StatusBuildFailed`, `...StatusBuilding`, `...StatusCreated`, `...StatusReady`, `...StatusRegistering` and `...StatusRegistrationFailed`.
+- Generated from spec version 1.0.0.
+
 ## v0.16.1, 2026-12-02
 
 - Added the `N400TaskRunMetricsBadRequest` type, an alias of `Error`, for 400 responses from the task run metrics endpoints.

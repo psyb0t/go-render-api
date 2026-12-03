@@ -8856,6 +8856,36 @@ func (e UpdateWorkflow200JSONResponseBodyRegion) Valid() bool {
 	}
 }
 
+// Defines values for CreateWorkflowVersion201JSONResponseBodyStatus.
+const (
+	CreateWorkflowVersion201JSONResponseBodyStatusBuildFailed        CreateWorkflowVersion201JSONResponseBodyStatus = "build_failed"
+	CreateWorkflowVersion201JSONResponseBodyStatusBuilding           CreateWorkflowVersion201JSONResponseBodyStatus = "building"
+	CreateWorkflowVersion201JSONResponseBodyStatusCreated            CreateWorkflowVersion201JSONResponseBodyStatus = "created"
+	CreateWorkflowVersion201JSONResponseBodyStatusReady              CreateWorkflowVersion201JSONResponseBodyStatus = "ready"
+	CreateWorkflowVersion201JSONResponseBodyStatusRegistering        CreateWorkflowVersion201JSONResponseBodyStatus = "registering"
+	CreateWorkflowVersion201JSONResponseBodyStatusRegistrationFailed CreateWorkflowVersion201JSONResponseBodyStatus = "registration_failed"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkflowVersion201JSONResponseBodyStatus enum.
+func (e CreateWorkflowVersion201JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case CreateWorkflowVersion201JSONResponseBodyStatusBuildFailed:
+		return true
+	case CreateWorkflowVersion201JSONResponseBodyStatusBuilding:
+		return true
+	case CreateWorkflowVersion201JSONResponseBodyStatusCreated:
+		return true
+	case CreateWorkflowVersion201JSONResponseBodyStatusReady:
+		return true
+	case CreateWorkflowVersion201JSONResponseBodyStatusRegistering:
+		return true
+	case CreateWorkflowVersion201JSONResponseBodyStatusRegistrationFailed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetWorkflowVersion200JSONResponseBodyStatus.
 const (
 	GetWorkflowVersion200JSONResponseBodyStatusBuildFailed        GetWorkflowVersion200JSONResponseBodyStatus = "build_failed"
@@ -12294,6 +12324,8 @@ type WebhookWithCursorWebhookEventFilter string
 type WorkflowVersionWithCursor struct {
 	Cursor          Cursor `json:"cursor"`
 	WorkflowVersion struct {
+		// CommitId The full Git commit ID used to build this workflow version. Omitted for image-backed versions.
+		CommitId   *string                                        `json:"commitId,omitempty"`
 		CreatedAt  time.Time                                      `json:"createdAt"`
 		Id         string                                         `json:"id"`
 		Name       string                                         `json:"name"`
@@ -15663,6 +15695,12 @@ type RetrieveSandboxExecution200JSONResponseBodyOperation string
 // RetrieveSandboxExecution200JSONResponseBodyType defines parameters for RetrieveSandboxExecution.
 type RetrieveSandboxExecution200JSONResponseBodyType string
 
+// StopSandboxExecutionParams defines parameters for StopSandboxExecution.
+type StopSandboxExecutionParams struct {
+	// OwnerId The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.
+	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
+}
+
 // ConnectSandboxFilesParams defines parameters for ConnectSandboxFiles.
 type ConnectSandboxFilesParams struct {
 	// OwnerId The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.
@@ -16422,6 +16460,9 @@ type CreateWorkflowVersionJSONBody struct {
 	Commit     *string `json:"commit,omitempty"`
 	WorkflowId string  `json:"workflowId"`
 }
+
+// CreateWorkflowVersion201JSONResponseBodyStatus defines parameters for CreateWorkflowVersion.
+type CreateWorkflowVersion201JSONResponseBodyStatus string
 
 // GetWorkflowVersion200JSONResponseBodyStatus defines parameters for GetWorkflowVersion.
 type GetWorkflowVersion200JSONResponseBodyStatus string
@@ -23697,6 +23738,15 @@ type ClientInterface interface {
 	// Corresponds with GET /sandboxes/{sandboxId}/execs/{execId} (the `RetrieveSandboxExecution` operationId).
 	RetrieveSandboxExecution(ctx context.Context, sandboxId string, execId string, params *RetrieveSandboxExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// StopSandboxExecution Stop execution
+	//
+	// Stop a running command without terminating the sandbox. This operation is
+	// idempotent when the command has already finished. File-transfer executions
+	// cannot be stopped with this endpoint.
+	//
+	// Corresponds with POST /sandboxes/{sandboxId}/execs/{execId}/stop (the `StopSandboxExecution` operationId).
+	StopSandboxExecution(ctx context.Context, sandboxId string, execId string, params *StopSandboxExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ConnectSandboxFiles Mint a connect token for a sandbox file transfer
 	//
 	// Create a short-lived connect token for a file upload or download. Transfer the file directly to or from the URL in the response, using the token as the bearer token. The token authorizes only the specified sandbox, operation, and path. Its expiration time is returned in `expiresAt`.
@@ -29043,6 +29093,25 @@ func (c *Client) ListSandboxExecutions(ctx context.Context, sandboxId string, pa
 // Corresponds with GET /sandboxes/{sandboxId}/execs/{execId} (the `RetrieveSandboxExecution` operationId).
 func (c *Client) RetrieveSandboxExecution(ctx context.Context, sandboxId string, execId string, params *RetrieveSandboxExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetrieveSandboxExecutionRequest(c.Server, sandboxId, execId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StopSandboxExecution Stop execution
+//
+// Stop a running command without terminating the sandbox. This operation is
+// idempotent when the command has already finished. File-transfer executions
+// cannot be stopped with this endpoint.
+//
+// Corresponds with POST /sandboxes/{sandboxId}/execs/{execId}/stop (the `StopSandboxExecution` operationId).
+func (c *Client) StopSandboxExecution(ctx context.Context, sandboxId string, execId string, params *StopSandboxExecutionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStopSandboxExecutionRequest(c.Server, sandboxId, execId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -43626,6 +43695,74 @@ func NewRetrieveSandboxExecutionRequest(server string, sandboxId string, execId 
 	return req, nil
 }
 
+// NewStopSandboxExecutionRequest constructs an http.Request for the StopSandboxExecution method
+func NewStopSandboxExecutionRequest(server string, sandboxId string, execId string, params *StopSandboxExecutionParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sandboxId", sandboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "execId", execId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/sandboxes/%s/execs/%s/stop", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OwnerId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewConnectSandboxFilesRequest constructs an http.Request for the ConnectSandboxFiles method
 func NewConnectSandboxFilesRequest(server string, sandboxId string, operation string, params *ConnectSandboxFilesParams) (*http.Request, error) {
 	var err error
@@ -50454,6 +50591,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /sandboxes/{sandboxId}/execs/{execId} (the `RetrieveSandboxExecution` operationId).
 	RetrieveSandboxExecutionWithResponse(ctx context.Context, sandboxId string, execId string, params *RetrieveSandboxExecutionParams, reqEditors ...RequestEditorFn) (*RetrieveSandboxExecutionResponse, error)
+
+	// StopSandboxExecutionWithResponse Stop execution
+	//
+	// Stop a running command without terminating the sandbox. This operation is
+	// idempotent when the command has already finished. File-transfer executions
+	// cannot be stopped with this endpoint.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /sandboxes/{sandboxId}/execs/{execId}/stop (the `StopSandboxExecution` operationId).
+	StopSandboxExecutionWithResponse(ctx context.Context, sandboxId string, execId string, params *StopSandboxExecutionParams, reqEditors ...RequestEditorFn) (*StopSandboxExecutionResponse, error)
 
 	// ConnectSandboxFilesWithResponse Mint a connect token for a sandbox file transfer
 	//
@@ -73146,6 +73294,99 @@ func (r RetrieveSandboxExecutionResponse) ContentType() string {
 	return ""
 }
 
+// StopSandboxExecutionResponse429Headers the declared response headers of an HTTP 429 response for StopSandboxExecution
+type StopSandboxExecutionResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
+type StopSandboxExecutionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *N503ServiceUnavailable
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *StopSandboxExecutionResponse429Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r StopSandboxExecutionResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r StopSandboxExecutionResponse) GetJSON401() *N401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r StopSandboxExecutionResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r StopSandboxExecutionResponse) GetJSON404() *N404NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r StopSandboxExecutionResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r StopSandboxExecutionResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r StopSandboxExecutionResponse) GetJSON503() *N503ServiceUnavailable {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r StopSandboxExecutionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StopSandboxExecutionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StopSandboxExecutionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StopSandboxExecutionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ConnectSandboxFilesResponse429Headers the declared response headers of an HTTP 429 response for ConnectSandboxFiles
 type ConnectSandboxFilesResponse429Headers struct {
 	RateLimitLimit     *int
@@ -81470,6 +81711,16 @@ type CreateWorkflowVersionResponse429Headers struct {
 type CreateWorkflowVersionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		// CommitId The full Git commit ID used to build this workflow version. Omitted for image-backed versions.
+		CommitId   *string                                        `json:"commitId,omitempty"`
+		CreatedAt  time.Time                                      `json:"createdAt"`
+		Id         string                                         `json:"id"`
+		Name       string                                         `json:"name"`
+		Status     CreateWorkflowVersion201JSONResponseBodyStatus `json:"status"`
+		WorkflowId string                                         `json:"workflowId"`
+	}
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -81484,6 +81735,19 @@ type CreateWorkflowVersionResponse struct {
 	JSON503 *N503ServiceUnavailable
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *CreateWorkflowVersionResponse429Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateWorkflowVersionResponse) GetJSON201() *struct {
+	// CommitId The full Git commit ID used to build this workflow version. Omitted for image-backed versions.
+	CommitId   *string                                        `json:"commitId,omitempty"`
+	CreatedAt  time.Time                                      `json:"createdAt"`
+	Id         string                                         `json:"id"`
+	Name       string                                         `json:"name"`
+	Status     CreateWorkflowVersion201JSONResponseBodyStatus `json:"status"`
+	WorkflowId string                                         `json:"workflowId"`
+} {
+	return r.JSON201
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -81558,6 +81822,8 @@ type GetWorkflowVersionResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		// CommitId The full Git commit ID used to build this workflow version. Omitted for image-backed versions.
+		CommitId   *string                                     `json:"commitId,omitempty"`
 		CreatedAt  time.Time                                   `json:"createdAt"`
 		Id         string                                      `json:"id"`
 		Name       string                                      `json:"name"`
@@ -81582,6 +81848,8 @@ type GetWorkflowVersionResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetWorkflowVersionResponse) GetJSON200() *struct {
+	// CommitId The full Git commit ID used to build this workflow version. Omitted for image-backed versions.
+	CommitId   *string                                     `json:"commitId,omitempty"`
 	CreatedAt  time.Time                                   `json:"createdAt"`
 	Id         string                                      `json:"id"`
 	Name       string                                      `json:"name"`
@@ -85435,6 +85703,23 @@ func (c *ClientWithResponses) RetrieveSandboxExecutionWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseRetrieveSandboxExecutionResponse(rsp)
+}
+
+// StopSandboxExecutionWithResponse Stop execution
+//
+// Stop a running command without terminating the sandbox. This operation is
+// idempotent when the command has already finished. File-transfer executions
+// cannot be stopped with this endpoint.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /sandboxes/{sandboxId}/execs/{execId}/stop (the `StopSandboxExecution` operationId).
+func (c *ClientWithResponses) StopSandboxExecutionWithResponse(ctx context.Context, sandboxId string, execId string, params *StopSandboxExecutionParams, reqEditors ...RequestEditorFn) (*StopSandboxExecutionResponse, error) {
+	rsp, err := c.StopSandboxExecution(ctx, sandboxId, execId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStopSandboxExecutionResponse(rsp)
 }
 
 // ConnectSandboxFilesWithResponse Mint a connect token for a sandbox file transfer
@@ -108154,6 +108439,111 @@ func ParseRetrieveSandboxExecutionResponse(rsp *http.Response) (*RetrieveSandbox
 	return response, nil
 }
 
+// ParseStopSandboxExecutionResponse parses an HTTP response from a StopSandboxExecutionWithResponse call
+func ParseStopSandboxExecutionResponse(rsp *http.Response) (*StopSandboxExecutionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StopSandboxExecutionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest N401Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest N404NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest N503ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers StopSandboxExecutionResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseConnectSandboxFilesResponse parses an HTTP response from a ConnectSandboxFilesWithResponse call
 func ParseConnectSandboxFilesResponse(rsp *http.Response) (*ConnectSandboxFilesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -116837,8 +117227,20 @@ func ParseCreateWorkflowVersionResponse(rsp *http.Response) (*CreateWorkflowVers
 	}
 
 	switch {
-	case rsp.StatusCode == 202:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			// CommitId The full Git commit ID used to build this workflow version. Omitted for image-backed versions.
+			CommitId   *string                                        `json:"commitId,omitempty"`
+			CreatedAt  time.Time                                      `json:"createdAt"`
+			Id         string                                         `json:"id"`
+			Name       string                                         `json:"name"`
+			Status     CreateWorkflowVersion201JSONResponseBodyStatus `json:"status"`
+			WorkflowId string                                         `json:"workflowId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
@@ -116937,6 +117339,8 @@ func ParseGetWorkflowVersionResponse(rsp *http.Response) (*GetWorkflowVersionRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			// CommitId The full Git commit ID used to build this workflow version. Omitted for image-backed versions.
+			CommitId   *string                                     `json:"commitId,omitempty"`
 			CreatedAt  time.Time                                   `json:"createdAt"`
 			Id         string                                      `json:"id"`
 			Name       string                                      `json:"name"`
