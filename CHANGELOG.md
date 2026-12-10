@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.18.0, 2026-12-10
+
+- Added the `LinkServicesToBuildSource` endpoint. It adds `(*Client).LinkServicesToBuildSource`, `(*Client).LinkServicesToBuildSourceWithBody`, `(*ClientWithResponses).LinkServicesToBuildSourceWithResponse`, `NewLinkServicesToBuildSourceRequest`, `ParseLinkServicesToBuildSourceResponse`, `LinkServicesToBuildSourceJSONBody` (with `DeployServiceScope`), `LinkServicesToBuildSourceJSONRequestBody` and `LinkServicesToBuildSourceResponse`.
+- Added seven Postgres metrics endpoints: `GetPostgresDatabaseSize`, `GetPostgresLoad`, `GetPostgresReplicationSlotActive`, `GetPostgresReplicationSlotLag`, `GetPostgresReplicationSlotRetainedWal`, `GetPostgresTransactionIdExhaustion` and `GetPostgresTransactionIdExhaustionLimit`. Each has a `Client` method, a `WithResponse` method, a `New...Request` function, a `Parse...Response` function and `...Params` and `...Response` types.
+- Added the new methods to `ClientInterface` and `ClientWithResponsesInterface`. Code that implements these interfaces, such as a mock, must change.
+- Added optional `Project`, `Environment` and `Region` fields (`*string`) to `ListTaskRunsParams` to filter task runs.
+- Added the `workflow_version_ended` webhook event, with constants such as `WebhookEventWithCursorWebhookEventEventTypeWorkflowVersionEnded`, `WebhookWithCursorWebhookEventFilterWorkflowVersionEnded` and the matching create, update and retrieve webhook filter constants.
+- Added `RetrieveEvent200JSONResponseBodyDetails3` with `AsRetrieveEvent200JSONResponseBodyDetails3`, `FromRetrieveEvent200JSONResponseBodyDetails3` and `MergeRetrieveEvent200JSONResponseBodyDetails3` on `RetrieveEvent200JSONResponseBody_Details`.
+- Added the `session` value `ExecutionWithCursorExecutionOperationSession` and `RetrieveSandboxExecution200JSONResponseBodyOperationSession`, plus audit log event constants `AuditLogEventCreateSandboxCredentialEvent`, `AuditLogEventUpdateSandboxCredentialEvent`, `AuditLogEventDeleteSandboxCredentialEvent` and `AuditLogEventRestoreSandboxCredentialEvent`.
+- Generated from spec version 1.0.0.
+
 ## v0.17.0, 2026-12-03
 
 - Added the `StopSandboxExecution` endpoint, `POST /sandboxes/{sandboxId}/execs/{execId}/stop`. It stops a running command without terminating the sandbox. It is idempotent when the command has already finished, and it can't stop file-transfer executions. It adds `(*Client).StopSandboxExecution`, `(*ClientWithResponses).StopSandboxExecutionWithResponse`, `NewStopSandboxExecutionRequest`, `ParseStopSandboxExecutionResponse`, `StopSandboxExecutionParams` (with an optional `OwnerId`), `StopSandboxExecutionResponse` and `StopSandboxExecutionResponse429Headers`.

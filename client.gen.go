@@ -63,6 +63,7 @@ const (
 	AuditLogEventCreateProjectEvent                 AuditLogEvent = "CreateProjectEvent"
 	AuditLogEventCreateRedisEvent                   AuditLogEvent = "CreateRedisEvent"
 	AuditLogEventCreateSSOConnectionEvent           AuditLogEvent = "CreateSSOConnectionEvent"
+	AuditLogEventCreateSandboxCredentialEvent       AuditLogEvent = "CreateSandboxCredentialEvent"
 	AuditLogEventCreateSavedSearchEvent             AuditLogEvent = "CreateSavedSearchEvent"
 	AuditLogEventCreateServerDiskEvent              AuditLogEvent = "CreateServerDiskEvent"
 	AuditLogEventCreateServerEvent                  AuditLogEvent = "CreateServerEvent"
@@ -80,6 +81,7 @@ const (
 	AuditLogEventDeleteProjectEvent                 AuditLogEvent = "DeleteProjectEvent"
 	AuditLogEventDeleteRedisEvent                   AuditLogEvent = "DeleteRedisEvent"
 	AuditLogEventDeleteSSOConnectionEvent           AuditLogEvent = "DeleteSSOConnectionEvent"
+	AuditLogEventDeleteSandboxCredentialEvent       AuditLogEvent = "DeleteSandboxCredentialEvent"
 	AuditLogEventDeleteSavedSearchEvent             AuditLogEvent = "DeleteSavedSearchEvent"
 	AuditLogEventDeleteServerDiskEvent              AuditLogEvent = "DeleteServerDiskEvent"
 	AuditLogEventDeleteServerEvent                  AuditLogEvent = "DeleteServerEvent"
@@ -103,6 +105,7 @@ const (
 	AuditLogEventRemoveOrgMemberEvent               AuditLogEvent = "RemoveOrgMemberEvent"
 	AuditLogEventRemoveUserFromTeamEvent            AuditLogEvent = "RemoveUserFromTeamEvent"
 	AuditLogEventRestoreDiskSnapshotEvent           AuditLogEvent = "RestoreDiskSnapshotEvent"
+	AuditLogEventRestoreSandboxCredentialEvent      AuditLogEvent = "RestoreSandboxCredentialEvent"
 	AuditLogEventResumePostgresEvent                AuditLogEvent = "ResumePostgresEvent"
 	AuditLogEventResumeServiceEvent                 AuditLogEvent = "ResumeServiceEvent"
 	AuditLogEventRevokeOAuthAccessEvent             AuditLogEvent = "RevokeOAuthAccessEvent"
@@ -118,6 +121,7 @@ const (
 	AuditLogEventUpdateOrgPaymentMethodEvent        AuditLogEvent = "UpdateOrgPaymentMethodEvent"
 	AuditLogEventUpdateOtelIntegrationEvent         AuditLogEvent = "UpdateOtelIntegrationEvent"
 	AuditLogEventUpdateSSOConnectionEvent           AuditLogEvent = "UpdateSSOConnectionEvent"
+	AuditLogEventUpdateSandboxCredentialEvent       AuditLogEvent = "UpdateSandboxCredentialEvent"
 	AuditLogEventUpdateServiceBuildSourceEvent      AuditLogEvent = "UpdateServiceBuildSourceEvent"
 	AuditLogEventUpdateServiceNameEvent             AuditLogEvent = "UpdateServiceNameEvent"
 	AuditLogEventUpdateWebhookEvent                 AuditLogEvent = "UpdateWebhookEvent"
@@ -180,6 +184,8 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventCreateSSOConnectionEvent:
 		return true
+	case AuditLogEventCreateSandboxCredentialEvent:
+		return true
 	case AuditLogEventCreateSavedSearchEvent:
 		return true
 	case AuditLogEventCreateServerDiskEvent:
@@ -213,6 +219,8 @@ func (e AuditLogEvent) Valid() bool {
 	case AuditLogEventDeleteRedisEvent:
 		return true
 	case AuditLogEventDeleteSSOConnectionEvent:
+		return true
+	case AuditLogEventDeleteSandboxCredentialEvent:
 		return true
 	case AuditLogEventDeleteSavedSearchEvent:
 		return true
@@ -260,6 +268,8 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventRestoreDiskSnapshotEvent:
 		return true
+	case AuditLogEventRestoreSandboxCredentialEvent:
+		return true
 	case AuditLogEventResumePostgresEvent:
 		return true
 	case AuditLogEventResumeServiceEvent:
@@ -289,6 +299,8 @@ func (e AuditLogEvent) Valid() bool {
 	case AuditLogEventUpdateOtelIntegrationEvent:
 		return true
 	case AuditLogEventUpdateSSOConnectionEvent:
+		return true
+	case AuditLogEventUpdateSandboxCredentialEvent:
 		return true
 	case AuditLogEventUpdateServiceBuildSourceEvent:
 		return true
@@ -678,6 +690,7 @@ func (e DeployStatus) Valid() bool {
 // Defines values for ExecutionWithCursorExecutionOperation.
 const (
 	ExecutionWithCursorExecutionOperationDownload ExecutionWithCursorExecutionOperation = "download"
+	ExecutionWithCursorExecutionOperationSession  ExecutionWithCursorExecutionOperation = "session"
 	ExecutionWithCursorExecutionOperationStream   ExecutionWithCursorExecutionOperation = "stream"
 	ExecutionWithCursorExecutionOperationSync     ExecutionWithCursorExecutionOperation = "sync"
 	ExecutionWithCursorExecutionOperationUpload   ExecutionWithCursorExecutionOperation = "upload"
@@ -687,6 +700,8 @@ const (
 func (e ExecutionWithCursorExecutionOperation) Valid() bool {
 	switch e {
 	case ExecutionWithCursorExecutionOperationDownload:
+		return true
+	case ExecutionWithCursorExecutionOperationSession:
 		return true
 	case ExecutionWithCursorExecutionOperationStream:
 		return true
@@ -3170,6 +3185,7 @@ const (
 	WebhookEventWithCursorWebhookEventEventTypeServerRestarted                       WebhookEventWithCursorWebhookEventEventType = "server_restarted"
 	WebhookEventWithCursorWebhookEventEventTypeServiceResumed                        WebhookEventWithCursorWebhookEventEventType = "service_resumed"
 	WebhookEventWithCursorWebhookEventEventTypeServiceSuspended                      WebhookEventWithCursorWebhookEventEventType = "service_suspended"
+	WebhookEventWithCursorWebhookEventEventTypeWorkflowVersionEnded                  WebhookEventWithCursorWebhookEventEventType = "workflow_version_ended"
 	WebhookEventWithCursorWebhookEventEventTypeZeroDowntimeRedeployEnded             WebhookEventWithCursorWebhookEventEventType = "zero_downtime_redeploy_ended"
 	WebhookEventWithCursorWebhookEventEventTypeZeroDowntimeRedeployStarted           WebhookEventWithCursorWebhookEventEventType = "zero_downtime_redeploy_started"
 )
@@ -3309,6 +3325,8 @@ func (e WebhookEventWithCursorWebhookEventEventType) Valid() bool {
 		return true
 	case WebhookEventWithCursorWebhookEventEventTypeServiceSuspended:
 		return true
+	case WebhookEventWithCursorWebhookEventEventTypeWorkflowVersionEnded:
+		return true
 	case WebhookEventWithCursorWebhookEventEventTypeZeroDowntimeRedeployEnded:
 		return true
 	case WebhookEventWithCursorWebhookEventEventTypeZeroDowntimeRedeployStarted:
@@ -3386,6 +3404,7 @@ const (
 	WebhookWithCursorWebhookEventFilterServerRestarted                       WebhookWithCursorWebhookEventFilter = "server_restarted"
 	WebhookWithCursorWebhookEventFilterServiceResumed                        WebhookWithCursorWebhookEventFilter = "service_resumed"
 	WebhookWithCursorWebhookEventFilterServiceSuspended                      WebhookWithCursorWebhookEventFilter = "service_suspended"
+	WebhookWithCursorWebhookEventFilterWorkflowVersionEnded                  WebhookWithCursorWebhookEventFilter = "workflow_version_ended"
 	WebhookWithCursorWebhookEventFilterZeroDowntimeRedeployEnded             WebhookWithCursorWebhookEventFilter = "zero_downtime_redeploy_ended"
 	WebhookWithCursorWebhookEventFilterZeroDowntimeRedeployStarted           WebhookWithCursorWebhookEventFilter = "zero_downtime_redeploy_started"
 )
@@ -3524,6 +3543,8 @@ func (e WebhookWithCursorWebhookEventFilter) Valid() bool {
 	case WebhookWithCursorWebhookEventFilterServiceResumed:
 		return true
 	case WebhookWithCursorWebhookEventFilterServiceSuspended:
+		return true
+	case WebhookWithCursorWebhookEventFilterWorkflowVersionEnded:
 		return true
 	case WebhookWithCursorWebhookEventFilterZeroDowntimeRedeployEnded:
 		return true
@@ -4548,6 +4569,132 @@ func (e RetrieveBuildSourceBuild200JSONResponseBodyBuildRunStatus) Valid() bool 
 	}
 }
 
+// Defines values for LinkServicesToBuildSourceJSONBodyDeployServiceScope.
+const (
+	LinkServicesToBuildSourceJSONBodyDeployServiceScopeAutodeployOnly LinkServicesToBuildSourceJSONBodyDeployServiceScope = "autodeploy_only"
+	LinkServicesToBuildSourceJSONBodyDeployServiceScopeCustom         LinkServicesToBuildSourceJSONBodyDeployServiceScope = "custom"
+	LinkServicesToBuildSourceJSONBodyDeployServiceScopeNone           LinkServicesToBuildSourceJSONBodyDeployServiceScope = "none"
+)
+
+// Valid indicates whether the value is a known member of the LinkServicesToBuildSourceJSONBodyDeployServiceScope enum.
+func (e LinkServicesToBuildSourceJSONBodyDeployServiceScope) Valid() bool {
+	switch e {
+	case LinkServicesToBuildSourceJSONBodyDeployServiceScopeAutodeployOnly:
+		return true
+	case LinkServicesToBuildSourceJSONBodyDeployServiceScopeCustom:
+		return true
+	case LinkServicesToBuildSourceJSONBodyDeployServiceScopeNone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime.
+const (
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeDocker LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime = "docker"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeElixir LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime = "elixir"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeGo     LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime = "go"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeNode   LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime = "node"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimePython LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime = "python"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeRuby   LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime = "ruby"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeRust   LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime = "rust"
+)
+
+// Valid indicates whether the value is a known member of the LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime enum.
+func (e LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime) Valid() bool {
+	switch e {
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeDocker:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeElixir:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeGo:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeNode:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimePython:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeRuby:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntimeRust:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus.
+const (
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusCanceled   LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus = "canceled"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusCreated    LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus = "created"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusFailed     LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus = "failed"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusInProgress LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus = "inProgress"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusSucceeded  LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus = "succeeded"
+	LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusUnknown    LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus enum.
+func (e LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus) Valid() bool {
+	switch e {
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusCanceled:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusCreated:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusFailed:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusInProgress:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusSucceeded:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason.
+const (
+	LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReasonDeploysShutOff LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason = "deploys_shut_off"
+	LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReasonSuspended      LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason = "suspended"
+)
+
+// Valid indicates whether the value is a known member of the LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason enum.
+func (e LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason) Valid() bool {
+	switch e {
+	case LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReasonDeploysShutOff:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReasonSuspended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkServicesToBuildSource200JSONResponseBodyServicesStatus.
+const (
+	LinkServicesToBuildSource200JSONResponseBodyServicesStatusLinked                 LinkServicesToBuildSource200JSONResponseBodyServicesStatus = "linked"
+	LinkServicesToBuildSource200JSONResponseBodyServicesStatusLinkedDeployNotStarted LinkServicesToBuildSource200JSONResponseBodyServicesStatus = "linked_deploy_not_started"
+	LinkServicesToBuildSource200JSONResponseBodyServicesStatusLinkedDeployQueued     LinkServicesToBuildSource200JSONResponseBodyServicesStatus = "linked_deploy_queued"
+	LinkServicesToBuildSource200JSONResponseBodyServicesStatusNotLinked              LinkServicesToBuildSource200JSONResponseBodyServicesStatus = "not_linked"
+)
+
+// Valid indicates whether the value is a known member of the LinkServicesToBuildSource200JSONResponseBodyServicesStatus enum.
+func (e LinkServicesToBuildSource200JSONResponseBodyServicesStatus) Valid() bool {
+	switch e {
+	case LinkServicesToBuildSource200JSONResponseBodyServicesStatusLinked:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyServicesStatusLinkedDeployNotStarted:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyServicesStatusLinkedDeployQueued:
+		return true
+	case LinkServicesToBuildSource200JSONResponseBodyServicesStatusNotLinked:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RetrieveEvent200JSONResponseBodyDetails06BuildStatus.
 const (
 	RetrieveEvent200JSONResponseBodyDetails06BuildStatusCanceled  RetrieveEvent200JSONResponseBodyDetails06BuildStatus = "canceled"
@@ -4772,6 +4919,7 @@ const (
 	RetrieveEvent200JSONResponseBodyTypeServerRestarted                       RetrieveEvent200JSONResponseBodyType = "server_restarted"
 	RetrieveEvent200JSONResponseBodyTypeServiceResumed                        RetrieveEvent200JSONResponseBodyType = "service_resumed"
 	RetrieveEvent200JSONResponseBodyTypeServiceSuspended                      RetrieveEvent200JSONResponseBodyType = "service_suspended"
+	RetrieveEvent200JSONResponseBodyTypeWorkflowVersionEnded                  RetrieveEvent200JSONResponseBodyType = "workflow_version_ended"
 	RetrieveEvent200JSONResponseBodyTypeZeroDowntimeRedeployEnded             RetrieveEvent200JSONResponseBodyType = "zero_downtime_redeploy_ended"
 	RetrieveEvent200JSONResponseBodyTypeZeroDowntimeRedeployStarted           RetrieveEvent200JSONResponseBodyType = "zero_downtime_redeploy_started"
 )
@@ -4910,6 +5058,8 @@ func (e RetrieveEvent200JSONResponseBodyType) Valid() bool {
 	case RetrieveEvent200JSONResponseBodyTypeServiceResumed:
 		return true
 	case RetrieveEvent200JSONResponseBodyTypeServiceSuspended:
+		return true
+	case RetrieveEvent200JSONResponseBodyTypeWorkflowVersionEnded:
 		return true
 	case RetrieveEvent200JSONResponseBodyTypeZeroDowntimeRedeployEnded:
 		return true
@@ -6786,6 +6936,7 @@ func (e RetrieveSandbox200JSONResponseBodyStatus) Valid() bool {
 // Defines values for RetrieveSandboxExecution200JSONResponseBodyOperation.
 const (
 	RetrieveSandboxExecution200JSONResponseBodyOperationDownload RetrieveSandboxExecution200JSONResponseBodyOperation = "download"
+	RetrieveSandboxExecution200JSONResponseBodyOperationSession  RetrieveSandboxExecution200JSONResponseBodyOperation = "session"
 	RetrieveSandboxExecution200JSONResponseBodyOperationStream   RetrieveSandboxExecution200JSONResponseBodyOperation = "stream"
 	RetrieveSandboxExecution200JSONResponseBodyOperationSync     RetrieveSandboxExecution200JSONResponseBodyOperation = "sync"
 	RetrieveSandboxExecution200JSONResponseBodyOperationUpload   RetrieveSandboxExecution200JSONResponseBodyOperation = "upload"
@@ -6795,6 +6946,8 @@ const (
 func (e RetrieveSandboxExecution200JSONResponseBodyOperation) Valid() bool {
 	switch e {
 	case RetrieveSandboxExecution200JSONResponseBodyOperationDownload:
+		return true
+	case RetrieveSandboxExecution200JSONResponseBodyOperationSession:
 		return true
 	case RetrieveSandboxExecution200JSONResponseBodyOperationStream:
 		return true
@@ -7496,6 +7649,7 @@ const (
 	CreateWebhookJSONBodyEventFilterServerRestarted                       CreateWebhookJSONBodyEventFilter = "server_restarted"
 	CreateWebhookJSONBodyEventFilterServiceResumed                        CreateWebhookJSONBodyEventFilter = "service_resumed"
 	CreateWebhookJSONBodyEventFilterServiceSuspended                      CreateWebhookJSONBodyEventFilter = "service_suspended"
+	CreateWebhookJSONBodyEventFilterWorkflowVersionEnded                  CreateWebhookJSONBodyEventFilter = "workflow_version_ended"
 	CreateWebhookJSONBodyEventFilterZeroDowntimeRedeployEnded             CreateWebhookJSONBodyEventFilter = "zero_downtime_redeploy_ended"
 	CreateWebhookJSONBodyEventFilterZeroDowntimeRedeployStarted           CreateWebhookJSONBodyEventFilter = "zero_downtime_redeploy_started"
 )
@@ -7635,6 +7789,8 @@ func (e CreateWebhookJSONBodyEventFilter) Valid() bool {
 		return true
 	case CreateWebhookJSONBodyEventFilterServiceSuspended:
 		return true
+	case CreateWebhookJSONBodyEventFilterWorkflowVersionEnded:
+		return true
 	case CreateWebhookJSONBodyEventFilterZeroDowntimeRedeployEnded:
 		return true
 	case CreateWebhookJSONBodyEventFilterZeroDowntimeRedeployStarted:
@@ -7712,6 +7868,7 @@ const (
 	CreateWebhook201JSONResponseBodyEventFilterServerRestarted                       CreateWebhook201JSONResponseBodyEventFilter = "server_restarted"
 	CreateWebhook201JSONResponseBodyEventFilterServiceResumed                        CreateWebhook201JSONResponseBodyEventFilter = "service_resumed"
 	CreateWebhook201JSONResponseBodyEventFilterServiceSuspended                      CreateWebhook201JSONResponseBodyEventFilter = "service_suspended"
+	CreateWebhook201JSONResponseBodyEventFilterWorkflowVersionEnded                  CreateWebhook201JSONResponseBodyEventFilter = "workflow_version_ended"
 	CreateWebhook201JSONResponseBodyEventFilterZeroDowntimeRedeployEnded             CreateWebhook201JSONResponseBodyEventFilter = "zero_downtime_redeploy_ended"
 	CreateWebhook201JSONResponseBodyEventFilterZeroDowntimeRedeployStarted           CreateWebhook201JSONResponseBodyEventFilter = "zero_downtime_redeploy_started"
 )
@@ -7851,6 +8008,8 @@ func (e CreateWebhook201JSONResponseBodyEventFilter) Valid() bool {
 		return true
 	case CreateWebhook201JSONResponseBodyEventFilterServiceSuspended:
 		return true
+	case CreateWebhook201JSONResponseBodyEventFilterWorkflowVersionEnded:
+		return true
 	case CreateWebhook201JSONResponseBodyEventFilterZeroDowntimeRedeployEnded:
 		return true
 	case CreateWebhook201JSONResponseBodyEventFilterZeroDowntimeRedeployStarted:
@@ -7928,6 +8087,7 @@ const (
 	RetrieveWebhook200JSONResponseBodyEventFilterServerRestarted                       RetrieveWebhook200JSONResponseBodyEventFilter = "server_restarted"
 	RetrieveWebhook200JSONResponseBodyEventFilterServiceResumed                        RetrieveWebhook200JSONResponseBodyEventFilter = "service_resumed"
 	RetrieveWebhook200JSONResponseBodyEventFilterServiceSuspended                      RetrieveWebhook200JSONResponseBodyEventFilter = "service_suspended"
+	RetrieveWebhook200JSONResponseBodyEventFilterWorkflowVersionEnded                  RetrieveWebhook200JSONResponseBodyEventFilter = "workflow_version_ended"
 	RetrieveWebhook200JSONResponseBodyEventFilterZeroDowntimeRedeployEnded             RetrieveWebhook200JSONResponseBodyEventFilter = "zero_downtime_redeploy_ended"
 	RetrieveWebhook200JSONResponseBodyEventFilterZeroDowntimeRedeployStarted           RetrieveWebhook200JSONResponseBodyEventFilter = "zero_downtime_redeploy_started"
 )
@@ -8067,6 +8227,8 @@ func (e RetrieveWebhook200JSONResponseBodyEventFilter) Valid() bool {
 		return true
 	case RetrieveWebhook200JSONResponseBodyEventFilterServiceSuspended:
 		return true
+	case RetrieveWebhook200JSONResponseBodyEventFilterWorkflowVersionEnded:
+		return true
 	case RetrieveWebhook200JSONResponseBodyEventFilterZeroDowntimeRedeployEnded:
 		return true
 	case RetrieveWebhook200JSONResponseBodyEventFilterZeroDowntimeRedeployStarted:
@@ -8144,6 +8306,7 @@ const (
 	UpdateWebhookJSONBodyEventFilterServerRestarted                       UpdateWebhookJSONBodyEventFilter = "server_restarted"
 	UpdateWebhookJSONBodyEventFilterServiceResumed                        UpdateWebhookJSONBodyEventFilter = "service_resumed"
 	UpdateWebhookJSONBodyEventFilterServiceSuspended                      UpdateWebhookJSONBodyEventFilter = "service_suspended"
+	UpdateWebhookJSONBodyEventFilterWorkflowVersionEnded                  UpdateWebhookJSONBodyEventFilter = "workflow_version_ended"
 	UpdateWebhookJSONBodyEventFilterZeroDowntimeRedeployEnded             UpdateWebhookJSONBodyEventFilter = "zero_downtime_redeploy_ended"
 	UpdateWebhookJSONBodyEventFilterZeroDowntimeRedeployStarted           UpdateWebhookJSONBodyEventFilter = "zero_downtime_redeploy_started"
 )
@@ -8283,6 +8446,8 @@ func (e UpdateWebhookJSONBodyEventFilter) Valid() bool {
 		return true
 	case UpdateWebhookJSONBodyEventFilterServiceSuspended:
 		return true
+	case UpdateWebhookJSONBodyEventFilterWorkflowVersionEnded:
+		return true
 	case UpdateWebhookJSONBodyEventFilterZeroDowntimeRedeployEnded:
 		return true
 	case UpdateWebhookJSONBodyEventFilterZeroDowntimeRedeployStarted:
@@ -8360,6 +8525,7 @@ const (
 	UpdateWebhook200JSONResponseBodyEventFilterServerRestarted                       UpdateWebhook200JSONResponseBodyEventFilter = "server_restarted"
 	UpdateWebhook200JSONResponseBodyEventFilterServiceResumed                        UpdateWebhook200JSONResponseBodyEventFilter = "service_resumed"
 	UpdateWebhook200JSONResponseBodyEventFilterServiceSuspended                      UpdateWebhook200JSONResponseBodyEventFilter = "service_suspended"
+	UpdateWebhook200JSONResponseBodyEventFilterWorkflowVersionEnded                  UpdateWebhook200JSONResponseBodyEventFilter = "workflow_version_ended"
 	UpdateWebhook200JSONResponseBodyEventFilterZeroDowntimeRedeployEnded             UpdateWebhook200JSONResponseBodyEventFilter = "zero_downtime_redeploy_ended"
 	UpdateWebhook200JSONResponseBodyEventFilterZeroDowntimeRedeployStarted           UpdateWebhook200JSONResponseBodyEventFilter = "zero_downtime_redeploy_started"
 )
@@ -8498,6 +8664,8 @@ func (e UpdateWebhook200JSONResponseBodyEventFilter) Valid() bool {
 	case UpdateWebhook200JSONResponseBodyEventFilterServiceResumed:
 		return true
 	case UpdateWebhook200JSONResponseBodyEventFilterServiceSuspended:
+		return true
+	case UpdateWebhook200JSONResponseBodyEventFilterWorkflowVersionEnded:
 		return true
 	case UpdateWebhook200JSONResponseBodyEventFilterZeroDowntimeRedeployEnded:
 		return true
@@ -12919,6 +13087,39 @@ type AddOrUpdateBuildSourceSecretFileJSONBody struct {
 	Content *string `json:"content,omitempty"`
 }
 
+// LinkServicesToBuildSourceJSONBody defines parameters for LinkServicesToBuildSource.
+type LinkServicesToBuildSourceJSONBody struct {
+	Deploy *struct {
+		// ServiceIds IDs of the linked services to deploy to. Required when `serviceScope` is `custom`, and not allowed with the other scopes. You must be authorized to trigger a deploy for each service that you include in this list.
+		ServiceIds *[]string `json:"serviceIds,omitempty"`
+
+		// ServiceScope Which linked services the build deploys to:
+		//
+		// - `autodeploy_only`: every linked service with autodeploy on, including services set to deploy after CI checks pass. Services with autodeploy off do not get a deploy.
+		// - `none`: no services. The build runs and deploys nothing.
+		// - `custom`: the linked services in `serviceIds`, regardless of their autodeploy setting.
+		ServiceScope LinkServicesToBuildSourceJSONBodyDeployServiceScope `json:"serviceScope"`
+	} `json:"deploy,omitempty"`
+
+	// ServiceIds IDs of the services to link. You must be authorized to update each service.
+	ServiceIds []string `json:"serviceIds"`
+}
+
+// LinkServicesToBuildSourceJSONBodyDeployServiceScope defines parameters for LinkServicesToBuildSource.
+type LinkServicesToBuildSourceJSONBodyDeployServiceScope string
+
+// LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime defines parameters for LinkServicesToBuildSource.
+type LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime string
+
+// LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus defines parameters for LinkServicesToBuildSource.
+type LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus string
+
+// LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason defines parameters for LinkServicesToBuildSource.
+type LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason string
+
+// LinkServicesToBuildSource200JSONResponseBodyServicesStatus defines parameters for LinkServicesToBuildSource.
+type LinkServicesToBuildSource200JSONResponseBodyServicesStatus string
+
 // ListDedicatedIpsParams defines parameters for ListDedicatedIps.
 type ListDedicatedIpsParams struct {
 	// OwnerId The ID of the workspace to list dedicated IP sets for.
@@ -13859,6 +14060,12 @@ type RetrieveEvent200JSONResponseBodyDetails21 struct {
 
 // RetrieveEvent200JSONResponseBodyDetails22 defines parameters for RetrieveEvent.
 type RetrieveEvent200JSONResponseBodyDetails22 = map[string]interface{}
+
+// RetrieveEvent200JSONResponseBodyDetails3 defines parameters for RetrieveEvent.
+type RetrieveEvent200JSONResponseBodyDetails3 struct {
+	Status            string `json:"status"`
+	WorkflowVersionId string `json:"workflowVersionId"`
+}
 
 // RetrieveEvent200JSONResponseBody_Details defines parameters for RetrieveEvent.
 type RetrieveEvent200JSONResponseBody_Details struct {
@@ -14908,6 +15115,111 @@ type GetMemoryTargetParams struct {
 
 	// Region The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region
 	Region *string `form:"region,omitempty" json:"region,omitempty"`
+}
+
+// GetPostgresDatabaseSizeParams defines parameters for GetPostgresDatabaseSize.
+type GetPostgresDatabaseSizeParams struct {
+	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
+	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
+
+	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
+	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
+
+	// ResolutionSeconds The resolution of the returned data
+	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
+
+	// Resource Postgres ID to query. When multiple resource query params are provided, they are ORed together
+	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
+}
+
+// GetPostgresLoadParams defines parameters for GetPostgresLoad.
+type GetPostgresLoadParams struct {
+	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
+	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
+
+	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
+	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
+
+	// ResolutionSeconds The resolution of the returned data
+	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
+
+	// Resource Postgres ID to query. When multiple resource query params are provided, they are ORed together
+	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
+}
+
+// GetPostgresReplicationSlotActiveParams defines parameters for GetPostgresReplicationSlotActive.
+type GetPostgresReplicationSlotActiveParams struct {
+	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
+	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
+
+	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
+	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
+
+	// ResolutionSeconds The resolution of the returned data
+	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
+
+	// Resource Postgres ID to query. When multiple resource query params are provided, they are ORed together
+	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
+}
+
+// GetPostgresReplicationSlotLagParams defines parameters for GetPostgresReplicationSlotLag.
+type GetPostgresReplicationSlotLagParams struct {
+	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
+	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
+
+	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
+	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
+
+	// ResolutionSeconds The resolution of the returned data
+	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
+
+	// Resource Postgres ID to query. When multiple resource query params are provided, they are ORed together
+	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
+}
+
+// GetPostgresReplicationSlotRetainedWalParams defines parameters for GetPostgresReplicationSlotRetainedWal.
+type GetPostgresReplicationSlotRetainedWalParams struct {
+	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
+	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
+
+	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
+	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
+
+	// ResolutionSeconds The resolution of the returned data
+	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
+
+	// Resource Postgres ID to query. When multiple resource query params are provided, they are ORed together
+	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
+}
+
+// GetPostgresTransactionIdExhaustionParams defines parameters for GetPostgresTransactionIdExhaustion.
+type GetPostgresTransactionIdExhaustionParams struct {
+	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
+	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
+
+	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
+	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
+
+	// ResolutionSeconds The resolution of the returned data
+	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
+
+	// Resource Postgres ID to query. When multiple resource query params are provided, they are ORed together
+	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
+}
+
+// GetPostgresTransactionIdExhaustionLimitParams defines parameters for GetPostgresTransactionIdExhaustionLimit.
+type GetPostgresTransactionIdExhaustionLimitParams struct {
+	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
+	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
+
+	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
+	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
+
+	// ResolutionSeconds The resolution of the returned data
+	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
+
+	// Resource Postgres ID to query. When multiple resource query params are provided, they are ORed together
+	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
 }
 
 // GetReplicationLagParams defines parameters for GetReplicationLag.
@@ -16147,6 +16459,15 @@ type ListTaskRunsParams struct {
 
 	// WorkflowId An array of workflow IDs
 	WorkflowId *[]string `form:"workflowId,omitempty" json:"workflowId,omitempty"`
+
+	// Project The ID of a project. Returns only task runs from workflows in this project.
+	Project *string `form:"project,omitempty" json:"project,omitempty"`
+
+	// Environment The ID of an environment. Returns only task runs from workflows in this environment.
+	Environment *string `form:"environment,omitempty" json:"environment,omitempty"`
+
+	// Region The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region
+	Region *string `form:"region,omitempty" json:"region,omitempty"`
 }
 
 // CreateTaskJSONBody defines parameters for CreateTask.
@@ -16493,6 +16814,9 @@ type UpdateSecretFilesForBuildSourceJSONRequestBody = UpdateSecretFilesForBuildS
 
 // AddOrUpdateBuildSourceSecretFileJSONRequestBody defines body for AddOrUpdateBuildSourceSecretFile for application/json ContentType.
 type AddOrUpdateBuildSourceSecretFileJSONRequestBody AddOrUpdateBuildSourceSecretFileJSONBody
+
+// LinkServicesToBuildSourceJSONRequestBody defines body for LinkServicesToBuildSource for application/json ContentType.
+type LinkServicesToBuildSourceJSONRequestBody LinkServicesToBuildSourceJSONBody
 
 // CreateDedicatedIpJSONRequestBody defines body for CreateDedicatedIp for application/json ContentType.
 type CreateDedicatedIpJSONRequestBody = DedicatedIPPOST
@@ -20893,6 +21217,32 @@ func (t *RetrieveEvent200JSONResponseBody_Details) MergeRetrieveEvent200JSONResp
 	return err
 }
 
+// AsRetrieveEvent200JSONResponseBodyDetails3 returns the union data inside the RetrieveEvent200JSONResponseBody_Details as a RetrieveEvent200JSONResponseBodyDetails3
+func (t RetrieveEvent200JSONResponseBody_Details) AsRetrieveEvent200JSONResponseBodyDetails3() (RetrieveEvent200JSONResponseBodyDetails3, error) {
+	var body RetrieveEvent200JSONResponseBodyDetails3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRetrieveEvent200JSONResponseBodyDetails3 overwrites any union data inside the RetrieveEvent200JSONResponseBody_Details as the provided RetrieveEvent200JSONResponseBodyDetails3
+func (t *RetrieveEvent200JSONResponseBody_Details) FromRetrieveEvent200JSONResponseBodyDetails3(v RetrieveEvent200JSONResponseBodyDetails3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRetrieveEvent200JSONResponseBodyDetails3 performs a merge with any union data inside the RetrieveEvent200JSONResponseBody_Details, using the provided RetrieveEvent200JSONResponseBodyDetails3
+func (t *RetrieveEvent200JSONResponseBody_Details) MergeRetrieveEvent200JSONResponseBodyDetails3(v RetrieveEvent200JSONResponseBodyDetails3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t RetrieveEvent200JSONResponseBody_Details) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -22026,6 +22376,48 @@ type ClientInterface interface {
 	// Corresponds with PUT /build-sources/{buildSourceId}/secret-files/{envVarKey} (the `AddOrUpdateBuildSourceSecretFile` operationId).
 	AddOrUpdateBuildSourceSecretFile(ctx context.Context, buildSourceId string, envVarKey string, body AddOrUpdateBuildSourceSecretFileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// LinkServicesToBuildSourceWithBody Link services
+	//
+	// Link services to a build source. Each service links on its own: a
+	// service that fails to link doesn't stop the others, and its entry in
+	// `services` says why. Nothing links when the build source would pass
+	// 150 linked services, or when `deploy` is invalid.
+	//
+	// By default, each newly linked service with autodeploy enabled deploys.
+	// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+	// which of them deploy (`custom`), regardless of their autodeploy
+	// setting. With `custom`, `deploy.serviceIds` must also be in
+	// `serviceIds`.
+	//
+	// The services that deploy share one build. If the build source has an
+	// up-to-date build, they deploy it instead of starting a new one.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+	LinkServicesToBuildSourceWithBody(ctx context.Context, buildSourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// LinkServicesToBuildSource Link services
+	//
+	// Link services to a build source. Each service links on its own: a
+	// service that fails to link doesn't stop the others, and its entry in
+	// `services` says why. Nothing links when the build source would pass
+	// 150 linked services, or when `deploy` is invalid.
+	//
+	// By default, each newly linked service with autodeploy enabled deploys.
+	// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+	// which of them deploy (`custom`), regardless of their autodeploy
+	// setting. With `custom`, `deploy.serviceIds` must also be in
+	// `serviceIds`.
+	//
+	// The services that deploy share one build. If the build source has an
+	// up-to-date build, they deploy it instead of starting a new one.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+	LinkServicesToBuildSource(ctx context.Context, buildSourceId string, body LinkServicesToBuildSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CancelCronJobRun Cancel running cron job
 	//
 	// Cancel a currently running cron job.
@@ -22906,9 +23298,128 @@ type ClientInterface interface {
 	// Corresponds with GET /metrics/memory-target (the `GetMemoryTarget` operationId).
 	GetMemoryTarget(ctx context.Context, params *GetMemoryTargetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetPostgresDatabaseSize Get database size
+	//
+	// Get the on-disk size of each database in a Postgres instance, in
+	// `bytes`. Returns one time series per database, labeled `resource`
+	// (the Postgres ID) and `databaseName`. The `postgres`, `template0`
+	// and `template1` databases are not included.
+	//
+	// Compare the total with disk usage (`/metrics/disk-usage`) to see how
+	// much of the disk holds table and index data, as opposed to
+	// write-ahead log and other files.
+	//
+	// Corresponds with GET /metrics/postgres-database-size (the `GetPostgresDatabaseSize` operationId).
+	GetPostgresDatabaseSize(ctx context.Context, params *GetPostgresDatabaseSizeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPostgresLoad Get Postgres load
+	//
+	// Get the average number of active sessions on a Postgres database over
+	// each step, by what each session was waiting on. A session that is
+	// running and not waiting counts as `CPU`. Load well above the
+	// database's CPU count means sessions are queuing, and load concentrated
+	// in one wait event, such as `Lock` or `IO`, shows where they wait.
+	//
+	// Returns one time series per wait event, labeled `waitEventType` and
+	// `waitEvent` with Postgres's wait event names (for example `Lock` and
+	// `relation`, or `IO` and `DataFileRead`), in `unitless`. Sessions in
+	// all of the instance's databases are added together. An idle database
+	// returns no series. For a high availability database, only the primary
+	// is counted; pass a read replica's ID to get that replica's load.
+	// Query one Postgres ID at a time.
+	//
+	// Corresponds with GET /metrics/postgres-load (the `GetPostgresLoad` operationId).
+	GetPostgresLoad(ctx context.Context, params *GetPostgresLoadParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPostgresReplicationSlotActive Get logical replication slot activity
+	//
+	// Get whether a client is connected to each logical replication slot
+	// of one Postgres database: `1` while connected, `0` otherwise. A slot
+	// that stays at `0` still keeps write-ahead log on disk; compare it
+	// with `/metrics/postgres-replication-slot-retained-wal`, which has no
+	// values for a slot Postgres has invalidated.
+	//
+	// Returns one time series per slot, labeled `slotName`, in `unitless`.
+	// Temporary slots that Postgres creates to copy tables for a new
+	// subscription are not included. Query one Postgres ID at a time.
+	//
+	// Corresponds with GET /metrics/postgres-replication-slot-active (the `GetPostgresReplicationSlotActive` operationId).
+	GetPostgresReplicationSlotActive(ctx context.Context, params *GetPostgresReplicationSlotActiveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPostgresReplicationSlotLag Get logical replication slot lag
+	//
+	// Get the bytes of write-ahead log (WAL) that each logical replication
+	// slot's client has not yet confirmed, for one Postgres database. A
+	// growing value means the client (for example, a change data capture
+	// tool) is falling behind or disconnected. Postgres keeps the WAL a slot
+	// still needs on disk, so a lagging slot grows disk usage.
+	//
+	// A slot that Postgres has invalidated, for example after it kept more
+	// WAL than Postgres allows, keeps reporting lag but holds no disk, and
+	// its client cannot resume from it. Such a slot has no values in
+	// `/metrics/postgres-replication-slot-retained-wal`.
+	//
+	// Returns one time series per slot, labeled `slotName`, in `bytes`.
+	// Temporary slots that Postgres creates to copy tables for a new
+	// subscription are not included. Query one Postgres ID at a time.
+	//
+	// Corresponds with GET /metrics/postgres-replication-slot-lag (the `GetPostgresReplicationSlotLag` operationId).
+	GetPostgresReplicationSlotLag(ctx context.Context, params *GetPostgresReplicationSlotLagParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPostgresReplicationSlotRetainedWal Get logical replication slot retained WAL
+	//
+	// Get the bytes of write-ahead log (WAL) each logical replication slot
+	// keeps on disk, for one Postgres database. Postgres cannot remove WAL
+	// that a slot still needs, so a slot whose client is disconnected or
+	// falling behind grows this value and the database's disk usage with
+	// it.
+	//
+	// A slot that Postgres has invalidated, for example after it kept more
+	// WAL than Postgres allows, has no values here: it holds no disk, and
+	// its client cannot resume from it.
+	//
+	// Returns one time series per slot, labeled `slotName`, in `bytes`.
+	// Temporary slots that Postgres creates to copy tables for a new
+	// subscription are not included. Query one Postgres ID at a time.
+	//
+	// Corresponds with GET /metrics/postgres-replication-slot-retained-wal (the `GetPostgresReplicationSlotRetainedWal` operationId).
+	GetPostgresReplicationSlotRetainedWal(ctx context.Context, params *GetPostgresReplicationSlotRetainedWalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPostgresTransactionIdExhaustion Get transaction ID exhaustion
+	//
+	// Get the age of the oldest unfrozen transaction ID in a Postgres
+	// instance, as a whole-number percentage of 2 billion transaction IDs.
+	// Postgres stops accepting writes at about 107, shortly before
+	// transaction ID wraparound. Vacuum freezes old rows to bring the value
+	// back down.
+	//
+	// Returns one time series with no labels, in `unitless` percent, for
+	// the database with the oldest unfrozen transaction ID. Query one
+	// Postgres ID at a time.
+	//
+	// Corresponds with GET /metrics/postgres-transaction-id-exhaustion (the `GetPostgresTransactionIdExhaustion` operationId).
+	GetPostgresTransactionIdExhaustion(ctx context.Context, params *GetPostgresTransactionIdExhaustionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPostgresTransactionIdExhaustionLimit Get transaction ID exhaustion limit
+	//
+	// Get the transaction ID exhaustion percentage at which Postgres forces
+	// an autovacuum to prevent wraparound (`autovacuum_freeze_max_age`), on
+	// the same scale as `/metrics/postgres-transaction-id-exhaustion`.
+	// Exhaustion that stays above this limit means vacuum is not keeping
+	// up.
+	//
+	// Returns one time series with no labels, in `unitless` percent.
+	// Query one Postgres ID at a time.
+	//
+	// Corresponds with GET /metrics/postgres-transaction-id-exhaustion-limit (the `GetPostgresTransactionIdExhaustionLimit` operationId).
+	GetPostgresTransactionIdExhaustionLimit(ctx context.Context, params *GetPostgresTransactionIdExhaustionLimitParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetReplicationLag Get replica lag
 	//
-	// Get seconds of replica lag of a Postgres replica.
+	// Get the seconds each read replica of a Postgres database is behind
+	// its primary. Pass the primary's ID. Returns one time series per read
+	// replica, labeled `host` with the replica's ID. High availability
+	// standbys are not included.
 	//
 	// Corresponds with GET /metrics/replication-lag (the `GetReplicationLag` operationId).
 	GetReplicationLag(ctx context.Context, params *GetReplicationLagParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -23759,6 +24270,7 @@ type ClientInterface interface {
 	// ConnectSandboxRun Create a connect token for a sandbox run
 	//
 	// Create a short-lived connect token for a command run in this sandbox. Send the command to the URL in the response, using the token as the bearer token. The token authorizes only the requested operation.
+	// A `session` opens a WebSocket at `uri`, using the `wss` scheme, with the `render.sandbox-exec.v1` subprotocol. While the connection is open, the caller can write to the command's stdin, close stdin, and send it signals. If the connection closes, the command keeps running, as other runs do: its later output is dropped and its stdin closes immediately. Send it a signal before closing, or stop the execution, to end it. A sandbox that started before sessions were available answers the upgrade with 501; recreate it to use sessions.
 	//
 	// Corresponds with POST /sandboxes/{sandboxId}/runs/{operation}/token (the `ConnectSandboxRun` operationId).
 	ConnectSandboxRun(ctx context.Context, sandboxId string, operation string, params *ConnectSandboxRunParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -24423,6 +24935,8 @@ type ClientInterface interface {
 	// ListTaskRuns List task runs
 	//
 	// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.
+	//
+	// `project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing.
 	//
 	// Corresponds with GET /task-runs (the `ListTaskRuns` operationId).
 	ListTaskRuns(ctx context.Context, params *ListTaskRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -25351,6 +25865,68 @@ func (c *Client) AddOrUpdateBuildSourceSecretFileWithBody(ctx context.Context, b
 // Corresponds with PUT /build-sources/{buildSourceId}/secret-files/{envVarKey} (the `AddOrUpdateBuildSourceSecretFile` operationId).
 func (c *Client) AddOrUpdateBuildSourceSecretFile(ctx context.Context, buildSourceId string, envVarKey string, body AddOrUpdateBuildSourceSecretFileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddOrUpdateBuildSourceSecretFileRequest(c.Server, buildSourceId, envVarKey, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// LinkServicesToBuildSourceWithBody Link services
+//
+// Link services to a build source. Each service links on its own: a
+// service that fails to link doesn't stop the others, and its entry in
+// `services` says why. Nothing links when the build source would pass
+// 150 linked services, or when `deploy` is invalid.
+//
+// By default, each newly linked service with autodeploy enabled deploys.
+// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+// which of them deploy (`custom`), regardless of their autodeploy
+// setting. With `custom`, `deploy.serviceIds` must also be in
+// `serviceIds`.
+//
+// The services that deploy share one build. If the build source has an
+// up-to-date build, they deploy it instead of starting a new one.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+func (c *Client) LinkServicesToBuildSourceWithBody(ctx context.Context, buildSourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLinkServicesToBuildSourceRequestWithBody(c.Server, buildSourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// LinkServicesToBuildSource Link services
+//
+// Link services to a build source. Each service links on its own: a
+// service that fails to link doesn't stop the others, and its entry in
+// `services` says why. Nothing links when the build source would pass
+// 150 linked services, or when `deploy` is invalid.
+//
+// By default, each newly linked service with autodeploy enabled deploys.
+// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+// which of them deploy (`custom`), regardless of their autodeploy
+// setting. With `custom`, `deploy.serviceIds` must also be in
+// `serviceIds`.
+//
+// The services that deploy share one build. If the build source has an
+// up-to-date build, they deploy it instead of starting a new one.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+func (c *Client) LinkServicesToBuildSource(ctx context.Context, buildSourceId string, body LinkServicesToBuildSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLinkServicesToBuildSourceRequest(c.Server, buildSourceId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -27311,9 +27887,198 @@ func (c *Client) GetMemoryTarget(ctx context.Context, params *GetMemoryTargetPar
 	return c.Client.Do(req)
 }
 
+// GetPostgresDatabaseSize Get database size
+//
+// Get the on-disk size of each database in a Postgres instance, in
+// `bytes`. Returns one time series per database, labeled `resource`
+// (the Postgres ID) and `databaseName`. The `postgres`, `template0`
+// and `template1` databases are not included.
+//
+// Compare the total with disk usage (`/metrics/disk-usage`) to see how
+// much of the disk holds table and index data, as opposed to
+// write-ahead log and other files.
+//
+// Corresponds with GET /metrics/postgres-database-size (the `GetPostgresDatabaseSize` operationId).
+func (c *Client) GetPostgresDatabaseSize(ctx context.Context, params *GetPostgresDatabaseSizeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPostgresDatabaseSizeRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPostgresLoad Get Postgres load
+//
+// Get the average number of active sessions on a Postgres database over
+// each step, by what each session was waiting on. A session that is
+// running and not waiting counts as `CPU`. Load well above the
+// database's CPU count means sessions are queuing, and load concentrated
+// in one wait event, such as `Lock` or `IO`, shows where they wait.
+//
+// Returns one time series per wait event, labeled `waitEventType` and
+// `waitEvent` with Postgres's wait event names (for example `Lock` and
+// `relation`, or `IO` and `DataFileRead`), in `unitless`. Sessions in
+// all of the instance's databases are added together. An idle database
+// returns no series. For a high availability database, only the primary
+// is counted; pass a read replica's ID to get that replica's load.
+// Query one Postgres ID at a time.
+//
+// Corresponds with GET /metrics/postgres-load (the `GetPostgresLoad` operationId).
+func (c *Client) GetPostgresLoad(ctx context.Context, params *GetPostgresLoadParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPostgresLoadRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPostgresReplicationSlotActive Get logical replication slot activity
+//
+// Get whether a client is connected to each logical replication slot
+// of one Postgres database: `1` while connected, `0` otherwise. A slot
+// that stays at `0` still keeps write-ahead log on disk; compare it
+// with `/metrics/postgres-replication-slot-retained-wal`, which has no
+// values for a slot Postgres has invalidated.
+//
+// Returns one time series per slot, labeled `slotName`, in `unitless`.
+// Temporary slots that Postgres creates to copy tables for a new
+// subscription are not included. Query one Postgres ID at a time.
+//
+// Corresponds with GET /metrics/postgres-replication-slot-active (the `GetPostgresReplicationSlotActive` operationId).
+func (c *Client) GetPostgresReplicationSlotActive(ctx context.Context, params *GetPostgresReplicationSlotActiveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPostgresReplicationSlotActiveRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPostgresReplicationSlotLag Get logical replication slot lag
+//
+// Get the bytes of write-ahead log (WAL) that each logical replication
+// slot's client has not yet confirmed, for one Postgres database. A
+// growing value means the client (for example, a change data capture
+// tool) is falling behind or disconnected. Postgres keeps the WAL a slot
+// still needs on disk, so a lagging slot grows disk usage.
+//
+// A slot that Postgres has invalidated, for example after it kept more
+// WAL than Postgres allows, keeps reporting lag but holds no disk, and
+// its client cannot resume from it. Such a slot has no values in
+// `/metrics/postgres-replication-slot-retained-wal`.
+//
+// Returns one time series per slot, labeled `slotName`, in `bytes`.
+// Temporary slots that Postgres creates to copy tables for a new
+// subscription are not included. Query one Postgres ID at a time.
+//
+// Corresponds with GET /metrics/postgres-replication-slot-lag (the `GetPostgresReplicationSlotLag` operationId).
+func (c *Client) GetPostgresReplicationSlotLag(ctx context.Context, params *GetPostgresReplicationSlotLagParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPostgresReplicationSlotLagRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPostgresReplicationSlotRetainedWal Get logical replication slot retained WAL
+//
+// Get the bytes of write-ahead log (WAL) each logical replication slot
+// keeps on disk, for one Postgres database. Postgres cannot remove WAL
+// that a slot still needs, so a slot whose client is disconnected or
+// falling behind grows this value and the database's disk usage with
+// it.
+//
+// A slot that Postgres has invalidated, for example after it kept more
+// WAL than Postgres allows, has no values here: it holds no disk, and
+// its client cannot resume from it.
+//
+// Returns one time series per slot, labeled `slotName`, in `bytes`.
+// Temporary slots that Postgres creates to copy tables for a new
+// subscription are not included. Query one Postgres ID at a time.
+//
+// Corresponds with GET /metrics/postgres-replication-slot-retained-wal (the `GetPostgresReplicationSlotRetainedWal` operationId).
+func (c *Client) GetPostgresReplicationSlotRetainedWal(ctx context.Context, params *GetPostgresReplicationSlotRetainedWalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPostgresReplicationSlotRetainedWalRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPostgresTransactionIdExhaustion Get transaction ID exhaustion
+//
+// Get the age of the oldest unfrozen transaction ID in a Postgres
+// instance, as a whole-number percentage of 2 billion transaction IDs.
+// Postgres stops accepting writes at about 107, shortly before
+// transaction ID wraparound. Vacuum freezes old rows to bring the value
+// back down.
+//
+// Returns one time series with no labels, in `unitless` percent, for
+// the database with the oldest unfrozen transaction ID. Query one
+// Postgres ID at a time.
+//
+// Corresponds with GET /metrics/postgres-transaction-id-exhaustion (the `GetPostgresTransactionIdExhaustion` operationId).
+func (c *Client) GetPostgresTransactionIdExhaustion(ctx context.Context, params *GetPostgresTransactionIdExhaustionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPostgresTransactionIdExhaustionRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPostgresTransactionIdExhaustionLimit Get transaction ID exhaustion limit
+//
+// Get the transaction ID exhaustion percentage at which Postgres forces
+// an autovacuum to prevent wraparound (`autovacuum_freeze_max_age`), on
+// the same scale as `/metrics/postgres-transaction-id-exhaustion`.
+// Exhaustion that stays above this limit means vacuum is not keeping
+// up.
+//
+// Returns one time series with no labels, in `unitless` percent.
+// Query one Postgres ID at a time.
+//
+// Corresponds with GET /metrics/postgres-transaction-id-exhaustion-limit (the `GetPostgresTransactionIdExhaustionLimit` operationId).
+func (c *Client) GetPostgresTransactionIdExhaustionLimit(ctx context.Context, params *GetPostgresTransactionIdExhaustionLimitParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPostgresTransactionIdExhaustionLimitRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetReplicationLag Get replica lag
 //
-// Get seconds of replica lag of a Postgres replica.
+// Get the seconds each read replica of a Postgres database is behind
+// its primary. Pass the primary's ID. Returns one time series per read
+// replica, labeled `host` with the replica's ID. High availability
+// standbys are not included.
 //
 // Corresponds with GET /metrics/replication-lag (the `GetReplicationLag` operationId).
 func (c *Client) GetReplicationLag(ctx context.Context, params *GetReplicationLagParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -29144,6 +29909,7 @@ func (c *Client) ConnectSandboxFiles(ctx context.Context, sandboxId string, oper
 // ConnectSandboxRun Create a connect token for a sandbox run
 //
 // Create a short-lived connect token for a command run in this sandbox. Send the command to the URL in the response, using the token as the bearer token. The token authorizes only the requested operation.
+// A `session` opens a WebSocket at `uri`, using the `wss` scheme, with the `render.sandbox-exec.v1` subprotocol. While the connection is open, the caller can write to the command's stdin, close stdin, and send it signals. If the connection closes, the command keeps running, as other runs do: its later output is dropped and its stdin closes immediately. Send it a signal before closing, or stop the execution, to end it. A sandbox that started before sessions were available answers the upgrade with 501; recreate it to use sessions.
 //
 // Corresponds with POST /sandboxes/{sandboxId}/runs/{operation}/token (the `ConnectSandboxRun` operationId).
 func (c *Client) ConnectSandboxRun(ctx context.Context, sandboxId string, operation string, params *ConnectSandboxRunParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -30528,6 +31294,8 @@ func (c *Client) SuspendService(ctx context.Context, serviceId ServiceIdParam, r
 // ListTaskRuns List task runs
 //
 // List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.
+//
+// `project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing.
 //
 // Corresponds with GET /task-runs (the `ListTaskRuns` operationId).
 func (c *Client) ListTaskRuns(ctx context.Context, params *ListTaskRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -32396,6 +33164,53 @@ func NewAddOrUpdateBuildSourceSecretFileRequestWithBody(server string, buildSour
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewLinkServicesToBuildSourceRequest calls the generic LinkServicesToBuildSource builder with application/json body
+func NewLinkServicesToBuildSourceRequest(server string, buildSourceId string, body LinkServicesToBuildSourceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewLinkServicesToBuildSourceRequestWithBody(server, buildSourceId, "application/json", bodyReader)
+}
+
+// NewLinkServicesToBuildSourceRequestWithBody constructs an http.Request for the LinkServicesToBuildSource method, with any body, and a specified content type
+func NewLinkServicesToBuildSourceRequestWithBody(server string, buildSourceId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "buildSourceId", buildSourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/build-sources/%s/services", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -39334,6 +40149,636 @@ func NewGetMemoryTargetRequest(server string, params *GetMemoryTargetParams) (*h
 		if params.Region != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "region", *params.Region, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPostgresDatabaseSizeRequest constructs an http.Request for the GetPostgresDatabaseSize method
+func NewGetPostgresDatabaseSizeRequest(server string, params *GetPostgresDatabaseSizeParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/metrics/postgres-database-size")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResolutionSeconds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resource != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPostgresLoadRequest constructs an http.Request for the GetPostgresLoad method
+func NewGetPostgresLoadRequest(server string, params *GetPostgresLoadParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/metrics/postgres-load")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResolutionSeconds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resource != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPostgresReplicationSlotActiveRequest constructs an http.Request for the GetPostgresReplicationSlotActive method
+func NewGetPostgresReplicationSlotActiveRequest(server string, params *GetPostgresReplicationSlotActiveParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/metrics/postgres-replication-slot-active")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResolutionSeconds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resource != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPostgresReplicationSlotLagRequest constructs an http.Request for the GetPostgresReplicationSlotLag method
+func NewGetPostgresReplicationSlotLagRequest(server string, params *GetPostgresReplicationSlotLagParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/metrics/postgres-replication-slot-lag")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResolutionSeconds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resource != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPostgresReplicationSlotRetainedWalRequest constructs an http.Request for the GetPostgresReplicationSlotRetainedWal method
+func NewGetPostgresReplicationSlotRetainedWalRequest(server string, params *GetPostgresReplicationSlotRetainedWalParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/metrics/postgres-replication-slot-retained-wal")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResolutionSeconds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resource != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPostgresTransactionIdExhaustionRequest constructs an http.Request for the GetPostgresTransactionIdExhaustion method
+func NewGetPostgresTransactionIdExhaustionRequest(server string, params *GetPostgresTransactionIdExhaustionParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/metrics/postgres-transaction-id-exhaustion")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResolutionSeconds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resource != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPostgresTransactionIdExhaustionLimitRequest constructs an http.Request for the GetPostgresTransactionIdExhaustionLimit method
+func NewGetPostgresTransactionIdExhaustionLimitRequest(server string, params *GetPostgresTransactionIdExhaustionLimitParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/metrics/postgres-transaction-id-exhaustion-limit")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.StartTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndTime != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResolutionSeconds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resource != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -47046,6 +48491,42 @@ func NewListTaskRunsRequest(server string, params *ListTaskRunsParams) (*http.Re
 
 		}
 
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Environment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environment", *params.Environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Region != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "region", *params.Region, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -48632,6 +50113,48 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /build-sources/{buildSourceId}/secret-files/{envVarKey} (the `AddOrUpdateBuildSourceSecretFile` operationId).
 	AddOrUpdateBuildSourceSecretFileWithResponse(ctx context.Context, buildSourceId string, envVarKey string, body AddOrUpdateBuildSourceSecretFileJSONRequestBody, reqEditors ...RequestEditorFn) (*AddOrUpdateBuildSourceSecretFileResponse, error)
 
+	// LinkServicesToBuildSourceWithBodyWithResponse Link services
+	//
+	// Link services to a build source. Each service links on its own: a
+	// service that fails to link doesn't stop the others, and its entry in
+	// `services` says why. Nothing links when the build source would pass
+	// 150 linked services, or when `deploy` is invalid.
+	//
+	// By default, each newly linked service with autodeploy enabled deploys.
+	// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+	// which of them deploy (`custom`), regardless of their autodeploy
+	// setting. With `custom`, `deploy.serviceIds` must also be in
+	// `serviceIds`.
+	//
+	// The services that deploy share one build. If the build source has an
+	// up-to-date build, they deploy it instead of starting a new one.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+	LinkServicesToBuildSourceWithBodyWithResponse(ctx context.Context, buildSourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkServicesToBuildSourceResponse, error)
+
+	// LinkServicesToBuildSourceWithResponse Link services
+	//
+	// Link services to a build source. Each service links on its own: a
+	// service that fails to link doesn't stop the others, and its entry in
+	// `services` says why. Nothing links when the build source would pass
+	// 150 linked services, or when `deploy` is invalid.
+	//
+	// By default, each newly linked service with autodeploy enabled deploys.
+	// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+	// which of them deploy (`custom`), regardless of their autodeploy
+	// setting. With `custom`, `deploy.serviceIds` must also be in
+	// `serviceIds`.
+	//
+	// The services that deploy share one build. If the build source has an
+	// up-to-date build, they deploy it instead of starting a new one.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+	LinkServicesToBuildSourceWithResponse(ctx context.Context, buildSourceId string, body LinkServicesToBuildSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkServicesToBuildSourceResponse, error)
+
 	// CancelCronJobRunWithResponse Cancel running cron job
 	//
 	// Cancel a currently running cron job.
@@ -49646,9 +51169,142 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /metrics/memory-target (the `GetMemoryTarget` operationId).
 	GetMemoryTargetWithResponse(ctx context.Context, params *GetMemoryTargetParams, reqEditors ...RequestEditorFn) (*GetMemoryTargetResponse, error)
 
+	// GetPostgresDatabaseSizeWithResponse Get database size
+	//
+	// Get the on-disk size of each database in a Postgres instance, in
+	// `bytes`. Returns one time series per database, labeled `resource`
+	// (the Postgres ID) and `databaseName`. The `postgres`, `template0`
+	// and `template1` databases are not included.
+	//
+	// Compare the total with disk usage (`/metrics/disk-usage`) to see how
+	// much of the disk holds table and index data, as opposed to
+	// write-ahead log and other files.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/postgres-database-size (the `GetPostgresDatabaseSize` operationId).
+	GetPostgresDatabaseSizeWithResponse(ctx context.Context, params *GetPostgresDatabaseSizeParams, reqEditors ...RequestEditorFn) (*GetPostgresDatabaseSizeResponse, error)
+
+	// GetPostgresLoadWithResponse Get Postgres load
+	//
+	// Get the average number of active sessions on a Postgres database over
+	// each step, by what each session was waiting on. A session that is
+	// running and not waiting counts as `CPU`. Load well above the
+	// database's CPU count means sessions are queuing, and load concentrated
+	// in one wait event, such as `Lock` or `IO`, shows where they wait.
+	//
+	// Returns one time series per wait event, labeled `waitEventType` and
+	// `waitEvent` with Postgres's wait event names (for example `Lock` and
+	// `relation`, or `IO` and `DataFileRead`), in `unitless`. Sessions in
+	// all of the instance's databases are added together. An idle database
+	// returns no series. For a high availability database, only the primary
+	// is counted; pass a read replica's ID to get that replica's load.
+	// Query one Postgres ID at a time.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/postgres-load (the `GetPostgresLoad` operationId).
+	GetPostgresLoadWithResponse(ctx context.Context, params *GetPostgresLoadParams, reqEditors ...RequestEditorFn) (*GetPostgresLoadResponse, error)
+
+	// GetPostgresReplicationSlotActiveWithResponse Get logical replication slot activity
+	//
+	// Get whether a client is connected to each logical replication slot
+	// of one Postgres database: `1` while connected, `0` otherwise. A slot
+	// that stays at `0` still keeps write-ahead log on disk; compare it
+	// with `/metrics/postgres-replication-slot-retained-wal`, which has no
+	// values for a slot Postgres has invalidated.
+	//
+	// Returns one time series per slot, labeled `slotName`, in `unitless`.
+	// Temporary slots that Postgres creates to copy tables for a new
+	// subscription are not included. Query one Postgres ID at a time.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/postgres-replication-slot-active (the `GetPostgresReplicationSlotActive` operationId).
+	GetPostgresReplicationSlotActiveWithResponse(ctx context.Context, params *GetPostgresReplicationSlotActiveParams, reqEditors ...RequestEditorFn) (*GetPostgresReplicationSlotActiveResponse, error)
+
+	// GetPostgresReplicationSlotLagWithResponse Get logical replication slot lag
+	//
+	// Get the bytes of write-ahead log (WAL) that each logical replication
+	// slot's client has not yet confirmed, for one Postgres database. A
+	// growing value means the client (for example, a change data capture
+	// tool) is falling behind or disconnected. Postgres keeps the WAL a slot
+	// still needs on disk, so a lagging slot grows disk usage.
+	//
+	// A slot that Postgres has invalidated, for example after it kept more
+	// WAL than Postgres allows, keeps reporting lag but holds no disk, and
+	// its client cannot resume from it. Such a slot has no values in
+	// `/metrics/postgres-replication-slot-retained-wal`.
+	//
+	// Returns one time series per slot, labeled `slotName`, in `bytes`.
+	// Temporary slots that Postgres creates to copy tables for a new
+	// subscription are not included. Query one Postgres ID at a time.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/postgres-replication-slot-lag (the `GetPostgresReplicationSlotLag` operationId).
+	GetPostgresReplicationSlotLagWithResponse(ctx context.Context, params *GetPostgresReplicationSlotLagParams, reqEditors ...RequestEditorFn) (*GetPostgresReplicationSlotLagResponse, error)
+
+	// GetPostgresReplicationSlotRetainedWalWithResponse Get logical replication slot retained WAL
+	//
+	// Get the bytes of write-ahead log (WAL) each logical replication slot
+	// keeps on disk, for one Postgres database. Postgres cannot remove WAL
+	// that a slot still needs, so a slot whose client is disconnected or
+	// falling behind grows this value and the database's disk usage with
+	// it.
+	//
+	// A slot that Postgres has invalidated, for example after it kept more
+	// WAL than Postgres allows, has no values here: it holds no disk, and
+	// its client cannot resume from it.
+	//
+	// Returns one time series per slot, labeled `slotName`, in `bytes`.
+	// Temporary slots that Postgres creates to copy tables for a new
+	// subscription are not included. Query one Postgres ID at a time.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/postgres-replication-slot-retained-wal (the `GetPostgresReplicationSlotRetainedWal` operationId).
+	GetPostgresReplicationSlotRetainedWalWithResponse(ctx context.Context, params *GetPostgresReplicationSlotRetainedWalParams, reqEditors ...RequestEditorFn) (*GetPostgresReplicationSlotRetainedWalResponse, error)
+
+	// GetPostgresTransactionIdExhaustionWithResponse Get transaction ID exhaustion
+	//
+	// Get the age of the oldest unfrozen transaction ID in a Postgres
+	// instance, as a whole-number percentage of 2 billion transaction IDs.
+	// Postgres stops accepting writes at about 107, shortly before
+	// transaction ID wraparound. Vacuum freezes old rows to bring the value
+	// back down.
+	//
+	// Returns one time series with no labels, in `unitless` percent, for
+	// the database with the oldest unfrozen transaction ID. Query one
+	// Postgres ID at a time.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/postgres-transaction-id-exhaustion (the `GetPostgresTransactionIdExhaustion` operationId).
+	GetPostgresTransactionIdExhaustionWithResponse(ctx context.Context, params *GetPostgresTransactionIdExhaustionParams, reqEditors ...RequestEditorFn) (*GetPostgresTransactionIdExhaustionResponse, error)
+
+	// GetPostgresTransactionIdExhaustionLimitWithResponse Get transaction ID exhaustion limit
+	//
+	// Get the transaction ID exhaustion percentage at which Postgres forces
+	// an autovacuum to prevent wraparound (`autovacuum_freeze_max_age`), on
+	// the same scale as `/metrics/postgres-transaction-id-exhaustion`.
+	// Exhaustion that stays above this limit means vacuum is not keeping
+	// up.
+	//
+	// Returns one time series with no labels, in `unitless` percent.
+	// Query one Postgres ID at a time.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/postgres-transaction-id-exhaustion-limit (the `GetPostgresTransactionIdExhaustionLimit` operationId).
+	GetPostgresTransactionIdExhaustionLimitWithResponse(ctx context.Context, params *GetPostgresTransactionIdExhaustionLimitParams, reqEditors ...RequestEditorFn) (*GetPostgresTransactionIdExhaustionLimitResponse, error)
+
 	// GetReplicationLagWithResponse Get replica lag
 	//
-	// Get seconds of replica lag of a Postgres replica.
+	// Get the seconds each read replica of a Postgres database is behind
+	// its primary. Pass the primary's ID. Returns one time series per read
+	// replica, labeled `host` with the replica's ID. High availability
+	// standbys are not included.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -50617,6 +52273,7 @@ type ClientWithResponsesInterface interface {
 	// ConnectSandboxRunWithResponse Create a connect token for a sandbox run
 	//
 	// Create a short-lived connect token for a command run in this sandbox. Send the command to the URL in the response, using the token as the bearer token. The token authorizes only the requested operation.
+	// A `session` opens a WebSocket at `uri`, using the `wss` scheme, with the `render.sandbox-exec.v1` subprotocol. While the connection is open, the caller can write to the command's stdin, close stdin, and send it signals. If the connection closes, the command keeps running, as other runs do: its later output is dropped and its stdin closes immediately. Send it a signal before closing, or stop the execution, to end it. A sandbox that started before sessions were available answers the upgrade with 501; recreate it to use sessions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -51347,6 +53004,8 @@ type ClientWithResponsesInterface interface {
 	// ListTaskRunsWithResponse List task runs
 	//
 	// List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.
+	//
+	// `project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55022,6 +56681,206 @@ func (r AddOrUpdateBuildSourceSecretFileResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AddOrUpdateBuildSourceSecretFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// LinkServicesToBuildSourceResponse429Headers the declared response headers of an HTTP 429 response for LinkServicesToBuildSource
+type LinkServicesToBuildSourceResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
+type LinkServicesToBuildSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Build The build the deploys use, which may be an up-to-date build that was reused. Absent when no deploy started, or the build source is image-based.
+		Build *struct {
+			AssetsDeletedAt *time.Time `json:"assetsDeletedAt,omitempty"`
+
+			// BuildRun The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`.
+			BuildRun *struct {
+				BuildFinishedAt *time.Time                                                        `json:"buildFinishedAt,omitempty"`
+				BuildStartedAt  *time.Time                                                        `json:"buildStartedAt,omitempty"`
+				CommitId        *string                                                           `json:"commitId,omitempty"`
+				CommitUrl       *string                                                           `json:"commitUrl,omitempty"`
+				Id              string                                                            `json:"id"`
+				Runtime         *LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime `json:"runtime,omitempty"`
+				Status          *LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus  `json:"status,omitempty"`
+			} `json:"buildRun,omitempty"`
+			BuildSourceId string    `json:"buildSourceId"`
+			CreatedAt     time.Time `json:"createdAt"`
+			Id            string    `json:"id"`
+
+			// Image Present when the build source is currently image-based. Mutually exclusive with `buildRun`.
+			Image *struct {
+				SHA                  *string `json:"SHA,omitempty"`
+				ImageUrl             *string `json:"imageUrl,omitempty"`
+				ImageVersionId       *string `json:"imageVersionId,omitempty"`
+				Ref                  *string `json:"ref,omitempty"`
+				RegistryCredentialId *string `json:"registryCredentialId,omitempty"`
+			} `json:"image,omitempty"`
+			UpdatedAt time.Time `json:"updatedAt"`
+		} `json:"build,omitempty"`
+
+		// Services One entry per requested service, in request order. A repeated ID has one entry.
+		Services []struct {
+			// DeployId The deploy the link started. Absent when it started none, or when `status` is `linked_deploy_queued`.
+			DeployId *string `json:"deployId,omitempty"`
+
+			// DeploySkippedReason Why Render skipped the deploy of a service that was to deploy. `status` is then `linked_deploy_not_started`. Absent otherwise.
+			DeploySkippedReason *LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason `json:"deploySkippedReason,omitempty"`
+
+			// Error Why the service is `not_linked`, or why its deploy didn't start. Absent when `linked` or `linked_deploy_queued`.
+			Error     *string `json:"error,omitempty"`
+			ServiceId string  `json:"serviceId"`
+
+			// Status What happened to the service:
+			//
+			// - `linked`: the service is linked. `deployId` is set when the link started a deploy.
+			// - `linked_deploy_queued`: the service is linked, and its deploy waits in the service's queue behind one in progress. `deployId` is absent.
+			// - `linked_deploy_not_started`: the service is linked, but the deploy it was to get didn't start. `error` says why, and `deploySkippedReason` is set when Render skipped the deploy, such as for a suspended service.
+			// - `not_linked`: the service isn't linked. `error` says why.
+			Status LinkServicesToBuildSource200JSONResponseBodyServicesStatus `json:"status"`
+		} `json:"services"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *N503ServiceUnavailable
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *LinkServicesToBuildSourceResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON200() *struct {
+	// Build The build the deploys use, which may be an up-to-date build that was reused. Absent when no deploy started, or the build source is image-based.
+	Build *struct {
+		AssetsDeletedAt *time.Time `json:"assetsDeletedAt,omitempty"`
+
+		// BuildRun The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`.
+		BuildRun *struct {
+			BuildFinishedAt *time.Time                                                        `json:"buildFinishedAt,omitempty"`
+			BuildStartedAt  *time.Time                                                        `json:"buildStartedAt,omitempty"`
+			CommitId        *string                                                           `json:"commitId,omitempty"`
+			CommitUrl       *string                                                           `json:"commitUrl,omitempty"`
+			Id              string                                                            `json:"id"`
+			Runtime         *LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime `json:"runtime,omitempty"`
+			Status          *LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus  `json:"status,omitempty"`
+		} `json:"buildRun,omitempty"`
+		BuildSourceId string    `json:"buildSourceId"`
+		CreatedAt     time.Time `json:"createdAt"`
+		Id            string    `json:"id"`
+
+		// Image Present when the build source is currently image-based. Mutually exclusive with `buildRun`.
+		Image *struct {
+			SHA                  *string `json:"SHA,omitempty"`
+			ImageUrl             *string `json:"imageUrl,omitempty"`
+			ImageVersionId       *string `json:"imageVersionId,omitempty"`
+			Ref                  *string `json:"ref,omitempty"`
+			RegistryCredentialId *string `json:"registryCredentialId,omitempty"`
+		} `json:"image,omitempty"`
+		UpdatedAt time.Time `json:"updatedAt"`
+	} `json:"build,omitempty"`
+
+	// Services One entry per requested service, in request order. A repeated ID has one entry.
+	Services []struct {
+		// DeployId The deploy the link started. Absent when it started none, or when `status` is `linked_deploy_queued`.
+		DeployId *string `json:"deployId,omitempty"`
+
+		// DeploySkippedReason Why Render skipped the deploy of a service that was to deploy. `status` is then `linked_deploy_not_started`. Absent otherwise.
+		DeploySkippedReason *LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason `json:"deploySkippedReason,omitempty"`
+
+		// Error Why the service is `not_linked`, or why its deploy didn't start. Absent when `linked` or `linked_deploy_queued`.
+		Error     *string `json:"error,omitempty"`
+		ServiceId string  `json:"serviceId"`
+
+		// Status What happened to the service:
+		//
+		// - `linked`: the service is linked. `deployId` is set when the link started a deploy.
+		// - `linked_deploy_queued`: the service is linked, and its deploy waits in the service's queue behind one in progress. `deployId` is absent.
+		// - `linked_deploy_not_started`: the service is linked, but the deploy it was to get didn't start. `error` says why, and `deploySkippedReason` is set when Render skipped the deploy, such as for a suspended service.
+		// - `not_linked`: the service isn't linked. `error` says why.
+		Status LinkServicesToBuildSource200JSONResponseBodyServicesStatus `json:"status"`
+	} `json:"services"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON401() *N401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON404() *N404NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r LinkServicesToBuildSourceResponse) GetJSON503() *N503ServiceUnavailable {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r LinkServicesToBuildSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r LinkServicesToBuildSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LinkServicesToBuildSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r LinkServicesToBuildSourceResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -64061,6 +65920,685 @@ func (r GetMemoryTargetResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMemoryTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPostgresDatabaseSizeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
+
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
+
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPostgresDatabaseSizeResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
+
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
+
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPostgresDatabaseSizeResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPostgresDatabaseSizeResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPostgresDatabaseSizeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPostgresDatabaseSizeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPostgresDatabaseSizeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPostgresDatabaseSizeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPostgresLoadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
+
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
+
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPostgresLoadResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
+
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
+
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPostgresLoadResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPostgresLoadResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPostgresLoadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPostgresLoadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPostgresLoadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPostgresLoadResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPostgresReplicationSlotActiveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
+
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
+
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPostgresReplicationSlotActiveResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
+
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
+
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPostgresReplicationSlotActiveResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPostgresReplicationSlotActiveResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPostgresReplicationSlotActiveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPostgresReplicationSlotActiveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPostgresReplicationSlotActiveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPostgresReplicationSlotActiveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPostgresReplicationSlotLagResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
+
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
+
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPostgresReplicationSlotLagResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
+
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
+
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPostgresReplicationSlotLagResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPostgresReplicationSlotLagResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPostgresReplicationSlotLagResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPostgresReplicationSlotLagResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPostgresReplicationSlotLagResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPostgresReplicationSlotLagResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPostgresReplicationSlotRetainedWalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
+
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
+
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPostgresReplicationSlotRetainedWalResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
+
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
+
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPostgresReplicationSlotRetainedWalResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPostgresReplicationSlotRetainedWalResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPostgresReplicationSlotRetainedWalResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPostgresReplicationSlotRetainedWalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPostgresReplicationSlotRetainedWalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPostgresReplicationSlotRetainedWalResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPostgresTransactionIdExhaustionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
+
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
+
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPostgresTransactionIdExhaustionResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
+
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
+
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPostgresTransactionIdExhaustionResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPostgresTransactionIdExhaustionResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPostgresTransactionIdExhaustionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPostgresTransactionIdExhaustionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPostgresTransactionIdExhaustionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPostgresTransactionIdExhaustionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPostgresTransactionIdExhaustionLimitResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
+
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
+
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPostgresTransactionIdExhaustionLimitResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
+
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
+
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPostgresTransactionIdExhaustionLimitResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPostgresTransactionIdExhaustionLimitResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPostgresTransactionIdExhaustionLimitResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPostgresTransactionIdExhaustionLimitResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPostgresTransactionIdExhaustionLimitResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPostgresTransactionIdExhaustionLimitResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -73410,7 +75948,7 @@ type ConnectSandboxFilesResponse struct {
 		// Example: 2026-07-10T12:00:00Z
 		ExpiresAt time.Time `json:"expiresAt"`
 
-		// Method The HTTP method to use when sending the request to `uri`.
+		// Method The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`.
 		//
 		// Example: POST
 		Method string `json:"method"`
@@ -73455,7 +75993,7 @@ func (r ConnectSandboxFilesResponse) GetJSON201() *struct {
 	// Example: 2026-07-10T12:00:00Z
 	ExpiresAt time.Time `json:"expiresAt"`
 
-	// Method The HTTP method to use when sending the request to `uri`.
+	// Method The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`.
 	//
 	// Example: POST
 	Method string `json:"method"`
@@ -73563,7 +76101,7 @@ type ConnectSandboxRunResponse struct {
 		// Example: 2026-07-10T12:00:00Z
 		ExpiresAt time.Time `json:"expiresAt"`
 
-		// Method The HTTP method to use when sending the request to `uri`.
+		// Method The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`.
 		//
 		// Example: POST
 		Method string `json:"method"`
@@ -73608,7 +76146,7 @@ func (r ConnectSandboxRunResponse) GetJSON201() *struct {
 	// Example: 2026-07-10T12:00:00Z
 	ExpiresAt time.Time `json:"expiresAt"`
 
-	// Method The HTTP method to use when sending the request to `uri`.
+	// Method The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`.
 	//
 	// Example: POST
 	Method string `json:"method"`
@@ -79457,7 +81995,7 @@ type ListTaskRunsResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]TaskRunWithCursor
 	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *N400BadRequest
+	JSON400 *Error
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -79480,7 +82018,7 @@ func (r ListTaskRunsResponse) GetJSON200() *[]TaskRunWithCursor {
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r ListTaskRunsResponse) GetJSON400() *N400BadRequest {
+func (r ListTaskRunsResponse) GetJSON400() *Error {
 	return r.JSON400
 }
 
@@ -82523,6 +85061,60 @@ func (c *ClientWithResponses) AddOrUpdateBuildSourceSecretFileWithResponse(ctx c
 	return ParseAddOrUpdateBuildSourceSecretFileResponse(rsp)
 }
 
+// LinkServicesToBuildSourceWithBodyWithResponse Link services
+//
+// Link services to a build source. Each service links on its own: a
+// service that fails to link doesn't stop the others, and its entry in
+// `services` says why. Nothing links when the build source would pass
+// 150 linked services, or when `deploy` is invalid.
+//
+// By default, each newly linked service with autodeploy enabled deploys.
+// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+// which of them deploy (`custom`), regardless of their autodeploy
+// setting. With `custom`, `deploy.serviceIds` must also be in
+// `serviceIds`.
+//
+// The services that deploy share one build. If the build source has an
+// up-to-date build, they deploy it instead of starting a new one.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+func (c *ClientWithResponses) LinkServicesToBuildSourceWithBodyWithResponse(ctx context.Context, buildSourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkServicesToBuildSourceResponse, error) {
+	rsp, err := c.LinkServicesToBuildSourceWithBody(ctx, buildSourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLinkServicesToBuildSourceResponse(rsp)
+}
+
+// LinkServicesToBuildSourceWithResponse Link services
+//
+// Link services to a build source. Each service links on its own: a
+// service that fails to link doesn't stop the others, and its entry in
+// `services` says why. Nothing links when the build source would pass
+// 150 linked services, or when `deploy` is invalid.
+//
+// By default, each newly linked service with autodeploy enabled deploys.
+// Use `deploy.serviceScope` to deploy none of them (`none`), or to choose
+// which of them deploy (`custom`), regardless of their autodeploy
+// setting. With `custom`, `deploy.serviceIds` must also be in
+// `serviceIds`.
+//
+// The services that deploy share one build. If the build source has an
+// up-to-date build, they deploy it instead of starting a new one.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /build-sources/{buildSourceId}/services (the `LinkServicesToBuildSource` operationId).
+func (c *ClientWithResponses) LinkServicesToBuildSourceWithResponse(ctx context.Context, buildSourceId string, body LinkServicesToBuildSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkServicesToBuildSourceResponse, error) {
+	rsp, err := c.LinkServicesToBuildSource(ctx, buildSourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLinkServicesToBuildSourceResponse(rsp)
+}
+
 // CancelCronJobRunWithResponse Cancel running cron job
 //
 // Cancel a currently running cron job.
@@ -84179,9 +86771,184 @@ func (c *ClientWithResponses) GetMemoryTargetWithResponse(ctx context.Context, p
 	return ParseGetMemoryTargetResponse(rsp)
 }
 
+// GetPostgresDatabaseSizeWithResponse Get database size
+//
+// Get the on-disk size of each database in a Postgres instance, in
+// `bytes`. Returns one time series per database, labeled `resource`
+// (the Postgres ID) and `databaseName`. The `postgres`, `template0`
+// and `template1` databases are not included.
+//
+// Compare the total with disk usage (`/metrics/disk-usage`) to see how
+// much of the disk holds table and index data, as opposed to
+// write-ahead log and other files.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/postgres-database-size (the `GetPostgresDatabaseSize` operationId).
+func (c *ClientWithResponses) GetPostgresDatabaseSizeWithResponse(ctx context.Context, params *GetPostgresDatabaseSizeParams, reqEditors ...RequestEditorFn) (*GetPostgresDatabaseSizeResponse, error) {
+	rsp, err := c.GetPostgresDatabaseSize(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPostgresDatabaseSizeResponse(rsp)
+}
+
+// GetPostgresLoadWithResponse Get Postgres load
+//
+// Get the average number of active sessions on a Postgres database over
+// each step, by what each session was waiting on. A session that is
+// running and not waiting counts as `CPU`. Load well above the
+// database's CPU count means sessions are queuing, and load concentrated
+// in one wait event, such as `Lock` or `IO`, shows where they wait.
+//
+// Returns one time series per wait event, labeled `waitEventType` and
+// `waitEvent` with Postgres's wait event names (for example `Lock` and
+// `relation`, or `IO` and `DataFileRead`), in `unitless`. Sessions in
+// all of the instance's databases are added together. An idle database
+// returns no series. For a high availability database, only the primary
+// is counted; pass a read replica's ID to get that replica's load.
+// Query one Postgres ID at a time.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/postgres-load (the `GetPostgresLoad` operationId).
+func (c *ClientWithResponses) GetPostgresLoadWithResponse(ctx context.Context, params *GetPostgresLoadParams, reqEditors ...RequestEditorFn) (*GetPostgresLoadResponse, error) {
+	rsp, err := c.GetPostgresLoad(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPostgresLoadResponse(rsp)
+}
+
+// GetPostgresReplicationSlotActiveWithResponse Get logical replication slot activity
+//
+// Get whether a client is connected to each logical replication slot
+// of one Postgres database: `1` while connected, `0` otherwise. A slot
+// that stays at `0` still keeps write-ahead log on disk; compare it
+// with `/metrics/postgres-replication-slot-retained-wal`, which has no
+// values for a slot Postgres has invalidated.
+//
+// Returns one time series per slot, labeled `slotName`, in `unitless`.
+// Temporary slots that Postgres creates to copy tables for a new
+// subscription are not included. Query one Postgres ID at a time.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/postgres-replication-slot-active (the `GetPostgresReplicationSlotActive` operationId).
+func (c *ClientWithResponses) GetPostgresReplicationSlotActiveWithResponse(ctx context.Context, params *GetPostgresReplicationSlotActiveParams, reqEditors ...RequestEditorFn) (*GetPostgresReplicationSlotActiveResponse, error) {
+	rsp, err := c.GetPostgresReplicationSlotActive(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPostgresReplicationSlotActiveResponse(rsp)
+}
+
+// GetPostgresReplicationSlotLagWithResponse Get logical replication slot lag
+//
+// Get the bytes of write-ahead log (WAL) that each logical replication
+// slot's client has not yet confirmed, for one Postgres database. A
+// growing value means the client (for example, a change data capture
+// tool) is falling behind or disconnected. Postgres keeps the WAL a slot
+// still needs on disk, so a lagging slot grows disk usage.
+//
+// A slot that Postgres has invalidated, for example after it kept more
+// WAL than Postgres allows, keeps reporting lag but holds no disk, and
+// its client cannot resume from it. Such a slot has no values in
+// `/metrics/postgres-replication-slot-retained-wal`.
+//
+// Returns one time series per slot, labeled `slotName`, in `bytes`.
+// Temporary slots that Postgres creates to copy tables for a new
+// subscription are not included. Query one Postgres ID at a time.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/postgres-replication-slot-lag (the `GetPostgresReplicationSlotLag` operationId).
+func (c *ClientWithResponses) GetPostgresReplicationSlotLagWithResponse(ctx context.Context, params *GetPostgresReplicationSlotLagParams, reqEditors ...RequestEditorFn) (*GetPostgresReplicationSlotLagResponse, error) {
+	rsp, err := c.GetPostgresReplicationSlotLag(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPostgresReplicationSlotLagResponse(rsp)
+}
+
+// GetPostgresReplicationSlotRetainedWalWithResponse Get logical replication slot retained WAL
+//
+// Get the bytes of write-ahead log (WAL) each logical replication slot
+// keeps on disk, for one Postgres database. Postgres cannot remove WAL
+// that a slot still needs, so a slot whose client is disconnected or
+// falling behind grows this value and the database's disk usage with
+// it.
+//
+// A slot that Postgres has invalidated, for example after it kept more
+// WAL than Postgres allows, has no values here: it holds no disk, and
+// its client cannot resume from it.
+//
+// Returns one time series per slot, labeled `slotName`, in `bytes`.
+// Temporary slots that Postgres creates to copy tables for a new
+// subscription are not included. Query one Postgres ID at a time.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/postgres-replication-slot-retained-wal (the `GetPostgresReplicationSlotRetainedWal` operationId).
+func (c *ClientWithResponses) GetPostgresReplicationSlotRetainedWalWithResponse(ctx context.Context, params *GetPostgresReplicationSlotRetainedWalParams, reqEditors ...RequestEditorFn) (*GetPostgresReplicationSlotRetainedWalResponse, error) {
+	rsp, err := c.GetPostgresReplicationSlotRetainedWal(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPostgresReplicationSlotRetainedWalResponse(rsp)
+}
+
+// GetPostgresTransactionIdExhaustionWithResponse Get transaction ID exhaustion
+//
+// Get the age of the oldest unfrozen transaction ID in a Postgres
+// instance, as a whole-number percentage of 2 billion transaction IDs.
+// Postgres stops accepting writes at about 107, shortly before
+// transaction ID wraparound. Vacuum freezes old rows to bring the value
+// back down.
+//
+// Returns one time series with no labels, in `unitless` percent, for
+// the database with the oldest unfrozen transaction ID. Query one
+// Postgres ID at a time.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/postgres-transaction-id-exhaustion (the `GetPostgresTransactionIdExhaustion` operationId).
+func (c *ClientWithResponses) GetPostgresTransactionIdExhaustionWithResponse(ctx context.Context, params *GetPostgresTransactionIdExhaustionParams, reqEditors ...RequestEditorFn) (*GetPostgresTransactionIdExhaustionResponse, error) {
+	rsp, err := c.GetPostgresTransactionIdExhaustion(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPostgresTransactionIdExhaustionResponse(rsp)
+}
+
+// GetPostgresTransactionIdExhaustionLimitWithResponse Get transaction ID exhaustion limit
+//
+// Get the transaction ID exhaustion percentage at which Postgres forces
+// an autovacuum to prevent wraparound (`autovacuum_freeze_max_age`), on
+// the same scale as `/metrics/postgres-transaction-id-exhaustion`.
+// Exhaustion that stays above this limit means vacuum is not keeping
+// up.
+//
+// Returns one time series with no labels, in `unitless` percent.
+// Query one Postgres ID at a time.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/postgres-transaction-id-exhaustion-limit (the `GetPostgresTransactionIdExhaustionLimit` operationId).
+func (c *ClientWithResponses) GetPostgresTransactionIdExhaustionLimitWithResponse(ctx context.Context, params *GetPostgresTransactionIdExhaustionLimitParams, reqEditors ...RequestEditorFn) (*GetPostgresTransactionIdExhaustionLimitResponse, error) {
+	rsp, err := c.GetPostgresTransactionIdExhaustionLimit(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPostgresTransactionIdExhaustionLimitResponse(rsp)
+}
+
 // GetReplicationLagWithResponse Get replica lag
 //
-// Get seconds of replica lag of a Postgres replica.
+// Get the seconds each read replica of a Postgres database is behind
+// its primary. Pass the primary's ID. Returns one time series per read
+// replica, labeled `host` with the replica's ID. High availability
+// standbys are not included.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -85742,6 +88509,7 @@ func (c *ClientWithResponses) ConnectSandboxFilesWithResponse(ctx context.Contex
 // ConnectSandboxRunWithResponse Create a connect token for a sandbox run
 //
 // Create a short-lived connect token for a command run in this sandbox. Send the command to the URL in the response, using the token as the bearer token. The token authorizes only the requested operation.
+// A `session` opens a WebSocket at `uri`, using the `wss` scheme, with the `render.sandbox-exec.v1` subprotocol. While the connection is open, the caller can write to the command's stdin, close stdin, and send it signals. If the connection closes, the command keeps running, as other runs do: its later output is dropped and its stdin closes immediately. Send it a signal before closing, or stop the execution, to end it. A sandbox that started before sessions were available answers the upgrade with 501; recreate it to use sessions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -86904,6 +89672,8 @@ func (c *ClientWithResponses) SuspendServiceWithResponse(ctx context.Context, se
 // ListTaskRunsWithResponse List task runs
 //
 // List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned.
+//
+// `project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -90579,6 +93349,165 @@ func ParseAddOrUpdateBuildSourceSecretFileResponse(rsp *http.Response) (*AddOrUp
 	switch {
 	case rsp.StatusCode == 429:
 		var headers AddOrUpdateBuildSourceSecretFileResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseLinkServicesToBuildSourceResponse parses an HTTP response from a LinkServicesToBuildSourceWithResponse call
+func ParseLinkServicesToBuildSourceResponse(rsp *http.Response) (*LinkServicesToBuildSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LinkServicesToBuildSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Build The build the deploys use, which may be an up-to-date build that was reused. Absent when no deploy started, or the build source is image-based.
+			Build *struct {
+				AssetsDeletedAt *time.Time `json:"assetsDeletedAt,omitempty"`
+
+				// BuildRun The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`.
+				BuildRun *struct {
+					BuildFinishedAt *time.Time                                                        `json:"buildFinishedAt,omitempty"`
+					BuildStartedAt  *time.Time                                                        `json:"buildStartedAt,omitempty"`
+					CommitId        *string                                                           `json:"commitId,omitempty"`
+					CommitUrl       *string                                                           `json:"commitUrl,omitempty"`
+					Id              string                                                            `json:"id"`
+					Runtime         *LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunRuntime `json:"runtime,omitempty"`
+					Status          *LinkServicesToBuildSource200JSONResponseBodyBuildBuildRunStatus  `json:"status,omitempty"`
+				} `json:"buildRun,omitempty"`
+				BuildSourceId string    `json:"buildSourceId"`
+				CreatedAt     time.Time `json:"createdAt"`
+				Id            string    `json:"id"`
+
+				// Image Present when the build source is currently image-based. Mutually exclusive with `buildRun`.
+				Image *struct {
+					SHA                  *string `json:"SHA,omitempty"`
+					ImageUrl             *string `json:"imageUrl,omitempty"`
+					ImageVersionId       *string `json:"imageVersionId,omitempty"`
+					Ref                  *string `json:"ref,omitempty"`
+					RegistryCredentialId *string `json:"registryCredentialId,omitempty"`
+				} `json:"image,omitempty"`
+				UpdatedAt time.Time `json:"updatedAt"`
+			} `json:"build,omitempty"`
+
+			// Services One entry per requested service, in request order. A repeated ID has one entry.
+			Services []struct {
+				// DeployId The deploy the link started. Absent when it started none, or when `status` is `linked_deploy_queued`.
+				DeployId *string `json:"deployId,omitempty"`
+
+				// DeploySkippedReason Why Render skipped the deploy of a service that was to deploy. `status` is then `linked_deploy_not_started`. Absent otherwise.
+				DeploySkippedReason *LinkServicesToBuildSource200JSONResponseBodyServicesDeploySkippedReason `json:"deploySkippedReason,omitempty"`
+
+				// Error Why the service is `not_linked`, or why its deploy didn't start. Absent when `linked` or `linked_deploy_queued`.
+				Error     *string `json:"error,omitempty"`
+				ServiceId string  `json:"serviceId"`
+
+				// Status What happened to the service:
+				//
+				// - `linked`: the service is linked. `deployId` is set when the link started a deploy.
+				// - `linked_deploy_queued`: the service is linked, and its deploy waits in the service's queue behind one in progress. `deployId` is absent.
+				// - `linked_deploy_not_started`: the service is linked, but the deploy it was to get didn't start. `error` says why, and `deploySkippedReason` is set when Render skipped the deploy, such as for a suspended service.
+				// - `not_linked`: the service isn't linked. `error` says why.
+				Status LinkServicesToBuildSource200JSONResponseBodyServicesStatus `json:"status"`
+			} `json:"services"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest N401Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest N404NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest N503ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers LinkServicesToBuildSourceResponse429Headers
 		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
 			var value int
 			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
@@ -99400,6 +102329,433 @@ func ParseGetMemoryTargetResponse(rsp *http.Response) (*GetMemoryTargetResponse,
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPostgresDatabaseSizeResponse parses an HTTP response from a GetPostgresDatabaseSizeWithResponse call
+func ParseGetPostgresDatabaseSizeResponse(rsp *http.Response) (*GetPostgresDatabaseSizeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPostgresDatabaseSizeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
+
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
+
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPostgresLoadResponse parses an HTTP response from a GetPostgresLoadWithResponse call
+func ParseGetPostgresLoadResponse(rsp *http.Response) (*GetPostgresLoadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPostgresLoadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
+
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
+
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPostgresReplicationSlotActiveResponse parses an HTTP response from a GetPostgresReplicationSlotActiveWithResponse call
+func ParseGetPostgresReplicationSlotActiveResponse(rsp *http.Response) (*GetPostgresReplicationSlotActiveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPostgresReplicationSlotActiveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
+
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
+
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPostgresReplicationSlotLagResponse parses an HTTP response from a GetPostgresReplicationSlotLagWithResponse call
+func ParseGetPostgresReplicationSlotLagResponse(rsp *http.Response) (*GetPostgresReplicationSlotLagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPostgresReplicationSlotLagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
+
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
+
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPostgresReplicationSlotRetainedWalResponse parses an HTTP response from a GetPostgresReplicationSlotRetainedWalWithResponse call
+func ParseGetPostgresReplicationSlotRetainedWalResponse(rsp *http.Response) (*GetPostgresReplicationSlotRetainedWalResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPostgresReplicationSlotRetainedWalResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
+
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
+
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPostgresTransactionIdExhaustionResponse parses an HTTP response from a GetPostgresTransactionIdExhaustionWithResponse call
+func ParseGetPostgresTransactionIdExhaustionResponse(rsp *http.Response) (*GetPostgresTransactionIdExhaustionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPostgresTransactionIdExhaustionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
+
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
+
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPostgresTransactionIdExhaustionLimitResponse parses an HTTP response from a GetPostgresTransactionIdExhaustionLimitWithResponse call
+func ParseGetPostgresTransactionIdExhaustionLimitResponse(rsp *http.Response) (*GetPostgresTransactionIdExhaustionLimitResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPostgresTransactionIdExhaustionLimitResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
+
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
+
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
@@ -108570,7 +111926,7 @@ func ParseConnectSandboxFilesResponse(rsp *http.Response) (*ConnectSandboxFilesR
 			// Example: 2026-07-10T12:00:00Z
 			ExpiresAt time.Time `json:"expiresAt"`
 
-			// Method The HTTP method to use when sending the request to `uri`.
+			// Method The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`.
 			//
 			// Example: POST
 			Method string `json:"method"`
@@ -108709,7 +112065,7 @@ func ParseConnectSandboxRunResponse(rsp *http.Response) (*ConnectSandboxRunRespo
 			// Example: 2026-07-10T12:00:00Z
 			ExpiresAt time.Time `json:"expiresAt"`
 
-			// Method The HTTP method to use when sending the request to `uri`.
+			// Method The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`.
 			//
 			// Example: POST
 			Method string `json:"method"`
@@ -114975,7 +118331,7 @@ func ParseListTaskRunsResponse(rsp *http.Response) (*ListTaskRunsResponse, error
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest N400BadRequest
+		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
