@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.18.1, 2026-12-11
+
+- Added an optional `PasswordEncryption` field (`*string`) to `Postgres`, `PostgresDetail` and `PostgresPATCHInput`. On `Postgres` and `PostgresDetail` it holds the configured default for future password changes. On `PostgresPATCHInput` it switches that default to SCRAM and runs immediate maintenance on the primary and its read replicas.
+- Raised the minimum Go version in `go.mod` to 1.26.12, which fixes three standard library `net/http` vulnerabilities (GO-2026-7052, GO-2026-7051 and GO-2026-7049) that `govulncheck` reported. The development image `Dockerfile.dev` uses the same Go version.
+- Generated from spec version 1.0.0.
+
 ## v0.18.0, 2026-12-10
 
 - Added the `LinkServicesToBuildSource` endpoint. It adds `(*Client).LinkServicesToBuildSource`, `(*Client).LinkServicesToBuildSourceWithBody`, `(*ClientWithResponses).LinkServicesToBuildSourceWithResponse`, `NewLinkServicesToBuildSourceRequest`, `ParseLinkServicesToBuildSourceResponse`, `LinkServicesToBuildSourceJSONBody` (with `DeployServiceScope`), `LinkServicesToBuildSourceJSONRequestBody` and `LinkServicesToBuildSourceResponse`.

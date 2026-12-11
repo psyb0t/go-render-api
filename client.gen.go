@@ -10264,9 +10264,12 @@ type Postgres struct {
 	IpAllowList             []CidrBlockAndDescription `json:"ipAllowList"`
 	Name                    string                    `json:"name"`
 	Owner                   Owner                     `json:"owner"`
-	Plan                    PostgresPlan              `json:"plan"`
-	PrimaryPostgresID       *string                   `json:"primaryPostgresID,omitempty"`
-	ReadReplicas            ReadReplicas              `json:"readReplicas"`
+
+	// PasswordEncryption Configured default for future password changes. Existing role passwords may use a different format.
+	PasswordEncryption *string      `json:"passwordEncryption,omitempty"`
+	Plan               PostgresPlan `json:"plan"`
+	PrimaryPostgresID  *string      `json:"primaryPostgresID,omitempty"`
+	ReadReplicas       ReadReplicas `json:"readReplicas"`
 
 	// Region Defaults to "oregon"
 	Region     Region            `json:"region"`
@@ -10325,11 +10328,14 @@ type PostgresDetail struct {
 		State                PostgresDetailMaintenanceState `json:"state"`
 		Type                 string                         `json:"type"`
 	} `json:"maintenance,omitempty"`
-	Name              string             `json:"name"`
-	Owner             Owner              `json:"owner"`
-	Plan              PostgresDetailPlan `json:"plan"`
-	PrimaryPostgresID *string            `json:"primaryPostgresID,omitempty"`
-	ReadReplicas      ReadReplicas       `json:"readReplicas"`
+	Name  string `json:"name"`
+	Owner Owner  `json:"owner"`
+
+	// PasswordEncryption Configured default for future password changes. Existing role passwords may use a different format.
+	PasswordEncryption *string            `json:"passwordEncryption,omitempty"`
+	Plan               PostgresDetailPlan `json:"plan"`
+	PrimaryPostgresID  *string            `json:"primaryPostgresID,omitempty"`
+	ReadReplicas       ReadReplicas       `json:"readReplicas"`
 
 	// Region Defaults to "oregon"
 	Region     Region                  `json:"region"`
@@ -10371,8 +10377,11 @@ type PostgresPATCHInput struct {
 	EnableHighAvailability *bool                      `json:"enableHighAvailability,omitempty"`
 	IpAllowList            *[]CidrBlockAndDescription `json:"ipAllowList,omitempty"`
 	Name                   *string                    `json:"name,omitempty"`
-	Plan                   *PostgresPATCHInputPlan    `json:"plan,omitempty"`
-	ReadReplicas           *ReadReplicasInput         `json:"readReplicas,omitempty"`
+
+	// PasswordEncryption Switch the default for future password changes to SCRAM. Runs immediate maintenance on the primary and its read replicas.
+	PasswordEncryption *string                 `json:"passwordEncryption,omitempty"`
+	Plan               *PostgresPATCHInputPlan `json:"plan,omitempty"`
+	ReadReplicas       *ReadReplicasInput      `json:"readReplicas,omitempty"`
 }
 
 // PostgresPATCHInputPlan defines model for PostgresPATCHInput.Plan.
