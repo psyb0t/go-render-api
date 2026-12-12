@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.18.2, 2026-12-12
+
+- Added an optional `MinorVersion` field (`*string`) to `Postgres` and `PostgresDetail`. Existing callers compile and behave the same.
+- Generated from spec version 1.0.0.
+
 ## v0.18.1, 2026-12-11
 
 - Added an optional `PasswordEncryption` field (`*string`) to `Postgres`, `PostgresDetail` and `PostgresPATCHInput`. On `Postgres` and `PostgresDetail` it holds the configured default for future password changes. On `PostgresPATCHInput` it switches that default to SCRAM and runs immediate maintenance on the primary and its read replicas.

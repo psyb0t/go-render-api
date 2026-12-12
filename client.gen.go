@@ -10262,6 +10262,7 @@ type Postgres struct {
 	HighAvailabilityEnabled bool                      `json:"highAvailabilityEnabled"`
 	Id                      string                    `json:"id"`
 	IpAllowList             []CidrBlockAndDescription `json:"ipAllowList"`
+	MinorVersion            *string                   `json:"minorVersion,omitempty"`
 	Name                    string                    `json:"name"`
 	Owner                   Owner                     `json:"owner"`
 
@@ -10328,8 +10329,9 @@ type PostgresDetail struct {
 		State                PostgresDetailMaintenanceState `json:"state"`
 		Type                 string                         `json:"type"`
 	} `json:"maintenance,omitempty"`
-	Name  string `json:"name"`
-	Owner Owner  `json:"owner"`
+	MinorVersion *string `json:"minorVersion,omitempty"`
+	Name         string  `json:"name"`
+	Owner        Owner   `json:"owner"`
 
 	// PasswordEncryption Configured default for future password changes. Existing role passwords may use a different format.
 	PasswordEncryption *string            `json:"passwordEncryption,omitempty"`
