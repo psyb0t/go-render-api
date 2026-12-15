@@ -2,6 +2,20 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.19.0, 2026-12-15
+
+- Added sandbox port methods to `ClientInterface`: `ListSandboxPorts`, `RetrieveSandboxPort`, `ExposeSandboxPort` and `HideSandboxPort`, with matching `...WithResponse` methods on `ClientWithResponsesInterface`.
+- Added an optional `ExposedPorts` field to the `CreateSandboxResponse.JSON201` and `RetrieveSandboxResponse.JSON200` bodies.
+- Changed `GetBandwidthSourcesResponse.JSON200` to a list of series with `Labels`, `Unit` and `Values`. It no longer has a `Data` wrapper. Removed the `GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource` types.
+- Changed `AddHeadersResponse.JSON201` to `*Header` and `PatchRouteResponse.JSON200` to `*Route`, dropping the wrapper structs.
+- Removed the `JSON406` fields and `GetJSON406` methods from the header and route responses, such as `AddRouteResponse`, `ListRoutesResponse` and `PutRoutesResponse`.
+- Removed `JSON201` from `AddOrUpdateSecretFileResponse`, `AddOrUpdateBuildSourceSecretFileResponse` and `ListSnapshotsResponse`, and `JSON200` from `PreviewServiceResponse`.
+- Removed the `EnvGroupMeta` fields `Id`, `Name`, `OwnerId`, `EnvironmentId`, `ServiceLinks`, `CreatedAt` and `UpdatedAt`. Added `Cursor` and `EnvGroup`, and the `EnvGroupWithCursor` type.
+- Removed `EndTime`, `StartTime` and `ResolutionSeconds` from `ListPathFilterValuesParams`.
+- Added `Error`, `Input` and `Results` to the `CreateTaskResponse.JSON202` body, and `QueuedServices` to `TriggerBuildSourceBuildResponse.JSON201`.
+- Added `Headers429` and 429 header types to the metrics responses, such as `GetCpuResponse429Headers`. Added audit log event types such as `AuditLogEventCreateCustomDomainEvent` and edge cache `EventTypeParam` constants.
+- Generated from spec version 1.0.0.
+
 ## v0.18.2, 2026-12-12
 
 - Added an optional `MinorVersion` field (`*string`) to `Postgres` and `PostgresDetail`. Existing callers compile and behave the same.

@@ -54,9 +54,13 @@ const (
 	AuditLogEventChangeWorkspacePrivacyEvent        AuditLogEvent = "ChangeWorkspacePrivacyEvent"
 	AuditLogEventCreateBuildSourceEvent             AuditLogEvent = "CreateBuildSourceEvent"
 	AuditLogEventCreateCronJobEvent                 AuditLogEvent = "CreateCronJobEvent"
+	AuditLogEventCreateCustomDomainEvent            AuditLogEvent = "CreateCustomDomainEvent"
+	AuditLogEventCreateDedicatedStaticIPEvent       AuditLogEvent = "CreateDedicatedStaticIPEvent"
 	AuditLogEventCreateEnvVarsEvent                 AuditLogEvent = "CreateEnvVarsEvent"
 	AuditLogEventCreateEnvironmentEvent             AuditLogEvent = "CreateEnvironmentEvent"
+	AuditLogEventCreateEphemeralShellEvent          AuditLogEvent = "CreateEphemeralShellEvent"
 	AuditLogEventCreateOrgDomainEvent               AuditLogEvent = "CreateOrgDomainEvent"
+	AuditLogEventCreateOrganizationEvent            AuditLogEvent = "CreateOrganizationEvent"
 	AuditLogEventCreateOtelIntegrationEvent         AuditLogEvent = "CreateOtelIntegrationEvent"
 	AuditLogEventCreatePostgresEvent                AuditLogEvent = "CreatePostgresEvent"
 	AuditLogEventCreatePrivateLinkEvent             AuditLogEvent = "CreatePrivateLinkEvent"
@@ -64,6 +68,7 @@ const (
 	AuditLogEventCreateRedisEvent                   AuditLogEvent = "CreateRedisEvent"
 	AuditLogEventCreateSSOConnectionEvent           AuditLogEvent = "CreateSSOConnectionEvent"
 	AuditLogEventCreateSandboxCredentialEvent       AuditLogEvent = "CreateSandboxCredentialEvent"
+	AuditLogEventCreateSandboxEvent                 AuditLogEvent = "CreateSandboxEvent"
 	AuditLogEventCreateSavedSearchEvent             AuditLogEvent = "CreateSavedSearchEvent"
 	AuditLogEventCreateServerDiskEvent              AuditLogEvent = "CreateServerDiskEvent"
 	AuditLogEventCreateServerEvent                  AuditLogEvent = "CreateServerEvent"
@@ -71,10 +76,13 @@ const (
 	AuditLogEventCreateWorkspaceEvent               AuditLogEvent = "CreateWorkspaceEvent"
 	AuditLogEventDeleteBuildSourceEvent             AuditLogEvent = "DeleteBuildSourceEvent"
 	AuditLogEventDeleteCronJobEvent                 AuditLogEvent = "DeleteCronJobEvent"
+	AuditLogEventDeleteCustomDomainEvent            AuditLogEvent = "DeleteCustomDomainEvent"
+	AuditLogEventDeleteDedicatedStaticIPEvent       AuditLogEvent = "DeleteDedicatedStaticIPEvent"
 	AuditLogEventDeleteEnvGroupEvent                AuditLogEvent = "DeleteEnvGroupEvent"
 	AuditLogEventDeleteEnvVarsEvent                 AuditLogEvent = "DeleteEnvVarsEvent"
 	AuditLogEventDeleteEnvironmentEvent             AuditLogEvent = "DeleteEnvironmentEvent"
 	AuditLogEventDeleteOrgDomainEvent               AuditLogEvent = "DeleteOrgDomainEvent"
+	AuditLogEventDeleteOrganizationEvent            AuditLogEvent = "DeleteOrganizationEvent"
 	AuditLogEventDeleteOtelIntegrationEvent         AuditLogEvent = "DeleteOtelIntegrationEvent"
 	AuditLogEventDeletePostgresEvent                AuditLogEvent = "DeletePostgresEvent"
 	AuditLogEventDeletePrivateLinkEvent             AuditLogEvent = "DeletePrivateLinkEvent"
@@ -101,7 +109,9 @@ const (
 	AuditLogEventMaintenanceModeEnabledEvent        AuditLogEvent = "MaintenanceModeEnabledEvent"
 	AuditLogEventMaintenanceModeURIUpdatedEvent     AuditLogEvent = "MaintenanceModeURIUpdatedEvent"
 	AuditLogEventMoveEnvironmentResourceEvent       AuditLogEvent = "MoveEnvironmentResourceEvent"
+	AuditLogEventProvisionOrganizationAPIToken      AuditLogEvent = "ProvisionOrganizationAPIToken"
 	AuditLogEventProvisionOrganizationSCIMToken     AuditLogEvent = "ProvisionOrganizationSCIMToken"
+	AuditLogEventReleaseClaimedCustomDomainsEvent   AuditLogEvent = "ReleaseClaimedCustomDomainsEvent"
 	AuditLogEventRemoveOrgMemberEvent               AuditLogEvent = "RemoveOrgMemberEvent"
 	AuditLogEventRemoveUserFromTeamEvent            AuditLogEvent = "RemoveUserFromTeamEvent"
 	AuditLogEventRestoreDiskSnapshotEvent           AuditLogEvent = "RestoreDiskSnapshotEvent"
@@ -109,14 +119,19 @@ const (
 	AuditLogEventResumePostgresEvent                AuditLogEvent = "ResumePostgresEvent"
 	AuditLogEventResumeServiceEvent                 AuditLogEvent = "ResumeServiceEvent"
 	AuditLogEventRevokeOAuthAccessEvent             AuditLogEvent = "RevokeOAuthAccessEvent"
+	AuditLogEventRevokeOrganizationAPIToken         AuditLogEvent = "RevokeOrganizationAPIToken"
 	AuditLogEventRevokeOrganizationSCIMToken        AuditLogEvent = "RevokeOrganizationSCIMToken"
 	AuditLogEventSignNDAEvent                       AuditLogEvent = "SignNDAEvent"
 	AuditLogEventStartShellEvent                    AuditLogEvent = "StartShellEvent"
 	AuditLogEventSuspendPostgresEvent               AuditLogEvent = "SuspendPostgresEvent"
 	AuditLogEventSuspendServiceEvent                AuditLogEvent = "SuspendServiceEvent"
 	AuditLogEventUnlinkBuildSourceEnvGroupEvent     AuditLogEvent = "UnlinkBuildSourceEnvGroupEvent"
+	AuditLogEventUpdateAutoDeployEvent              AuditLogEvent = "UpdateAutoDeployEvent"
+	AuditLogEventUpdateAutoDeployTriggerEvent       AuditLogEvent = "UpdateAutoDeployTriggerEvent"
 	AuditLogEventUpdateBuildSourceEvent             AuditLogEvent = "UpdateBuildSourceEvent"
+	AuditLogEventUpdateDedicatedStaticIPEvent       AuditLogEvent = "UpdateDedicatedStaticIPEvent"
 	AuditLogEventUpdateEnvVarsEvent                 AuditLogEvent = "UpdateEnvVarsEvent"
+	AuditLogEventUpdateEnvironmentIsolatedEvent     AuditLogEvent = "UpdateEnvironmentIsolatedEvent"
 	AuditLogEventUpdateIPAllowListEvent             AuditLogEvent = "UpdateIPAllowListEvent"
 	AuditLogEventUpdateOrgPaymentMethodEvent        AuditLogEvent = "UpdateOrgPaymentMethodEvent"
 	AuditLogEventUpdateOtelIntegrationEvent         AuditLogEvent = "UpdateOtelIntegrationEvent"
@@ -166,11 +181,19 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventCreateCronJobEvent:
 		return true
+	case AuditLogEventCreateCustomDomainEvent:
+		return true
+	case AuditLogEventCreateDedicatedStaticIPEvent:
+		return true
 	case AuditLogEventCreateEnvVarsEvent:
 		return true
 	case AuditLogEventCreateEnvironmentEvent:
 		return true
+	case AuditLogEventCreateEphemeralShellEvent:
+		return true
 	case AuditLogEventCreateOrgDomainEvent:
+		return true
+	case AuditLogEventCreateOrganizationEvent:
 		return true
 	case AuditLogEventCreateOtelIntegrationEvent:
 		return true
@@ -186,6 +209,8 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventCreateSandboxCredentialEvent:
 		return true
+	case AuditLogEventCreateSandboxEvent:
+		return true
 	case AuditLogEventCreateSavedSearchEvent:
 		return true
 	case AuditLogEventCreateServerDiskEvent:
@@ -200,6 +225,10 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventDeleteCronJobEvent:
 		return true
+	case AuditLogEventDeleteCustomDomainEvent:
+		return true
+	case AuditLogEventDeleteDedicatedStaticIPEvent:
+		return true
 	case AuditLogEventDeleteEnvGroupEvent:
 		return true
 	case AuditLogEventDeleteEnvVarsEvent:
@@ -207,6 +236,8 @@ func (e AuditLogEvent) Valid() bool {
 	case AuditLogEventDeleteEnvironmentEvent:
 		return true
 	case AuditLogEventDeleteOrgDomainEvent:
+		return true
+	case AuditLogEventDeleteOrganizationEvent:
 		return true
 	case AuditLogEventDeleteOtelIntegrationEvent:
 		return true
@@ -260,7 +291,11 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventMoveEnvironmentResourceEvent:
 		return true
+	case AuditLogEventProvisionOrganizationAPIToken:
+		return true
 	case AuditLogEventProvisionOrganizationSCIMToken:
+		return true
+	case AuditLogEventReleaseClaimedCustomDomainsEvent:
 		return true
 	case AuditLogEventRemoveOrgMemberEvent:
 		return true
@@ -276,6 +311,8 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventRevokeOAuthAccessEvent:
 		return true
+	case AuditLogEventRevokeOrganizationAPIToken:
+		return true
 	case AuditLogEventRevokeOrganizationSCIMToken:
 		return true
 	case AuditLogEventSignNDAEvent:
@@ -288,9 +325,17 @@ func (e AuditLogEvent) Valid() bool {
 		return true
 	case AuditLogEventUnlinkBuildSourceEnvGroupEvent:
 		return true
+	case AuditLogEventUpdateAutoDeployEvent:
+		return true
+	case AuditLogEventUpdateAutoDeployTriggerEvent:
+		return true
 	case AuditLogEventUpdateBuildSourceEvent:
 		return true
+	case AuditLogEventUpdateDedicatedStaticIPEvent:
+		return true
 	case AuditLogEventUpdateEnvVarsEvent:
+		return true
+	case AuditLogEventUpdateEnvironmentIsolatedEvent:
 		return true
 	case AuditLogEventUpdateIPAllowListEvent:
 		return true
@@ -1939,6 +1984,7 @@ const (
 	PostgresVersionN16 PostgresVersion = "16"
 	PostgresVersionN17 PostgresVersion = "17"
 	PostgresVersionN18 PostgresVersion = "18"
+	PostgresVersionN19 PostgresVersion = "19"
 )
 
 // Valid indicates whether the value is a known member of the PostgresVersion enum.
@@ -1959,6 +2005,8 @@ func (e PostgresVersion) Valid() bool {
 	case PostgresVersionN17:
 		return true
 	case PostgresVersionN18:
+		return true
+	case PostgresVersionN19:
 		return true
 	default:
 		return false
@@ -2679,6 +2727,9 @@ const (
 	ServiceEventWithCursorEventTypeDiskDeleted                 ServiceEventWithCursorEventType = "disk_deleted"
 	ServiceEventWithCursorEventTypeDiskSnapshotRestored        ServiceEventWithCursorEventType = "disk_snapshot_restored"
 	ServiceEventWithCursorEventTypeDiskUpdated                 ServiceEventWithCursorEventType = "disk_updated"
+	ServiceEventWithCursorEventTypeEdgeCacheDisabled           ServiceEventWithCursorEventType = "edge_cache_disabled"
+	ServiceEventWithCursorEventTypeEdgeCacheEnabled            ServiceEventWithCursorEventType = "edge_cache_enabled"
+	ServiceEventWithCursorEventTypeEdgeCachePurged             ServiceEventWithCursorEventType = "edge_cache_purged"
 	ServiceEventWithCursorEventTypeImagePullFailed             ServiceEventWithCursorEventType = "image_pull_failed"
 	ServiceEventWithCursorEventTypeInitialDeployHookEnded      ServiceEventWithCursorEventType = "initial_deploy_hook_ended"
 	ServiceEventWithCursorEventTypeInitialDeployHookStarted    ServiceEventWithCursorEventType = "initial_deploy_hook_started"
@@ -2746,6 +2797,12 @@ func (e ServiceEventWithCursorEventType) Valid() bool {
 	case ServiceEventWithCursorEventTypeDiskSnapshotRestored:
 		return true
 	case ServiceEventWithCursorEventTypeDiskUpdated:
+		return true
+	case ServiceEventWithCursorEventTypeEdgeCacheDisabled:
+		return true
+	case ServiceEventWithCursorEventTypeEdgeCacheEnabled:
+		return true
+	case ServiceEventWithCursorEventTypeEdgeCachePurged:
 		return true
 	case ServiceEventWithCursorEventTypeImagePullFailed:
 		return true
@@ -3681,6 +3738,9 @@ const (
 	EventTypeParamDiskDeleted                 EventTypeParam = "disk_deleted"
 	EventTypeParamDiskSnapshotRestored        EventTypeParam = "disk_snapshot_restored"
 	EventTypeParamDiskUpdated                 EventTypeParam = "disk_updated"
+	EventTypeParamEdgeCacheDisabled           EventTypeParam = "edge_cache_disabled"
+	EventTypeParamEdgeCacheEnabled            EventTypeParam = "edge_cache_enabled"
+	EventTypeParamEdgeCachePurged             EventTypeParam = "edge_cache_purged"
 	EventTypeParamImagePullFailed             EventTypeParam = "image_pull_failed"
 	EventTypeParamInitialDeployHookEnded      EventTypeParam = "initial_deploy_hook_ended"
 	EventTypeParamInitialDeployHookStarted    EventTypeParam = "initial_deploy_hook_started"
@@ -3748,6 +3808,12 @@ func (e EventTypeParam) Valid() bool {
 	case EventTypeParamDiskSnapshotRestored:
 		return true
 	case EventTypeParamDiskUpdated:
+		return true
+	case EventTypeParamEdgeCacheDisabled:
+		return true
+	case EventTypeParamEdgeCacheEnabled:
+		return true
+	case EventTypeParamEdgeCachePurged:
 		return true
 	case EventTypeParamImagePullFailed:
 		return true
@@ -5284,6 +5350,7 @@ func (e ListFlowRunSteps200JSONResponseBodyStepsStatus) Valid() bool {
 const (
 	ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeDetached ListFlowRunSteps200JSONResponseBodyStepsType = "detached"
 	ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeInline   ListFlowRunSteps200JSONResponseBodyStepsType = "inline"
+	ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeSignal   ListFlowRunSteps200JSONResponseBodyStepsType = "signal"
 	ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeSleep    ListFlowRunSteps200JSONResponseBodyStepsType = "sleep"
 )
 
@@ -5293,6 +5360,8 @@ func (e ListFlowRunSteps200JSONResponseBodyStepsType) Valid() bool {
 	case ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeDetached:
 		return true
 	case ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeInline:
+		return true
+	case ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeSignal:
 		return true
 	case ListFlowRunSteps200JSONResponseBodyStepsTypeFlowRunStepTypeSleep:
 		return true
@@ -5326,6 +5395,7 @@ func (e GetFlowRunStep200JSONResponseBodyStatus) Valid() bool {
 const (
 	GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeDetached GetFlowRunStep200JSONResponseBodyType = "detached"
 	GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeInline   GetFlowRunStep200JSONResponseBodyType = "inline"
+	GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeSignal   GetFlowRunStep200JSONResponseBodyType = "signal"
 	GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeSleep    GetFlowRunStep200JSONResponseBodyType = "sleep"
 )
 
@@ -5335,6 +5405,8 @@ func (e GetFlowRunStep200JSONResponseBodyType) Valid() bool {
 	case GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeDetached:
 		return true
 	case GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeInline:
+		return true
+	case GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeSignal:
 		return true
 	case GetFlowRunStep200JSONResponseBodyTypeFlowRunStepTypeSleep:
 		return true
@@ -5892,33 +5964,6 @@ func (e UpsertOwnerMetricsStream200JSONResponseBodyProvider) Valid() bool {
 	case UpsertOwnerMetricsStream200JSONResponseBodyProviderNEWRELIC:
 		return true
 	case UpsertOwnerMetricsStream200JSONResponseBodyProviderSIGNOZ:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource.
-const (
-	GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceHttp        GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource = "http"
-	GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceNat         GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource = "nat"
-	GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourcePrivatelink GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource = "privatelink"
-	GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceTotal       GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource = "total"
-	GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceWebsocket   GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource = "websocket"
-)
-
-// Valid indicates whether the value is a known member of the GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource enum.
-func (e GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource) Valid() bool {
-	switch e {
-	case GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceHttp:
-		return true
-	case GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceNat:
-		return true
-	case GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourcePrivatelink:
-		return true
-	case GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceTotal:
-		return true
-	case GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSourceWebsocket:
 		return true
 	default:
 		return false
@@ -6597,6 +6642,21 @@ func (e ListSandboxesParamsStatus) Valid() bool {
 	}
 }
 
+// Defines values for CreateSandboxJSONBodyExposedPortsProtocol.
+const (
+	CreateSandboxJSONBodyExposedPortsProtocolTcp CreateSandboxJSONBodyExposedPortsProtocol = "tcp"
+)
+
+// Valid indicates whether the value is a known member of the CreateSandboxJSONBodyExposedPortsProtocol enum.
+func (e CreateSandboxJSONBodyExposedPortsProtocol) Valid() bool {
+	switch e {
+	case CreateSandboxJSONBodyExposedPortsProtocolTcp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateSandboxJSONBodyNetworkPolicyDefault.
 const (
 	CreateSandboxJSONBodyNetworkPolicyDefaultAllowAll  CreateSandboxJSONBodyNetworkPolicyDefault = "allow-all"
@@ -6681,6 +6741,21 @@ func (e CreateSandboxJSONBodyPlan0) Valid() bool {
 	case CreateSandboxJSONBodyPlan0Standard:
 		return true
 	case CreateSandboxJSONBodyPlan0Starter:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateSandbox201JSONResponseBodyExposedPortsProtocol.
+const (
+	CreateSandbox201JSONResponseBodyExposedPortsProtocolTcp CreateSandbox201JSONResponseBodyExposedPortsProtocol = "tcp"
+)
+
+// Valid indicates whether the value is a known member of the CreateSandbox201JSONResponseBodyExposedPortsProtocol enum.
+func (e CreateSandbox201JSONResponseBodyExposedPortsProtocol) Valid() bool {
+	switch e {
+	case CreateSandbox201JSONResponseBodyExposedPortsProtocolTcp:
 		return true
 	default:
 		return false
@@ -6804,6 +6879,21 @@ func (e CreateSandbox201JSONResponseBodyStatus) Valid() bool {
 	case CreateSandbox201JSONResponseBodyStatusSuspending:
 		return true
 	case CreateSandbox201JSONResponseBodyStatusTerminated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RetrieveSandbox200JSONResponseBodyExposedPortsProtocol.
+const (
+	RetrieveSandbox200JSONResponseBodyExposedPortsProtocolTcp RetrieveSandbox200JSONResponseBodyExposedPortsProtocol = "tcp"
+)
+
+// Valid indicates whether the value is a known member of the RetrieveSandbox200JSONResponseBodyExposedPortsProtocol enum.
+func (e RetrieveSandbox200JSONResponseBodyExposedPortsProtocol) Valid() bool {
+	switch e {
+	case RetrieveSandbox200JSONResponseBodyExposedPortsProtocolTcp:
 		return true
 	default:
 		return false
@@ -6972,6 +7062,66 @@ func (e RetrieveSandboxExecution200JSONResponseBodyType) Valid() bool {
 	case RetrieveSandboxExecution200JSONResponseBodyTypeFiles:
 		return true
 	case RetrieveSandboxExecution200JSONResponseBodyTypeRuns:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListSandboxPorts200JSONResponseBodyProtocol.
+const (
+	ListSandboxPorts200JSONResponseBodyProtocolTcp ListSandboxPorts200JSONResponseBodyProtocol = "tcp"
+)
+
+// Valid indicates whether the value is a known member of the ListSandboxPorts200JSONResponseBodyProtocol enum.
+func (e ListSandboxPorts200JSONResponseBodyProtocol) Valid() bool {
+	switch e {
+	case ListSandboxPorts200JSONResponseBodyProtocolTcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RetrieveSandboxPort200JSONResponseBodyProtocol.
+const (
+	RetrieveSandboxPort200JSONResponseBodyProtocolTcp RetrieveSandboxPort200JSONResponseBodyProtocol = "tcp"
+)
+
+// Valid indicates whether the value is a known member of the RetrieveSandboxPort200JSONResponseBodyProtocol enum.
+func (e RetrieveSandboxPort200JSONResponseBodyProtocol) Valid() bool {
+	switch e {
+	case RetrieveSandboxPort200JSONResponseBodyProtocolTcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExposeSandboxPort200JSONResponseBodyProtocol.
+const (
+	ExposeSandboxPort200JSONResponseBodyProtocolTcp ExposeSandboxPort200JSONResponseBodyProtocol = "tcp"
+)
+
+// Valid indicates whether the value is a known member of the ExposeSandboxPort200JSONResponseBodyProtocol enum.
+func (e ExposeSandboxPort200JSONResponseBodyProtocol) Valid() bool {
+	switch e {
+	case ExposeSandboxPort200JSONResponseBodyProtocolTcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExposeSandboxPort409JSONResponseBody0Code.
+const (
+	ExposeSandboxPort409JSONResponseBody0CodePortLimitExceeded ExposeSandboxPort409JSONResponseBody0Code = "port_limit_exceeded"
+)
+
+// Valid indicates whether the value is a known member of the ExposeSandboxPort409JSONResponseBody0Code enum.
+func (e ExposeSandboxPort409JSONResponseBody0Code) Valid() bool {
+	switch e {
+	case ExposeSandboxPort409JSONResponseBody0CodePortLimitExceeded:
 		return true
 	default:
 		return false
@@ -7161,6 +7311,9 @@ const (
 	ListEventsParamsTypeDiskDeleted                 ListEventsParamsType = "disk_deleted"
 	ListEventsParamsTypeDiskSnapshotRestored        ListEventsParamsType = "disk_snapshot_restored"
 	ListEventsParamsTypeDiskUpdated                 ListEventsParamsType = "disk_updated"
+	ListEventsParamsTypeEdgeCacheDisabled           ListEventsParamsType = "edge_cache_disabled"
+	ListEventsParamsTypeEdgeCacheEnabled            ListEventsParamsType = "edge_cache_enabled"
+	ListEventsParamsTypeEdgeCachePurged             ListEventsParamsType = "edge_cache_purged"
 	ListEventsParamsTypeImagePullFailed             ListEventsParamsType = "image_pull_failed"
 	ListEventsParamsTypeInitialDeployHookEnded      ListEventsParamsType = "initial_deploy_hook_ended"
 	ListEventsParamsTypeInitialDeployHookStarted    ListEventsParamsType = "initial_deploy_hook_started"
@@ -7228,6 +7381,12 @@ func (e ListEventsParamsType) Valid() bool {
 	case ListEventsParamsTypeDiskSnapshotRestored:
 		return true
 	case ListEventsParamsTypeDiskUpdated:
+		return true
+	case ListEventsParamsTypeEdgeCacheDisabled:
+		return true
+	case ListEventsParamsTypeEdgeCacheEnabled:
+		return true
+	case ListEventsParamsTypeEdgeCachePurged:
 		return true
 	case ListEventsParamsTypeImagePullFailed:
 		return true
@@ -9724,6 +9883,12 @@ type EnvGroupPOSTInput_EnvVars_Item struct {
 	union json.RawMessage
 }
 
+// EnvGroupWithCursor defines model for envGroupWithCursor.
+type EnvGroupWithCursor struct {
+	Cursor   Cursor       `json:"cursor"`
+	EnvGroup EnvGroupMeta `json:"envGroup"`
+}
+
 // EnvSpecificDetails defines model for envSpecificDetails.
 type EnvSpecificDetails struct {
 	union json.RawMessage
@@ -11990,6 +12155,14 @@ type ServiceEventWithCursorEventType string
 type ServiceInstance struct {
 	CreatedAt time.Time `json:"createdAt"`
 	Id        string    `json:"id"`
+
+	// Ready Whether the instance is passing its readiness checks.
+	Ready *bool `json:"ready,omitempty"`
+
+	// Status The instance's state. One of `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED` or `UNKNOWN`.
+	//
+	// Example: RUNNING
+	Status *string `json:"status,omitempty"`
 }
 
 // ServiceList defines model for serviceList.
@@ -13014,7 +13187,18 @@ type ListBuildsInBuildSource200JSONResponseBodyBuildBuildRunStatus string
 type TriggerBuildSourceBuildJSONBody struct {
 	// ClearCache If `clear`, Render clears the build source's build cache before building. This can be useful if you're experiencing issues with your build.
 	ClearCache *TriggerBuildSourceBuildJSONBodyClearCache `json:"clearCache,omitempty"`
-	Deploy     *struct {
+
+	// CommitId The SHA (or Git ref) of a specific commit in the build source's
+	// repository to build. Defaults to the latest commit on the build
+	// source's branch.
+	//
+	// Requires `deploy.serviceScope` to be `none` or `custom`.
+	//
+	// If `commitId` is not the current `HEAD` of the build source's
+	// branch, autodeploy is turned off for each service that receives
+	// a deploy from this build.
+	CommitId *string `json:"commitId,omitempty"`
+	Deploy   *struct {
 		// ServiceIds IDs of the linked services to deploy to. Required when `serviceScope` is `custom`, and not allowed with the other scopes. You must be authorized to trigger a deploy for each service that you include in this list.
 		ServiceIds *[]string `json:"serviceIds,omitempty"`
 
@@ -14673,9 +14857,6 @@ type GetBandwidthSourcesParams struct {
 	Region *string `form:"region,omitempty" json:"region,omitempty"`
 }
 
-// GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource defines parameters for GetBandwidthSources.
-type GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource string
-
 // GetCpuParams defines parameters for GetCpu.
 type GetCpuParams struct {
 	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
@@ -14898,15 +15079,6 @@ type ListHttpFilterValues200JSONResponseBodyFilter string
 
 // ListPathFilterValuesParams defines parameters for ListPathFilterValues.
 type ListPathFilterValuesParams struct {
-	// StartTime Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`.
-	StartTime *StartTimeParam `form:"startTime,omitempty" json:"startTime,omitempty"`
-
-	// EndTime Epoch/Unix timestamp of end of time range to return. Defaults to `now()`.
-	EndTime *EndTimeParam `form:"endTime,omitempty" json:"endTime,omitempty"`
-
-	// ResolutionSeconds The resolution of the returned data
-	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
-
 	// Resource Service ID to query. When multiple service ids are provided, they are ORed together
 	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
 
@@ -15873,6 +16045,14 @@ type CreateSandboxJSONBody struct {
 	// Env The environment variables to set when creating the sandbox.
 	Env *map[string]string `json:"env,omitempty"`
 
+	// ExposedPorts Ports to expose through public ingress when the sandbox starts. Defaults to none, including when creating a sandbox from a snapshot. Use the sandbox's ports endpoints to change them later.
+	ExposedPorts *[]struct {
+		Port int `json:"port"`
+
+		// Protocol The transport protocol. Only TCP is supported.
+		Protocol CreateSandboxJSONBodyExposedPortsProtocol `json:"protocol"`
+	} `json:"exposedPorts,omitempty"`
+
 	// IdleTimeoutSeconds The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 60 and 86400. Defaults to 900, or to the source sandbox's idle timeout when creating a sandbox from a snapshot.
 	IdleTimeoutSeconds *int `json:"idleTimeoutSeconds,omitempty"`
 
@@ -15922,6 +16102,9 @@ type CreateSandboxJSONBody struct {
 	TimeoutSeconds *int `json:"timeoutSeconds,omitempty"`
 }
 
+// CreateSandboxJSONBodyExposedPortsProtocol defines parameters for CreateSandbox.
+type CreateSandboxJSONBodyExposedPortsProtocol string
+
 // CreateSandboxJSONBodyNetworkPolicyDefault defines parameters for CreateSandbox.
 type CreateSandboxJSONBodyNetworkPolicyDefault string
 
@@ -15941,6 +16124,9 @@ type CreateSandboxJSONBodyPlan1 = string
 type CreateSandboxJSONBody_Plan struct {
 	union json.RawMessage
 }
+
+// CreateSandbox201JSONResponseBodyExposedPortsProtocol defines parameters for CreateSandbox.
+type CreateSandbox201JSONResponseBodyExposedPortsProtocol string
 
 // CreateSandbox201JSONResponseBodyNetworkPolicyDefault defines parameters for CreateSandbox.
 type CreateSandbox201JSONResponseBodyNetworkPolicyDefault string
@@ -15970,6 +16156,9 @@ type RetrieveSandboxParams struct {
 	// OwnerId The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.
 	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
 }
+
+// RetrieveSandbox200JSONResponseBodyExposedPortsProtocol defines parameters for RetrieveSandbox.
+type RetrieveSandbox200JSONResponseBodyExposedPortsProtocol string
 
 // RetrieveSandbox200JSONResponseBodyNetworkPolicyDefault defines parameters for RetrieveSandbox.
 type RetrieveSandbox200JSONResponseBodyNetworkPolicyDefault string
@@ -16033,6 +16222,59 @@ type ConnectSandboxFilesParams struct {
 	//
 	// Relative paths are resolved from the image's `WORKDIR`, or the home directory if no `WORKDIR` is set. Use `.` for that working directory. Absolute paths are resolved from the sandbox filesystem root.
 	Path string `form:"path" json:"path"`
+}
+
+// ListSandboxPortsParams defines parameters for ListSandboxPorts.
+type ListSandboxPortsParams struct {
+	// OwnerId The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.
+	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
+}
+
+// ListSandboxPorts200JSONResponseBodyProtocol defines parameters for ListSandboxPorts.
+type ListSandboxPorts200JSONResponseBodyProtocol string
+
+// HideSandboxPortParams defines parameters for HideSandboxPort.
+type HideSandboxPortParams struct {
+	// OwnerId The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.
+	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
+}
+
+// RetrieveSandboxPortParams defines parameters for RetrieveSandboxPort.
+type RetrieveSandboxPortParams struct {
+	// OwnerId The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.
+	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
+}
+
+// RetrieveSandboxPort200JSONResponseBodyProtocol defines parameters for RetrieveSandboxPort.
+type RetrieveSandboxPort200JSONResponseBodyProtocol string
+
+// ExposeSandboxPortParams defines parameters for ExposeSandboxPort.
+type ExposeSandboxPortParams struct {
+	// OwnerId The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.
+	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
+}
+
+// ExposeSandboxPort200JSONResponseBodyProtocol defines parameters for ExposeSandboxPort.
+type ExposeSandboxPort200JSONResponseBodyProtocol string
+
+// ExposeSandboxPort409JSONResponseBody0 defines parameters for ExposeSandboxPort.
+type ExposeSandboxPort409JSONResponseBody0 struct {
+	Code ExposeSandboxPort409JSONResponseBody0Code `json:"code"`
+
+	// Limit Maximum number of distinct exposed ports.
+	Limit   int    `json:"limit"`
+	Message string `json:"message"`
+
+	// Usage Number of ports already exposed.
+	Usage int `json:"usage"`
+}
+
+// ExposeSandboxPort409JSONResponseBody0Code defines parameters for ExposeSandboxPort.
+type ExposeSandboxPort409JSONResponseBody0Code string
+
+// ExposeSandboxPort409JSONResponseBody defines parameters for ExposeSandboxPort.
+type ExposeSandboxPort409JSONResponseBody struct {
+	union json.RawMessage
 }
 
 // ConnectSandboxRunParams defines parameters for ConnectSandboxRun.
@@ -16510,6 +16752,17 @@ type CreateTaskJSONBody_Input struct {
 
 // CreateTask202JSONResponseBodyAttemptsStatus defines parameters for CreateTask.
 type CreateTask202JSONResponseBodyAttemptsStatus string
+
+// CreateTask202JSONResponseBodyInput0 defines parameters for CreateTask.
+type CreateTask202JSONResponseBodyInput0 = []interface{}
+
+// CreateTask202JSONResponseBodyInput1 defines parameters for CreateTask.
+type CreateTask202JSONResponseBodyInput1 map[string]interface{}
+
+// CreateTask202JSONResponseBody_Input defines parameters for CreateTask.
+type CreateTask202JSONResponseBody_Input struct {
+	union json.RawMessage
+}
 
 // CreateTask202JSONResponseBodyStatus defines parameters for CreateTask.
 type CreateTask202JSONResponseBodyStatus string
@@ -21636,6 +21889,68 @@ func (t *RetrieveSandbox200JSONResponseBody_Plan) UnmarshalJSON(b []byte) error 
 	return err
 }
 
+// AsExposeSandboxPort409JSONResponseBody0 returns the union data inside the ExposeSandboxPort409JSONResponseBody as a ExposeSandboxPort409JSONResponseBody0
+func (t ExposeSandboxPort409JSONResponseBody) AsExposeSandboxPort409JSONResponseBody0() (ExposeSandboxPort409JSONResponseBody0, error) {
+	var body ExposeSandboxPort409JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromExposeSandboxPort409JSONResponseBody0 overwrites any union data inside the ExposeSandboxPort409JSONResponseBody as the provided ExposeSandboxPort409JSONResponseBody0
+func (t *ExposeSandboxPort409JSONResponseBody) FromExposeSandboxPort409JSONResponseBody0(v ExposeSandboxPort409JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeExposeSandboxPort409JSONResponseBody0 performs a merge with any union data inside the ExposeSandboxPort409JSONResponseBody, using the provided ExposeSandboxPort409JSONResponseBody0
+func (t *ExposeSandboxPort409JSONResponseBody) MergeExposeSandboxPort409JSONResponseBody0(v ExposeSandboxPort409JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsError returns the union data inside the ExposeSandboxPort409JSONResponseBody as a Error
+func (t ExposeSandboxPort409JSONResponseBody) AsError() (Error, error) {
+	var body Error
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromError overwrites any union data inside the ExposeSandboxPort409JSONResponseBody as the provided Error
+func (t *ExposeSandboxPort409JSONResponseBody) FromError(v Error) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeError performs a merge with any union data inside the ExposeSandboxPort409JSONResponseBody, using the provided Error
+func (t *ExposeSandboxPort409JSONResponseBody) MergeError(v Error) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExposeSandboxPort409JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExposeSandboxPort409JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsCreateSandboxSnapshot202JSONResponseBodyPlan0 returns the union data inside the CreateSandboxSnapshot202JSONResponseBody_Plan as a CreateSandboxSnapshot202JSONResponseBodyPlan0
 func (t CreateSandboxSnapshot202JSONResponseBody_Plan) AsCreateSandboxSnapshot202JSONResponseBodyPlan0() (CreateSandboxSnapshot202JSONResponseBodyPlan0, error) {
 	var body CreateSandboxSnapshot202JSONResponseBodyPlan0
@@ -21818,6 +22133,68 @@ func (t CreateTaskJSONBody_Input) MarshalJSON() ([]byte, error) {
 }
 
 func (t *CreateTaskJSONBody_Input) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateTask202JSONResponseBodyInput0 returns the union data inside the CreateTask202JSONResponseBody_Input as a CreateTask202JSONResponseBodyInput0
+func (t CreateTask202JSONResponseBody_Input) AsCreateTask202JSONResponseBodyInput0() (CreateTask202JSONResponseBodyInput0, error) {
+	var body CreateTask202JSONResponseBodyInput0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateTask202JSONResponseBodyInput0 overwrites any union data inside the CreateTask202JSONResponseBody_Input as the provided CreateTask202JSONResponseBodyInput0
+func (t *CreateTask202JSONResponseBody_Input) FromCreateTask202JSONResponseBodyInput0(v CreateTask202JSONResponseBodyInput0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateTask202JSONResponseBodyInput0 performs a merge with any union data inside the CreateTask202JSONResponseBody_Input, using the provided CreateTask202JSONResponseBodyInput0
+func (t *CreateTask202JSONResponseBody_Input) MergeCreateTask202JSONResponseBodyInput0(v CreateTask202JSONResponseBodyInput0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateTask202JSONResponseBodyInput1 returns the union data inside the CreateTask202JSONResponseBody_Input as a CreateTask202JSONResponseBodyInput1
+func (t CreateTask202JSONResponseBody_Input) AsCreateTask202JSONResponseBodyInput1() (CreateTask202JSONResponseBodyInput1, error) {
+	var body CreateTask202JSONResponseBodyInput1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateTask202JSONResponseBodyInput1 overwrites any union data inside the CreateTask202JSONResponseBody_Input as the provided CreateTask202JSONResponseBodyInput1
+func (t *CreateTask202JSONResponseBody_Input) FromCreateTask202JSONResponseBodyInput1(v CreateTask202JSONResponseBodyInput1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateTask202JSONResponseBodyInput1 performs a merge with any union data inside the CreateTask202JSONResponseBody_Input, using the provided CreateTask202JSONResponseBodyInput1
+func (t *CreateTask202JSONResponseBody_Input) MergeCreateTask202JSONResponseBodyInput1(v CreateTask202JSONResponseBodyInput1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateTask202JSONResponseBody_Input) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateTask202JSONResponseBody_Input) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -22186,8 +22563,9 @@ type ClientInterface interface {
 
 	// TriggerBuildSourceBuildWithBody Trigger a build
 	//
-	// Start a new build of the build source at the current HEAD of its
-	// branch, even if an up-to-date build already exists.
+	// Start a new build of the build source, even if an up-to-date build
+	// already exists. Builds at the current HEAD of the build source's branch
+	// unless `commitId` is specified.
 	//
 	// By default, all services linked to the build source with autodeploy enabled
 	// will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -22206,8 +22584,9 @@ type ClientInterface interface {
 
 	// TriggerBuildSourceBuild Trigger a build
 	//
-	// Start a new build of the build source at the current HEAD of its
-	// branch, even if an up-to-date build already exists.
+	// Start a new build of the build source, even if an up-to-date build
+	// already exists. Builds at the current HEAD of the build source's branch
+	// unless `commitId` is specified.
 	//
 	// By default, all services linked to the build source with autodeploy enabled
 	// will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -22777,6 +23156,8 @@ type ClientInterface interface {
 	// Delete the environment with the provided ID.
 	//
 	// Requires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response.
+	//
+	// A project's last environment can't be deleted: deletion fails with a `409` response. Delete the project instead.
 	//
 	// To delete a non-empty environment, do one of the following:
 	// - First move or delete all contained services and other resources.
@@ -23997,7 +24378,7 @@ type ClientInterface interface {
 
 	// CreateSandboxGroupWithBody Create sandbox group
 	//
-	// Create a sandbox group. The first group in a workspace becomes its default.
+	// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -24006,7 +24387,7 @@ type ClientInterface interface {
 
 	// CreateSandboxGroup Create sandbox group
 	//
-	// Create a sandbox group. The first group in a workspace becomes its default.
+	// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -24277,6 +24658,34 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /sandboxes/{sandboxId}/files/{operation}/token (the `ConnectSandboxFiles` operationId).
 	ConnectSandboxFiles(ctx context.Context, sandboxId string, operation string, params *ConnectSandboxFilesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSandboxPorts List exposed sandbox ports
+	//
+	// List configured public ports and their HTTPS URLs. Returns an empty array if no ports are exposed.
+	//
+	// Corresponds with GET /sandboxes/{sandboxId}/ports (the `ListSandboxPorts` operationId).
+	ListSandboxPorts(ctx context.Context, sandboxId string, params *ListSandboxPortsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HideSandboxPort Hide a sandbox port
+	//
+	// Hide a configured port without waking a suspended sandbox. Ports are hidden by default. Works in any status but errored. Succeeds if the port is already closed. While the sandbox has a running VM, returns only after routing to the port is revoked and its open connections, including WebSockets and streaming responses, are disconnected. If that can't be confirmed, the port stays closed and the request fails with a 503; retrying confirms again.
+	//
+	// Corresponds with DELETE /sandboxes/{sandboxId}/ports/{port} (the `HideSandboxPort` operationId).
+	HideSandboxPort(ctx context.Context, sandboxId string, port int, params *HideSandboxPortParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RetrieveSandboxPort Retrieve an exposed sandbox port
+	//
+	// Return the configured HTTPS URL without changing exposure or checking application readiness.
+	//
+	// Corresponds with GET /sandboxes/{sandboxId}/ports/{port} (the `RetrieveSandboxPort` operationId).
+	RetrieveSandboxPort(ctx context.Context, sandboxId string, port int, params *RetrieveSandboxPortParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExposeSandboxPort Expose a sandbox port
+	//
+	// Expose a port publicly. Works while the sandbox is creating, running, resuming, suspending or suspended; a sandbox without a running VM applies the port when it starts. Returns the same URL if already exposed. Changes propagate asynchronously. Render does not check application readiness.
+	//
+	// Corresponds with PUT /sandboxes/{sandboxId}/ports/{port} (the `ExposeSandboxPort` operationId).
+	ExposeSandboxPort(ctx context.Context, sandboxId string, port int, params *ExposeSandboxPortParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ConnectSandboxRun Create a connect token for a sandbox run
 	//
@@ -25495,8 +25904,9 @@ func (c *Client) ListBuildsInBuildSource(ctx context.Context, buildSourceId stri
 
 // TriggerBuildSourceBuildWithBody Trigger a build
 //
-// Start a new build of the build source at the current HEAD of its
-// branch, even if an up-to-date build already exists.
+// Start a new build of the build source, even if an up-to-date build
+// already exists. Builds at the current HEAD of the build source's branch
+// unless `commitId` is specified.
 //
 // By default, all services linked to the build source with autodeploy enabled
 // will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -25525,8 +25935,9 @@ func (c *Client) TriggerBuildSourceBuildWithBody(ctx context.Context, buildSourc
 
 // TriggerBuildSourceBuild Trigger a build
 //
-// Start a new build of the build source at the current HEAD of its
-// branch, even if an up-to-date build already exists.
+// Start a new build of the build source, even if an up-to-date build
+// already exists. Builds at the current HEAD of the build source's branch
+// unless `commitId` is specified.
 //
 // By default, all services linked to the build source with autodeploy enabled
 // will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -26686,6 +27097,8 @@ func (c *Client) CreateEnvironment(ctx context.Context, body CreateEnvironmentJS
 // Delete the environment with the provided ID.
 //
 // Requires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response.
+//
+// A project's last environment can't be deleted: deletion fails with a `409` response. Delete the project instead.
 //
 // To delete a non-empty environment, do one of the following:
 // - First move or delete all contained services and other resources.
@@ -29326,7 +29739,7 @@ func (c *Client) ListSandboxGroups(ctx context.Context, params *ListSandboxGroup
 
 // CreateSandboxGroupWithBody Create sandbox group
 //
-// Create a sandbox group. The first group in a workspace becomes its default.
+// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 //
 // Takes any type of body and a specified content type.
 //
@@ -29345,7 +29758,7 @@ func (c *Client) CreateSandboxGroupWithBody(ctx context.Context, contentType str
 
 // CreateSandboxGroup Create sandbox group
 //
-// Create a sandbox group. The first group in a workspace becomes its default.
+// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29907,6 +30320,74 @@ func (c *Client) StopSandboxExecution(ctx context.Context, sandboxId string, exe
 // Corresponds with POST /sandboxes/{sandboxId}/files/{operation}/token (the `ConnectSandboxFiles` operationId).
 func (c *Client) ConnectSandboxFiles(ctx context.Context, sandboxId string, operation string, params *ConnectSandboxFilesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewConnectSandboxFilesRequest(c.Server, sandboxId, operation, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListSandboxPorts List exposed sandbox ports
+//
+// List configured public ports and their HTTPS URLs. Returns an empty array if no ports are exposed.
+//
+// Corresponds with GET /sandboxes/{sandboxId}/ports (the `ListSandboxPorts` operationId).
+func (c *Client) ListSandboxPorts(ctx context.Context, sandboxId string, params *ListSandboxPortsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSandboxPortsRequest(c.Server, sandboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HideSandboxPort Hide a sandbox port
+//
+// Hide a configured port without waking a suspended sandbox. Ports are hidden by default. Works in any status but errored. Succeeds if the port is already closed. While the sandbox has a running VM, returns only after routing to the port is revoked and its open connections, including WebSockets and streaming responses, are disconnected. If that can't be confirmed, the port stays closed and the request fails with a 503; retrying confirms again.
+//
+// Corresponds with DELETE /sandboxes/{sandboxId}/ports/{port} (the `HideSandboxPort` operationId).
+func (c *Client) HideSandboxPort(ctx context.Context, sandboxId string, port int, params *HideSandboxPortParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHideSandboxPortRequest(c.Server, sandboxId, port, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RetrieveSandboxPort Retrieve an exposed sandbox port
+//
+// Return the configured HTTPS URL without changing exposure or checking application readiness.
+//
+// Corresponds with GET /sandboxes/{sandboxId}/ports/{port} (the `RetrieveSandboxPort` operationId).
+func (c *Client) RetrieveSandboxPort(ctx context.Context, sandboxId string, port int, params *RetrieveSandboxPortParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetrieveSandboxPortRequest(c.Server, sandboxId, port, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ExposeSandboxPort Expose a sandbox port
+//
+// Expose a port publicly. Works while the sandbox is creating, running, resuming, suspending or suspended; a sandbox without a running VM applies the port when it starts. Returns the same URL if already exposed. Changes propagate asynchronously. Render does not check application readiness.
+//
+// Corresponds with PUT /sandboxes/{sandboxId}/ports/{port} (the `ExposeSandboxPort` operationId).
+func (c *Client) ExposeSandboxPort(ctx context.Context, sandboxId string, port int, params *ExposeSandboxPortParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExposeSandboxPortRequest(c.Server, sandboxId, port, params)
 	if err != nil {
 		return nil, err
 	}
@@ -39101,42 +39582,6 @@ func NewListPathFilterValuesRequest(server string, params *ListPathFilterValuesP
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.StartTime != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "startTime", *params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.EndTime != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endTime", *params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ResolutionSeconds != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolutionSeconds", *params.ResolutionSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if params.Resource != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource", *params.Resource, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -45295,6 +45740,271 @@ func NewConnectSandboxFilesRequest(server string, sandboxId string, operation st
 	return req, nil
 }
 
+// NewListSandboxPortsRequest constructs an http.Request for the ListSandboxPorts method
+func NewListSandboxPortsRequest(server string, sandboxId string, params *ListSandboxPortsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sandboxId", sandboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/sandboxes/%s/ports", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OwnerId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHideSandboxPortRequest constructs an http.Request for the HideSandboxPort method
+func NewHideSandboxPortRequest(server string, sandboxId string, port int, params *HideSandboxPortParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sandboxId", sandboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "port", port, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/sandboxes/%s/ports/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OwnerId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRetrieveSandboxPortRequest constructs an http.Request for the RetrieveSandboxPort method
+func NewRetrieveSandboxPortRequest(server string, sandboxId string, port int, params *RetrieveSandboxPortParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sandboxId", sandboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "port", port, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/sandboxes/%s/ports/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OwnerId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewExposeSandboxPortRequest constructs an http.Request for the ExposeSandboxPort method
+func NewExposeSandboxPortRequest(server string, sandboxId string, port int, params *ExposeSandboxPortParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sandboxId", sandboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "port", port, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/sandboxes/%s/ports/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OwnerId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewConnectSandboxRunRequest constructs an http.Request for the ConnectSandboxRun method
 func NewConnectSandboxRunRequest(server string, sandboxId string, operation string, params *ConnectSandboxRunParams) (*http.Request, error) {
 	var err error
@@ -49905,8 +50615,9 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerBuildSourceBuildWithBodyWithResponse Trigger a build
 	//
-	// Start a new build of the build source at the current HEAD of its
-	// branch, even if an up-to-date build already exists.
+	// Start a new build of the build source, even if an up-to-date build
+	// already exists. Builds at the current HEAD of the build source's branch
+	// unless `commitId` is specified.
 	//
 	// By default, all services linked to the build source with autodeploy enabled
 	// will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -49925,8 +50636,9 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerBuildSourceBuildWithResponse Trigger a build
 	//
-	// Start a new build of the build source at the current HEAD of its
-	// branch, even if an up-to-date build already exists.
+	// Start a new build of the build source, even if an up-to-date build
+	// already exists. Builds at the current HEAD of the build source's branch
+	// unless `commitId` is specified.
 	//
 	// By default, all services linked to the build source with autodeploy enabled
 	// will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -50552,6 +51264,8 @@ type ClientWithResponsesInterface interface {
 	// Delete the environment with the provided ID.
 	//
 	// Requires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response.
+	//
+	// A project's last environment can't be deleted: deletion fails with a `409` response. Delete the project instead.
 	//
 	// To delete a non-empty environment, do one of the following:
 	// - First move or delete all contained services and other resources.
@@ -51966,7 +52680,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSandboxGroupWithBodyWithResponse Create sandbox group
 	//
-	// Create a sandbox group. The first group in a workspace becomes its default.
+	// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -51975,7 +52689,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSandboxGroupWithResponse Create sandbox group
 	//
-	// Create a sandbox group. The first group in a workspace becomes its default.
+	// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -52280,6 +52994,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /sandboxes/{sandboxId}/files/{operation}/token (the `ConnectSandboxFiles` operationId).
 	ConnectSandboxFilesWithResponse(ctx context.Context, sandboxId string, operation string, params *ConnectSandboxFilesParams, reqEditors ...RequestEditorFn) (*ConnectSandboxFilesResponse, error)
+
+	// ListSandboxPortsWithResponse List exposed sandbox ports
+	//
+	// List configured public ports and their HTTPS URLs. Returns an empty array if no ports are exposed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /sandboxes/{sandboxId}/ports (the `ListSandboxPorts` operationId).
+	ListSandboxPortsWithResponse(ctx context.Context, sandboxId string, params *ListSandboxPortsParams, reqEditors ...RequestEditorFn) (*ListSandboxPortsResponse, error)
+
+	// HideSandboxPortWithResponse Hide a sandbox port
+	//
+	// Hide a configured port without waking a suspended sandbox. Ports are hidden by default. Works in any status but errored. Succeeds if the port is already closed. While the sandbox has a running VM, returns only after routing to the port is revoked and its open connections, including WebSockets and streaming responses, are disconnected. If that can't be confirmed, the port stays closed and the request fails with a 503; retrying confirms again.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /sandboxes/{sandboxId}/ports/{port} (the `HideSandboxPort` operationId).
+	HideSandboxPortWithResponse(ctx context.Context, sandboxId string, port int, params *HideSandboxPortParams, reqEditors ...RequestEditorFn) (*HideSandboxPortResponse, error)
+
+	// RetrieveSandboxPortWithResponse Retrieve an exposed sandbox port
+	//
+	// Return the configured HTTPS URL without changing exposure or checking application readiness.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /sandboxes/{sandboxId}/ports/{port} (the `RetrieveSandboxPort` operationId).
+	RetrieveSandboxPortWithResponse(ctx context.Context, sandboxId string, port int, params *RetrieveSandboxPortParams, reqEditors ...RequestEditorFn) (*RetrieveSandboxPortResponse, error)
+
+	// ExposeSandboxPortWithResponse Expose a sandbox port
+	//
+	// Expose a port publicly. Works while the sandbox is creating, running, resuming, suspending or suspended; a sandbox without a running VM applies the port when it starts. Returns the same URL if already exposed. Changes propagate asynchronously. Render does not check application readiness.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /sandboxes/{sandboxId}/ports/{port} (the `ExposeSandboxPort` operationId).
+	ExposeSandboxPortWithResponse(ctx context.Context, sandboxId string, port int, params *ExposeSandboxPortParams, reqEditors ...RequestEditorFn) (*ExposeSandboxPortResponse, error)
 
 	// ConnectSandboxRunWithResponse Create a connect token for a sandbox run
 	//
@@ -54161,6 +54911,8 @@ type ListBuildSourcesResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -54234,6 +54986,11 @@ func (r ListBuildSourcesResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListBuildSourcesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListBuildSourcesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
@@ -54485,6 +55242,8 @@ type DeleteBuildSourceResponse struct {
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -54511,6 +55270,11 @@ func (r DeleteBuildSourceResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DeleteBuildSourceResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteBuildSourceResponse) GetJSON409() *Error {
+	return r.JSON409
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
@@ -54618,6 +55382,8 @@ type GetBuildSourceResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -54690,6 +55456,11 @@ func (r GetBuildSourceResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetBuildSourceResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetBuildSourceResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -55136,6 +55907,11 @@ type TriggerBuildSourceBuildResponse struct {
 			RegistryCredentialId *string `json:"registryCredentialId,omitempty"`
 		} `json:"image,omitempty"`
 
+		// QueuedServices Services in `deploy.serviceScope` whose deploy waits in the service's queue behind a deploy in progress, because the workspace's overlapping deploy policy is Wait. The queued deploy starts when the one in progress ends.
+		QueuedServices []struct {
+			ServiceId string `json:"serviceId"`
+		} `json:"queuedServices"`
+
 		// SkippedServices Services in `deploy.serviceScope` that did not get a deploy, with the reason for each. The build still runs for the other services. For `autodeploy_only`, suspended services are not listed.
 		SkippedServices []struct {
 			// Reason Why the service did not get a deploy:
@@ -55197,6 +55973,11 @@ func (r TriggerBuildSourceBuildResponse) GetJSON201() *struct {
 		Ref                  *string `json:"ref,omitempty"`
 		RegistryCredentialId *string `json:"registryCredentialId,omitempty"`
 	} `json:"image,omitempty"`
+
+	// QueuedServices Services in `deploy.serviceScope` whose deploy waits in the service's queue behind a deploy in progress, because the workspace's overlapping deploy policy is Wait. The queued deploy starts when the one in progress ends.
+	QueuedServices []struct {
+		ServiceId string `json:"serviceId"`
+	} `json:"queuedServices"`
 
 	// SkippedServices Services in `deploy.serviceScope` that did not get a deploy, with the reason for each. The build still runs for the other services. For `autodeploy_only`, suspended services are not listed.
 	SkippedServices []struct {
@@ -56595,8 +57376,8 @@ type AddOrUpdateBuildSourceSecretFileResponse429Headers struct {
 type AddOrUpdateBuildSourceSecretFileResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *SecretFile
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecretFile
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -56619,9 +57400,9 @@ type AddOrUpdateBuildSourceSecretFileResponse struct {
 	Headers429 *AddOrUpdateBuildSourceSecretFileResponse429Headers
 }
 
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r AddOrUpdateBuildSourceSecretFileResponse) GetJSON201() *SecretFile {
-	return r.JSON201
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddOrUpdateBuildSourceSecretFileResponse) GetJSON200() *SecretFile {
+	return r.JSON200
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
@@ -56911,6 +57692,8 @@ type CancelCronJobRunResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -56926,6 +57709,11 @@ type CancelCronJobRunResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CancelCronJobRunResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CancelCronJobRunResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -56992,6 +57780,8 @@ type RunCronJobResponse struct {
 	JSON200 *CronJobRun
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -57012,6 +57802,11 @@ func (r RunCronJobResponse) GetJSON200() *CronJobRun {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RunCronJobResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RunCronJobResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -58218,8 +59013,8 @@ type ListSnapshotsResponse429Headers struct {
 type ListSnapshotsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *[]DiskSnapshot
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]DiskSnapshot
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -58242,9 +59037,9 @@ type ListSnapshotsResponse struct {
 	Headers429 *ListSnapshotsResponse429Headers
 }
 
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r ListSnapshotsResponse) GetJSON201() *[]DiskSnapshot {
-	return r.JSON201
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSnapshotsResponse) GetJSON200() *[]DiskSnapshot {
+	return r.JSON200
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
@@ -58467,11 +59262,13 @@ type ListEnvGroupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]EnvGroupMeta
+	JSON200 *[]EnvGroupWithCursor
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -58485,7 +59282,7 @@ type ListEnvGroupsResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListEnvGroupsResponse) GetJSON200() *[]EnvGroupMeta {
+func (r ListEnvGroupsResponse) GetJSON200() *[]EnvGroupWithCursor {
 	return r.JSON200
 }
 
@@ -58497,6 +59294,11 @@ func (r ListEnvGroupsResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListEnvGroupsResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListEnvGroupsResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -58565,6 +59367,8 @@ type CreateEnvGroupResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -58590,6 +59394,11 @@ func (r CreateEnvGroupResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateEnvGroupResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateEnvGroupResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -58656,6 +59465,8 @@ type DeleteEnvGroupResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -58676,6 +59487,11 @@ func (r DeleteEnvGroupResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteEnvGroupResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteEnvGroupResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -58744,6 +59560,8 @@ type RetrieveEnvGroupResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -58769,6 +59587,11 @@ func (r RetrieveEnvGroupResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveEnvGroupResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveEnvGroupResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -58837,6 +59660,8 @@ type UpdateEnvGroupResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -58862,6 +59687,11 @@ func (r UpdateEnvGroupResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateEnvGroupResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateEnvGroupResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -58928,6 +59758,8 @@ type DeleteEnvGroupEnvVarResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -58948,6 +59780,11 @@ func (r DeleteEnvGroupEnvVarResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteEnvGroupEnvVarResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteEnvGroupEnvVarResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59016,6 +59853,8 @@ type RetrieveEnvGroupEnvVarResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59041,6 +59880,11 @@ func (r RetrieveEnvGroupEnvVarResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveEnvGroupEnvVarResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveEnvGroupEnvVarResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59109,6 +59953,8 @@ type UpdateEnvGroupEnvVarResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59134,6 +59980,11 @@ func (r UpdateEnvGroupEnvVarResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateEnvGroupEnvVarResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateEnvGroupEnvVarResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59200,6 +60051,8 @@ type DeleteEnvGroupSecretFileResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59220,6 +60073,11 @@ func (r DeleteEnvGroupSecretFileResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteEnvGroupSecretFileResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteEnvGroupSecretFileResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59288,6 +60146,8 @@ type RetrieveEnvGroupSecretFileResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59313,6 +60173,11 @@ func (r RetrieveEnvGroupSecretFileResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveEnvGroupSecretFileResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveEnvGroupSecretFileResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59381,6 +60246,8 @@ type UpdateEnvGroupSecretFileResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59406,6 +60273,11 @@ func (r UpdateEnvGroupSecretFileResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateEnvGroupSecretFileResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateEnvGroupSecretFileResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59468,10 +60340,14 @@ type UnlinkServiceFromEnvGroupResponse429Headers struct {
 type UnlinkServiceFromEnvGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EnvGroup
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59484,6 +60360,11 @@ type UnlinkServiceFromEnvGroupResponse struct {
 	Headers429 *UnlinkServiceFromEnvGroupResponse429Headers
 }
 
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UnlinkServiceFromEnvGroupResponse) GetJSON200() *EnvGroup {
+	return r.JSON200
+}
+
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r UnlinkServiceFromEnvGroupResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
@@ -59492,6 +60373,11 @@ func (r UnlinkServiceFromEnvGroupResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UnlinkServiceFromEnvGroupResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UnlinkServiceFromEnvGroupResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59560,6 +60446,8 @@ type LinkServiceToEnvGroupResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59585,6 +60473,11 @@ func (r LinkServiceToEnvGroupResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r LinkServiceToEnvGroupResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r LinkServiceToEnvGroupResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59653,6 +60546,8 @@ type ListEnvironmentsResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59678,6 +60573,11 @@ func (r ListEnvironmentsResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListEnvironmentsResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListEnvironmentsResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59746,6 +60646,8 @@ type CreateEnvironmentResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59771,6 +60673,11 @@ func (r CreateEnvironmentResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateEnvironmentResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateEnvironmentResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -59837,8 +60744,12 @@ type DeleteEnvironmentResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *N409Conflict
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -59859,9 +60770,19 @@ func (r DeleteEnvironmentResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteEnvironmentResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DeleteEnvironmentResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteEnvironmentResponse) GetJSON409() *N409Conflict {
+	return r.JSON409
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
@@ -59925,6 +60846,8 @@ type RetrieveEnvironmentResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -59950,6 +60873,11 @@ func (r RetrieveEnvironmentResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveEnvironmentResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveEnvironmentResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -60018,6 +60946,8 @@ type UpdateEnvironmentResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -60043,6 +60973,11 @@ func (r UpdateEnvironmentResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateEnvironmentResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateEnvironmentResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -60109,6 +61044,8 @@ type RemoveResourcesFromEnvironmentResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -60129,6 +61066,11 @@ func (r RemoveResourcesFromEnvironmentResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RemoveResourcesFromEnvironmentResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RemoveResourcesFromEnvironmentResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -60197,8 +61139,12 @@ type AddResourcesToEnvironmentResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -60224,9 +61170,19 @@ func (r AddResourcesToEnvironmentResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
 }
 
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AddResourcesToEnvironmentResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r AddResourcesToEnvironmentResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AddResourcesToEnvironmentResponse) GetJSON409() *Error {
+	return r.JSON409
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
@@ -61062,7 +62018,7 @@ type ListFlowRunStepsResponse struct {
 			ChildTaskRunId *string    `json:"childTaskRunId,omitempty"`
 			CompletedAt    *time.Time `json:"completedAt,omitempty"`
 
-			// Name For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps.
+			// Name The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps.
 			Name *string `json:"name,omitempty"`
 
 			// Seq The step's position in the flow run. Steps are numbered densely in the order the flow started them.
@@ -61075,7 +62031,7 @@ type ListFlowRunStepsResponse struct {
 			// StepKey The SDK's key for the step.
 			StepKey string `json:"stepKey"`
 
-			// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.
+			// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.
 			Type ListFlowRunSteps200JSONResponseBodyStepsType `json:"type"`
 
 			// WakeAt For sleep steps, when the sleep ends.
@@ -61114,7 +62070,7 @@ func (r ListFlowRunStepsResponse) GetJSON200() *struct {
 		ChildTaskRunId *string    `json:"childTaskRunId,omitempty"`
 		CompletedAt    *time.Time `json:"completedAt,omitempty"`
 
-		// Name For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps.
+		// Name The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps.
 		Name *string `json:"name,omitempty"`
 
 		// Seq The step's position in the flow run. Steps are numbered densely in the order the flow started them.
@@ -61127,7 +62083,7 @@ func (r ListFlowRunStepsResponse) GetJSON200() *struct {
 		// StepKey The SDK's key for the step.
 		StepKey string `json:"stepKey"`
 
-		// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.
+		// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.
 		Type ListFlowRunSteps200JSONResponseBodyStepsType `json:"type"`
 
 		// WakeAt For sleep steps, when the sleep ends.
@@ -61233,7 +62189,7 @@ type GetFlowRunStepResponse struct {
 		// Input The step's input. For detached steps, the input of the child task run.
 		Input interface{} `json:"input,omitempty"`
 
-		// Name For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps.
+		// Name The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps.
 		Name *string `json:"name,omitempty"`
 
 		// Result The step's result. Present only when the step succeeded; null when the step returned no value.
@@ -61249,7 +62205,7 @@ type GetFlowRunStepResponse struct {
 		// StepKey The SDK's key for the step.
 		StepKey string `json:"stepKey"`
 
-		// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.
+		// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.
 		Type GetFlowRunStep200JSONResponseBodyType `json:"type"`
 
 		// WakeAt For sleep steps, when the sleep ends.
@@ -61294,7 +62250,7 @@ func (r GetFlowRunStepResponse) GetJSON200() *struct {
 	// Input The step's input. For detached steps, the input of the child task run.
 	Input interface{} `json:"input,omitempty"`
 
-	// Name For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps.
+	// Name The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps.
 	Name *string `json:"name,omitempty"`
 
 	// Result The step's result. Present only when the step succeeded; null when the step returned no value.
@@ -61310,7 +62266,7 @@ func (r GetFlowRunStepResponse) GetJSON200() *struct {
 	// StepKey The SDK's key for the step.
 	StepKey string `json:"stepKey"`
 
-	// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.
+	// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.
 	Type GetFlowRunStep200JSONResponseBodyType `json:"type"`
 
 	// WakeAt For sleep steps, when the sleep ends.
@@ -61723,6 +62679,8 @@ type ListKeyValueResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -61750,6 +62708,11 @@ func (r ListKeyValueResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListKeyValueResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListKeyValueResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -61823,6 +62786,8 @@ type CreateKeyValueResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -61848,6 +62813,11 @@ func (r CreateKeyValueResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateKeyValueResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateKeyValueResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -61914,6 +62884,8 @@ type DeleteKeyValueResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -61934,6 +62906,11 @@ func (r DeleteKeyValueResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteKeyValueResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteKeyValueResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -62002,6 +62979,8 @@ type RetrieveKeyValueResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -62027,6 +63006,11 @@ func (r RetrieveKeyValueResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveKeyValueResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveKeyValueResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -62095,6 +63079,8 @@ type UpdateKeyValueResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -62122,6 +63108,11 @@ func (r UpdateKeyValueResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateKeyValueResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateKeyValueResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -62195,6 +63186,8 @@ type RetrieveKeyValueConnectionInfoResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -62220,6 +63213,11 @@ func (r RetrieveKeyValueConnectionInfoResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveKeyValueConnectionInfoResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveKeyValueConnectionInfoResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -62614,6 +63612,8 @@ type DeleteOwnerLogStreamResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -62634,6 +63634,11 @@ func (r DeleteOwnerLogStreamResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteOwnerLogStreamResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteOwnerLogStreamResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -63096,6 +64101,8 @@ type DeleteResourceLogStreamResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -63116,6 +64123,11 @@ func (r DeleteResourceLogStreamResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteResourceLogStreamResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteResourceLogStreamResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -64097,18 +65109,42 @@ func (r TriggerMaintenanceResponse) ContentType() string {
 	return ""
 }
 
+// DeleteOwnerMetricsStreamResponse429Headers the declared response headers of an HTTP 429 response for DeleteOwnerMetricsStream
+type DeleteOwnerMetricsStreamResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type DeleteOwnerMetricsStreamResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *DeleteOwnerMetricsStreamResponse429Headers
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r DeleteOwnerMetricsStreamResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteOwnerMetricsStreamResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r DeleteOwnerMetricsStreamResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -64145,6 +65181,14 @@ func (r DeleteOwnerMetricsStreamResponse) ContentType() string {
 	return ""
 }
 
+// GetOwnerMetricsStreamResponse429Headers the declared response headers of an HTTP 429 response for GetOwnerMetricsStream
+type GetOwnerMetricsStreamResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetOwnerMetricsStreamResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64161,8 +65205,12 @@ type GetOwnerMetricsStreamResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetOwnerMetricsStreamResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64182,6 +65230,11 @@ func (r GetOwnerMetricsStreamResponse) GetJSON200() *struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetOwnerMetricsStreamResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetOwnerMetricsStreamResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -64218,6 +65271,14 @@ func (r GetOwnerMetricsStreamResponse) ContentType() string {
 	return ""
 }
 
+// UpsertOwnerMetricsStreamResponse429Headers the declared response headers of an HTTP 429 response for UpsertOwnerMetricsStream
+type UpsertOwnerMetricsStreamResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type UpsertOwnerMetricsStreamResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64234,8 +65295,14 @@ type UpsertOwnerMetricsStreamResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UpsertOwnerMetricsStreamResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64255,6 +65322,16 @@ func (r UpsertOwnerMetricsStreamResponse) GetJSON200() *struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r UpsertOwnerMetricsStreamResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpsertOwnerMetricsStreamResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UpsertOwnerMetricsStreamResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -64291,6 +65368,14 @@ func (r UpsertOwnerMetricsStreamResponse) ContentType() string {
 	return ""
 }
 
+// GetActiveConnectionsResponse429Headers the declared response headers of an HTTP 429 response for GetActiveConnections
+type GetActiveConnectionsResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetActiveConnectionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64321,8 +65406,12 @@ type GetActiveConnectionsResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetActiveConnectionsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64361,6 +65450,11 @@ func (r GetActiveConnectionsResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetActiveConnectionsResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetActiveConnectionsResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -64395,6 +65489,14 @@ func (r GetActiveConnectionsResponse) ContentType() string {
 	return ""
 }
 
+// GetBandwidthResponse429Headers the declared response headers of an HTTP 429 response for GetBandwidth
+type GetBandwidthResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetBandwidthResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64425,8 +65527,12 @@ type GetBandwidthResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetBandwidthResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64465,6 +65571,11 @@ func (r GetBandwidthResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetBandwidthResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetBandwidthResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -64499,54 +65610,74 @@ func (r GetBandwidthResponse) ContentType() string {
 	return ""
 }
 
+// GetBandwidthSourcesResponse429Headers the declared response headers of an HTTP 429 response for GetBandwidthSources
+type GetBandwidthSourcesResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetBandwidthSourcesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data *[]struct {
-			Labels *struct {
-				// Resource Example: srv-abc123
-				Resource *string `json:"resource,omitempty"`
+	JSON200 *[]struct {
+		// Labels List of labels describing the time series
+		Labels []struct {
+			// Field Example: service
+			Field string `json:"field"`
 
-				// TrafficSource Example: http
-				TrafficSource *GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource `json:"trafficSource,omitempty"`
-			} `json:"labels,omitempty"`
-			Values *[]struct {
-				// Timestamp Example: 1709856000
-				Timestamp *int `json:"timestamp,omitempty"`
+			// Value Example: srv-xxxxx
+			Value string `json:"value"`
+		} `json:"labels"`
 
-				// Value Example: 100
-				Value *float32 `json:"value,omitempty"`
-			} `json:"values,omitempty"`
-		} `json:"data,omitempty"`
+		// Unit Example: GB
+		Unit string `json:"unit"`
+
+		// Values The values of the time series
+		Values []struct {
+			// Timestamp Example: 2021-06-17T08:15:30Z
+			Timestamp time.Time `json:"timestamp"`
+
+			// Value Example: 1
+			Value float32 `json:"value"`
+		} `json:"values"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetBandwidthSourcesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetBandwidthSourcesResponse) GetJSON200() *struct {
-	Data *[]struct {
-		Labels *struct {
-			// Resource Example: srv-abc123
-			Resource *string `json:"resource,omitempty"`
+func (r GetBandwidthSourcesResponse) GetJSON200() *[]struct {
+	// Labels List of labels describing the time series
+	Labels []struct {
+		// Field Example: service
+		Field string `json:"field"`
 
-			// TrafficSource Example: http
-			TrafficSource *GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource `json:"trafficSource,omitempty"`
-		} `json:"labels,omitempty"`
-		Values *[]struct {
-			// Timestamp Example: 1709856000
-			Timestamp *int `json:"timestamp,omitempty"`
+		// Value Example: srv-xxxxx
+		Value string `json:"value"`
+	} `json:"labels"`
 
-			// Value Example: 100
-			Value *float32 `json:"value,omitempty"`
-		} `json:"values,omitempty"`
-	} `json:"data,omitempty"`
+	// Unit Example: GB
+	Unit string `json:"unit"`
+
+	// Values The values of the time series
+	Values []struct {
+		// Timestamp Example: 2021-06-17T08:15:30Z
+		Timestamp time.Time `json:"timestamp"`
+
+		// Value Example: 1
+		Value float32 `json:"value"`
+	} `json:"values"`
 } {
 	return r.JSON200
 }
@@ -64559,6 +65690,11 @@ func (r GetBandwidthSourcesResponse) GetJSON400() *Error {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r GetBandwidthSourcesResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetBandwidthSourcesResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -64595,6 +65731,14 @@ func (r GetBandwidthSourcesResponse) ContentType() string {
 	return ""
 }
 
+// GetCpuResponse429Headers the declared response headers of an HTTP 429 response for GetCpu
+type GetCpuResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetCpuResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64625,8 +65769,12 @@ type GetCpuResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetCpuResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64665,6 +65813,11 @@ func (r GetCpuResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetCpuResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetCpuResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -64699,6 +65852,14 @@ func (r GetCpuResponse) ContentType() string {
 	return ""
 }
 
+// GetCpuLimitResponse429Headers the declared response headers of an HTTP 429 response for GetCpuLimit
+type GetCpuLimitResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetCpuLimitResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64729,8 +65890,12 @@ type GetCpuLimitResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetCpuLimitResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64769,6 +65934,11 @@ func (r GetCpuLimitResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetCpuLimitResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetCpuLimitResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -64803,6 +65973,14 @@ func (r GetCpuLimitResponse) ContentType() string {
 	return ""
 }
 
+// GetCpuTargetResponse429Headers the declared response headers of an HTTP 429 response for GetCpuTarget
+type GetCpuTargetResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetCpuTargetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64833,8 +66011,12 @@ type GetCpuTargetResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetCpuTargetResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64873,6 +66055,11 @@ func (r GetCpuTargetResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetCpuTargetResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetCpuTargetResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -64907,6 +66094,14 @@ func (r GetCpuTargetResponse) ContentType() string {
 	return ""
 }
 
+// GetDiskCapacityResponse429Headers the declared response headers of an HTTP 429 response for GetDiskCapacity
+type GetDiskCapacityResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetDiskCapacityResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -64937,8 +66132,12 @@ type GetDiskCapacityResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetDiskCapacityResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -64977,6 +66176,11 @@ func (r GetDiskCapacityResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetDiskCapacityResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetDiskCapacityResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65011,6 +66215,14 @@ func (r GetDiskCapacityResponse) ContentType() string {
 	return ""
 }
 
+// GetDiskUsageResponse429Headers the declared response headers of an HTTP 429 response for GetDiskUsage
+type GetDiskUsageResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetDiskUsageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65041,8 +66253,12 @@ type GetDiskUsageResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetDiskUsageResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65081,6 +66297,11 @@ func (r GetDiskUsageResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetDiskUsageResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetDiskUsageResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65115,6 +66336,14 @@ func (r GetDiskUsageResponse) ContentType() string {
 	return ""
 }
 
+// ListApplicationFilterValuesResponse429Headers the declared response headers of an HTTP 429 response for ListApplicationFilterValues
+type ListApplicationFilterValuesResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type ListApplicationFilterValuesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65127,8 +66356,12 @@ type ListApplicationFilterValuesResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *ListApplicationFilterValuesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65147,6 +66380,11 @@ func (r ListApplicationFilterValuesResponse) GetJSON400() *N400MetricsBadRequest
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r ListApplicationFilterValuesResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListApplicationFilterValuesResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -65183,6 +66421,14 @@ func (r ListApplicationFilterValuesResponse) ContentType() string {
 	return ""
 }
 
+// ListHttpFilterValuesResponse429Headers the declared response headers of an HTTP 429 response for ListHttpFilterValues
+type ListHttpFilterValuesResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type ListHttpFilterValuesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65195,8 +66441,12 @@ type ListHttpFilterValuesResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *ListHttpFilterValuesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65215,6 +66465,11 @@ func (r ListHttpFilterValuesResponse) GetJSON400() *N400MetricsBadRequest {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r ListHttpFilterValuesResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListHttpFilterValuesResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -65251,6 +66506,14 @@ func (r ListHttpFilterValuesResponse) ContentType() string {
 	return ""
 }
 
+// ListPathFilterValuesResponse429Headers the declared response headers of an HTTP 429 response for ListPathFilterValues
+type ListPathFilterValuesResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type ListPathFilterValuesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65260,8 +66523,14 @@ type ListPathFilterValuesResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *N503ServiceUnavailable
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *ListPathFilterValuesResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65279,9 +66548,19 @@ func (r ListPathFilterValuesResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListPathFilterValuesResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r ListPathFilterValuesResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ListPathFilterValuesResponse) GetJSON503() *N503ServiceUnavailable {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -65311,6 +66590,14 @@ func (r ListPathFilterValuesResponse) ContentType() string {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
+}
+
+// GetHttpLatencyResponse429Headers the declared response headers of an HTTP 429 response for GetHttpLatency
+type GetHttpLatencyResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
 }
 
 type GetHttpLatencyResponse struct {
@@ -65343,8 +66630,12 @@ type GetHttpLatencyResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetHttpLatencyResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65383,6 +66674,11 @@ func (r GetHttpLatencyResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetHttpLatencyResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetHttpLatencyResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65417,6 +66713,14 @@ func (r GetHttpLatencyResponse) ContentType() string {
 	return ""
 }
 
+// GetHttpRequestsResponse429Headers the declared response headers of an HTTP 429 response for GetHttpRequests
+type GetHttpRequestsResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetHttpRequestsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65447,8 +66751,12 @@ type GetHttpRequestsResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetHttpRequestsResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65487,6 +66795,11 @@ func (r GetHttpRequestsResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetHttpRequestsResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetHttpRequestsResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65521,6 +66834,14 @@ func (r GetHttpRequestsResponse) ContentType() string {
 	return ""
 }
 
+// GetInstanceCountResponse429Headers the declared response headers of an HTTP 429 response for GetInstanceCount
+type GetInstanceCountResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetInstanceCountResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65551,8 +66872,12 @@ type GetInstanceCountResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetInstanceCountResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65591,6 +66916,11 @@ func (r GetInstanceCountResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetInstanceCountResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetInstanceCountResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65625,6 +66955,14 @@ func (r GetInstanceCountResponse) ContentType() string {
 	return ""
 }
 
+// GetMemoryResponse429Headers the declared response headers of an HTTP 429 response for GetMemory
+type GetMemoryResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetMemoryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65655,8 +66993,12 @@ type GetMemoryResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetMemoryResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65695,6 +67037,11 @@ func (r GetMemoryResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMemoryResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetMemoryResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65729,6 +67076,14 @@ func (r GetMemoryResponse) ContentType() string {
 	return ""
 }
 
+// GetMemoryLimitResponse429Headers the declared response headers of an HTTP 429 response for GetMemoryLimit
+type GetMemoryLimitResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetMemoryLimitResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65759,8 +67114,12 @@ type GetMemoryLimitResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetMemoryLimitResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65799,6 +67158,11 @@ func (r GetMemoryLimitResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMemoryLimitResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetMemoryLimitResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65833,6 +67197,14 @@ func (r GetMemoryLimitResponse) ContentType() string {
 	return ""
 }
 
+// GetMemoryTargetResponse429Headers the declared response headers of an HTTP 429 response for GetMemoryTarget
+type GetMemoryTargetResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetMemoryTargetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65863,8 +67235,12 @@ type GetMemoryTargetResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetMemoryTargetResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65903,6 +67279,11 @@ func (r GetMemoryTargetResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMemoryTargetResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetMemoryTargetResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -65937,6 +67318,14 @@ func (r GetMemoryTargetResponse) ContentType() string {
 	return ""
 }
 
+// GetPostgresDatabaseSizeResponse429Headers the declared response headers of an HTTP 429 response for GetPostgresDatabaseSize
+type GetPostgresDatabaseSizeResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetPostgresDatabaseSizeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65965,8 +67354,12 @@ type GetPostgresDatabaseSizeResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetPostgresDatabaseSizeResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -65998,6 +67391,11 @@ func (r GetPostgresDatabaseSizeResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPostgresDatabaseSizeResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetPostgresDatabaseSizeResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66034,6 +67432,14 @@ func (r GetPostgresDatabaseSizeResponse) ContentType() string {
 	return ""
 }
 
+// GetPostgresLoadResponse429Headers the declared response headers of an HTTP 429 response for GetPostgresLoad
+type GetPostgresLoadResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetPostgresLoadResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66062,8 +67468,12 @@ type GetPostgresLoadResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetPostgresLoadResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66095,6 +67505,11 @@ func (r GetPostgresLoadResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPostgresLoadResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetPostgresLoadResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66131,6 +67546,14 @@ func (r GetPostgresLoadResponse) ContentType() string {
 	return ""
 }
 
+// GetPostgresReplicationSlotActiveResponse429Headers the declared response headers of an HTTP 429 response for GetPostgresReplicationSlotActive
+type GetPostgresReplicationSlotActiveResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetPostgresReplicationSlotActiveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66159,8 +67582,12 @@ type GetPostgresReplicationSlotActiveResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetPostgresReplicationSlotActiveResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66192,6 +67619,11 @@ func (r GetPostgresReplicationSlotActiveResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPostgresReplicationSlotActiveResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetPostgresReplicationSlotActiveResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66228,6 +67660,14 @@ func (r GetPostgresReplicationSlotActiveResponse) ContentType() string {
 	return ""
 }
 
+// GetPostgresReplicationSlotLagResponse429Headers the declared response headers of an HTTP 429 response for GetPostgresReplicationSlotLag
+type GetPostgresReplicationSlotLagResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetPostgresReplicationSlotLagResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66256,8 +67696,12 @@ type GetPostgresReplicationSlotLagResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetPostgresReplicationSlotLagResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66289,6 +67733,11 @@ func (r GetPostgresReplicationSlotLagResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPostgresReplicationSlotLagResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetPostgresReplicationSlotLagResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66325,6 +67774,14 @@ func (r GetPostgresReplicationSlotLagResponse) ContentType() string {
 	return ""
 }
 
+// GetPostgresReplicationSlotRetainedWalResponse429Headers the declared response headers of an HTTP 429 response for GetPostgresReplicationSlotRetainedWal
+type GetPostgresReplicationSlotRetainedWalResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetPostgresReplicationSlotRetainedWalResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66353,8 +67810,12 @@ type GetPostgresReplicationSlotRetainedWalResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetPostgresReplicationSlotRetainedWalResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66386,6 +67847,11 @@ func (r GetPostgresReplicationSlotRetainedWalResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPostgresReplicationSlotRetainedWalResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetPostgresReplicationSlotRetainedWalResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66422,6 +67888,14 @@ func (r GetPostgresReplicationSlotRetainedWalResponse) ContentType() string {
 	return ""
 }
 
+// GetPostgresTransactionIdExhaustionResponse429Headers the declared response headers of an HTTP 429 response for GetPostgresTransactionIdExhaustion
+type GetPostgresTransactionIdExhaustionResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetPostgresTransactionIdExhaustionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66450,8 +67924,12 @@ type GetPostgresTransactionIdExhaustionResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetPostgresTransactionIdExhaustionResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66483,6 +67961,11 @@ func (r GetPostgresTransactionIdExhaustionResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPostgresTransactionIdExhaustionResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetPostgresTransactionIdExhaustionResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66519,6 +68002,14 @@ func (r GetPostgresTransactionIdExhaustionResponse) ContentType() string {
 	return ""
 }
 
+// GetPostgresTransactionIdExhaustionLimitResponse429Headers the declared response headers of an HTTP 429 response for GetPostgresTransactionIdExhaustionLimit
+type GetPostgresTransactionIdExhaustionLimitResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetPostgresTransactionIdExhaustionLimitResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66547,8 +68038,12 @@ type GetPostgresTransactionIdExhaustionLimitResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetPostgresTransactionIdExhaustionLimitResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66580,6 +68075,11 @@ func (r GetPostgresTransactionIdExhaustionLimitResponse) GetJSON200() *[]struct 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetPostgresTransactionIdExhaustionLimitResponse) GetJSON400() *N400BadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetPostgresTransactionIdExhaustionLimitResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66616,6 +68116,14 @@ func (r GetPostgresTransactionIdExhaustionLimitResponse) ContentType() string {
 	return ""
 }
 
+// GetReplicationLagResponse429Headers the declared response headers of an HTTP 429 response for GetReplicationLag
+type GetReplicationLagResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetReplicationLagResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66646,8 +68154,12 @@ type GetReplicationLagResponse struct {
 	JSON400 *N400MetricsBadRequest
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetReplicationLagResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66686,6 +68198,11 @@ func (r GetReplicationLagResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetReplicationLagResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetReplicationLagResponse) GetJSON500() *N500InternalServerError {
 	return r.JSON500
@@ -66720,6 +68237,14 @@ func (r GetReplicationLagResponse) ContentType() string {
 	return ""
 }
 
+// GetTaskRunsCompletedResponse429Headers the declared response headers of an HTTP 429 response for GetTaskRunsCompleted
+type GetTaskRunsCompletedResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetTaskRunsCompletedResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66748,8 +68273,12 @@ type GetTaskRunsCompletedResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400TaskRunMetricsBadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetTaskRunsCompletedResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66781,6 +68310,11 @@ func (r GetTaskRunsCompletedResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetTaskRunsCompletedResponse) GetJSON400() *N400TaskRunMetricsBadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetTaskRunsCompletedResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66817,6 +68351,14 @@ func (r GetTaskRunsCompletedResponse) ContentType() string {
 	return ""
 }
 
+// GetTaskRunsQueuedResponse429Headers the declared response headers of an HTTP 429 response for GetTaskRunsQueued
+type GetTaskRunsQueuedResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
 type GetTaskRunsQueuedResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66845,8 +68387,12 @@ type GetTaskRunsQueuedResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400TaskRunMetricsBadRequest
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetTaskRunsQueuedResponse429Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -66878,6 +68424,11 @@ func (r GetTaskRunsQueuedResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetTaskRunsQueuedResponse) GetJSON400() *N400TaskRunMetricsBadRequest {
 	return r.JSON400
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetTaskRunsQueuedResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -66929,6 +68480,8 @@ type ListNotificationOverridesResponse struct {
 	JSON200 *[]NotificationOverrideWithCursor
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -66949,6 +68502,11 @@ func (r ListNotificationOverridesResponse) GetJSON200() *[]NotificationOverrideW
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListNotificationOverridesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListNotificationOverridesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -67019,6 +68577,8 @@ type RetrieveServiceNotificationOverridesResponse struct {
 	}
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -67043,6 +68603,11 @@ func (r RetrieveServiceNotificationOverridesResponse) GetJSON200() *struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveServiceNotificationOverridesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveServiceNotificationOverridesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -67113,6 +68678,8 @@ type PatchServiceNotificationOverridesResponse struct {
 	}
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -67137,6 +68704,11 @@ func (r PatchServiceNotificationOverridesResponse) GetJSON200() *struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r PatchServiceNotificationOverridesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchServiceNotificationOverridesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -67209,6 +68781,8 @@ type RetrieveOwnerNotificationSettingsResponse struct {
 	}
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -67235,6 +68809,11 @@ func (r RetrieveOwnerNotificationSettingsResponse) GetJSON200() *struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveOwnerNotificationSettingsResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveOwnerNotificationSettingsResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -67307,6 +68886,8 @@ type PatchOwnerNotificationSettingsResponse struct {
 	}
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -67333,6 +68914,11 @@ func (r PatchOwnerNotificationSettingsResponse) GetJSON200() *struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r PatchOwnerNotificationSettingsResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchOwnerNotificationSettingsResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -67813,6 +69399,8 @@ type RetrieveOwnerMembersResponse struct {
 	JSON200 *TeamMembers
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON406 the response for an HTTP 406 `application/json` response
@@ -67837,6 +69425,11 @@ func (r RetrieveOwnerMembersResponse) GetJSON200() *TeamMembers {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveOwnerMembersResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveOwnerMembersResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68115,6 +69708,8 @@ type ListPostgresResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -68142,6 +69737,11 @@ func (r ListPostgresResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPostgresResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPostgresResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68215,6 +69815,8 @@ type CreatePostgresResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -68240,6 +69842,11 @@ func (r CreatePostgresResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreatePostgresResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreatePostgresResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68306,6 +69913,8 @@ type DeletePostgresResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -68326,6 +69935,11 @@ func (r DeletePostgresResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeletePostgresResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeletePostgresResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68394,6 +70008,8 @@ type RetrievePostgresResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -68419,6 +70035,11 @@ func (r RetrievePostgresResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrievePostgresResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrievePostgresResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68487,6 +70108,8 @@ type UpdatePostgresResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -68514,6 +70137,11 @@ func (r UpdatePostgresResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdatePostgresResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdatePostgresResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68587,6 +70215,8 @@ type RetrievePostgresConnectionInfoResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -68612,6 +70242,11 @@ func (r RetrievePostgresConnectionInfoResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrievePostgresConnectionInfoResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrievePostgresConnectionInfoResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68685,6 +70320,8 @@ type ListPostgresUsersResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -68715,6 +70352,11 @@ func (r ListPostgresUsersResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPostgresUsersResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPostgresUsersResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68888,6 +70530,8 @@ type DeletePostgresUserResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -68908,6 +70552,11 @@ func (r DeletePostgresUserResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeletePostgresUserResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeletePostgresUserResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -68982,6 +70631,8 @@ type ListPostgresExportResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -69013,6 +70664,11 @@ func (r ListPostgresExportResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPostgresExportResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPostgresExportResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -69315,6 +70971,8 @@ type ListPostgresProcessesResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -69360,6 +71018,11 @@ func (r ListPostgresProcessesResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPostgresProcessesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPostgresProcessesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -69436,6 +71099,8 @@ type ListPostgresSizesResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -69469,6 +71134,11 @@ func (r ListPostgresSizesResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPostgresSizesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPostgresSizesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -69544,6 +71214,8 @@ type ListPostgresTableScansResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -69576,6 +71248,11 @@ func (r ListPostgresTableScansResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPostgresTableScansResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPostgresTableScansResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -69666,6 +71343,8 @@ type ListPostgresTopQueriesResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -69713,6 +71392,11 @@ func (r ListPostgresTopQueriesResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListPostgresTopQueriesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPostgresTopQueriesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -69785,6 +71469,8 @@ type RetrievePostgresRecoveryInfoResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -69814,6 +71500,11 @@ func (r RetrievePostgresRecoveryInfoResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrievePostgresRecoveryInfoResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrievePostgresRecoveryInfoResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70317,6 +72008,8 @@ type ListProjectsResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -70342,6 +72035,11 @@ func (r ListProjectsResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListProjectsResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListProjectsResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70410,6 +72108,8 @@ type CreateProjectResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -70435,6 +72135,11 @@ func (r CreateProjectResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateProjectResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateProjectResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70501,6 +72206,8 @@ type DeleteProjectResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -70521,6 +72228,11 @@ func (r DeleteProjectResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteProjectResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteProjectResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70589,6 +72301,8 @@ type RetrieveProjectResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -70614,6 +72328,11 @@ func (r RetrieveProjectResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveProjectResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveProjectResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70682,6 +72401,8 @@ type UpdateProjectResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -70707,6 +72428,11 @@ func (r UpdateProjectResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateProjectResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateProjectResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70775,6 +72501,8 @@ type ListRedisResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -70802,6 +72530,11 @@ func (r ListRedisResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListRedisResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListRedisResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70875,6 +72608,8 @@ type CreateRedisResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -70900,6 +72635,11 @@ func (r CreateRedisResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateRedisResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateRedisResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -70966,6 +72706,8 @@ type DeleteRedisResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -70986,6 +72728,11 @@ func (r DeleteRedisResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteRedisResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteRedisResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -71054,6 +72801,8 @@ type RetrieveRedisResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -71079,6 +72828,11 @@ func (r RetrieveRedisResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveRedisResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveRedisResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -71147,6 +72901,8 @@ type UpdateRedisResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -71174,6 +72930,11 @@ func (r UpdateRedisResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateRedisResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateRedisResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -71247,6 +73008,8 @@ type RetrieveRedisConnectionInfoResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -71272,6 +73035,11 @@ func (r RetrieveRedisConnectionInfoResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveRedisConnectionInfoResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveRedisConnectionInfoResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -75138,6 +76906,17 @@ type CreateSandboxResponse struct {
 		// Example: 2026-04-01T18:30:00Z
 		CreatedAt time.Time `json:"createdAt"`
 
+		// ExposedPorts The exposed ports and their URLs, present when the workspace can use sandbox ingress.
+		ExposedPorts *[]struct {
+			Port int `json:"port"`
+
+			// Protocol The transport protocol. Only TCP is supported.
+			Protocol CreateSandbox201JSONResponseBodyExposedPortsProtocol `json:"protocol"`
+
+			// Url The HTTPS URL for the exposed port.
+			Url string `json:"url"`
+		} `json:"exposedPorts,omitempty"`
+
 		// Id The ID of the sandbox.
 		//
 		// Example: sbx-1cd4gcph1rs3idesc73a2b2mg
@@ -75222,6 +77001,17 @@ func (r CreateSandboxResponse) GetJSON201() *struct {
 	//
 	// Example: 2026-04-01T18:30:00Z
 	CreatedAt time.Time `json:"createdAt"`
+
+	// ExposedPorts The exposed ports and their URLs, present when the workspace can use sandbox ingress.
+	ExposedPorts *[]struct {
+		Port int `json:"port"`
+
+		// Protocol The transport protocol. Only TCP is supported.
+		Protocol CreateSandbox201JSONResponseBodyExposedPortsProtocol `json:"protocol"`
+
+		// Url The HTTPS URL for the exposed port.
+		Url string `json:"url"`
+	} `json:"exposedPorts,omitempty"`
 
 	// Id The ID of the sandbox.
 	//
@@ -75371,6 +77161,17 @@ type RetrieveSandboxResponse struct {
 		// Example: 2026-04-01T18:30:00Z
 		CreatedAt time.Time `json:"createdAt"`
 
+		// ExposedPorts The exposed ports and their URLs, present when the workspace can use sandbox ingress.
+		ExposedPorts *[]struct {
+			Port int `json:"port"`
+
+			// Protocol The transport protocol. Only TCP is supported.
+			Protocol RetrieveSandbox200JSONResponseBodyExposedPortsProtocol `json:"protocol"`
+
+			// Url The HTTPS URL for the exposed port.
+			Url string `json:"url"`
+		} `json:"exposedPorts,omitempty"`
+
 		// Id The ID of the sandbox.
 		//
 		// Example: sbx-1cd4gcph1rs3idesc73a2b2mg
@@ -75451,6 +77252,17 @@ func (r RetrieveSandboxResponse) GetJSON200() *struct {
 	//
 	// Example: 2026-04-01T18:30:00Z
 	CreatedAt time.Time `json:"createdAt"`
+
+	// ExposedPorts The exposed ports and their URLs, present when the workspace can use sandbox ingress.
+	ExposedPorts *[]struct {
+		Port int `json:"port"`
+
+		// Protocol The transport protocol. Only TCP is supported.
+		Protocol RetrieveSandbox200JSONResponseBodyExposedPortsProtocol `json:"protocol"`
+
+		// Url The HTTPS URL for the exposed port.
+		Url string `json:"url"`
+	} `json:"exposedPorts,omitempty"`
 
 	// Id The ID of the sandbox.
 	//
@@ -76089,6 +77901,447 @@ func (r ConnectSandboxFilesResponse) ContentType() string {
 	return ""
 }
 
+// ListSandboxPortsResponse429Headers the declared response headers of an HTTP 429 response for ListSandboxPorts
+type ListSandboxPortsResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
+type ListSandboxPortsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		Port int `json:"port"`
+
+		// Protocol The transport protocol. Only TCP is supported.
+		Protocol ListSandboxPorts200JSONResponseBodyProtocol `json:"protocol"`
+
+		// Url The HTTPS URL for the exposed port.
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *ListSandboxPortsResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSandboxPortsResponse) GetJSON200() *[]struct {
+	Port int `json:"port"`
+
+	// Protocol The transport protocol. Only TCP is supported.
+	Protocol ListSandboxPorts200JSONResponseBodyProtocol `json:"protocol"`
+
+	// Url The HTTPS URL for the exposed port.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListSandboxPortsResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListSandboxPortsResponse) GetJSON401() *N401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListSandboxPortsResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListSandboxPortsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListSandboxPortsResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListSandboxPortsResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSandboxPortsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSandboxPortsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSandboxPortsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSandboxPortsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// HideSandboxPortResponse429Headers the declared response headers of an HTTP 429 response for HideSandboxPort
+type HideSandboxPortResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
+type HideSandboxPortResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *N409Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *HideSandboxPortResponse429Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r HideSandboxPortResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HideSandboxPortResponse) GetJSON401() *N401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r HideSandboxPortResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HideSandboxPortResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HideSandboxPortResponse) GetJSON409() *N409Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HideSandboxPortResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HideSandboxPortResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r HideSandboxPortResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r HideSandboxPortResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HideSandboxPortResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HideSandboxPortResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HideSandboxPortResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// RetrieveSandboxPortResponse429Headers the declared response headers of an HTTP 429 response for RetrieveSandboxPort
+type RetrieveSandboxPortResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
+type RetrieveSandboxPortResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Port int `json:"port"`
+
+		// Protocol The transport protocol. Only TCP is supported.
+		Protocol RetrieveSandboxPort200JSONResponseBodyProtocol `json:"protocol"`
+
+		// Url The HTTPS URL for the exposed port.
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *RetrieveSandboxPortResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RetrieveSandboxPortResponse) GetJSON200() *struct {
+	Port int `json:"port"`
+
+	// Protocol The transport protocol. Only TCP is supported.
+	Protocol RetrieveSandboxPort200JSONResponseBodyProtocol `json:"protocol"`
+
+	// Url The HTTPS URL for the exposed port.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RetrieveSandboxPortResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RetrieveSandboxPortResponse) GetJSON401() *N401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveSandboxPortResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RetrieveSandboxPortResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r RetrieveSandboxPortResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RetrieveSandboxPortResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RetrieveSandboxPortResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RetrieveSandboxPortResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RetrieveSandboxPortResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RetrieveSandboxPortResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ExposeSandboxPortResponse429Headers the declared response headers of an HTTP 429 response for ExposeSandboxPort
+type ExposeSandboxPortResponse429Headers struct {
+	RateLimitLimit     *int
+	RateLimitRemaining *int
+	RateLimitReset     *int
+	RetryAfter         *int
+}
+
+type ExposeSandboxPortResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Port int `json:"port"`
+
+		// Protocol The transport protocol. Only TCP is supported.
+		Protocol ExposeSandboxPort200JSONResponseBodyProtocol `json:"protocol"`
+
+		// Url The HTTPS URL for the exposed port.
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ExposeSandboxPort409JSONResponseBody
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *N429RateLimit
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *N500InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *ExposeSandboxPortResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON200() *struct {
+	Port int `json:"port"`
+
+	// Protocol The transport protocol. Only TCP is supported.
+	Protocol ExposeSandboxPort200JSONResponseBodyProtocol `json:"protocol"`
+
+	// Url The HTTPS URL for the exposed port.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON401() *N401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON409() *ExposeSandboxPort409JSONResponseBody {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON429() *N429RateLimit {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON500() *N500InternalServerError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ExposeSandboxPortResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ExposeSandboxPortResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExposeSandboxPortResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExposeSandboxPortResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExposeSandboxPortResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ConnectSandboxRunResponse429Headers the declared response headers of an HTTP 429 response for ConnectSandboxRun
 type ConnectSandboxRunResponse429Headers struct {
 	RateLimitLimit     *int
@@ -76636,6 +78889,8 @@ type ListServicesResponse struct {
 	JSON200 *ServiceList
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON406 the response for an HTTP 406 `application/json` response
 	JSON406 *N406NotAcceptable
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -76656,6 +78911,11 @@ func (r ListServicesResponse) GetJSON200() *ServiceList {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListServicesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListServicesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
@@ -76726,6 +78986,8 @@ type CreateServiceResponse struct {
 	JSON401 *N401Unauthorized
 	// JSON402 the response for an HTTP 402 `application/json` response
 	JSON402 *N402PaymentRequired
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON406 the response for an HTTP 406 `application/json` response
@@ -76760,6 +79022,11 @@ func (r CreateServiceResponse) GetJSON401() *N401Unauthorized {
 // GetJSON402 returns the response for an HTTP 402 `application/json` response
 func (r CreateServiceResponse) GetJSON402() *N402PaymentRequired {
 	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateServiceResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -77429,6 +79696,8 @@ type PurgeCacheResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON406 the response for an HTTP 406 `application/json` response
@@ -77455,6 +79724,11 @@ func (r PurgeCacheResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r PurgeCacheResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PurgeCacheResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -78215,6 +80489,8 @@ type CreateDeployResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON406 the response for an HTTP 406 `application/json` response
@@ -78246,6 +80522,11 @@ func (r CreateDeployResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateDeployResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateDeployResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -79167,14 +81448,14 @@ type ListHeadersResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]HeaderWithCursor
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79192,6 +81473,11 @@ func (r ListHeadersResponse) GetJSON200() *[]HeaderWithCursor {
 	return r.JSON200
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListHeadersResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListHeadersResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
@@ -79205,11 +81491,6 @@ func (r ListHeadersResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r ListHeadersResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r ListHeadersResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -79273,17 +81554,15 @@ type AddHeadersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *struct {
-		Headers *Header `json:"headers,omitempty"`
-	}
+	JSON201 *Header
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79297,10 +81576,13 @@ type AddHeadersResponse struct {
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r AddHeadersResponse) GetJSON201() *struct {
-	Headers *Header `json:"headers,omitempty"`
-} {
+func (r AddHeadersResponse) GetJSON201() *Header {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AddHeadersResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -79316,11 +81598,6 @@ func (r AddHeadersResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r AddHeadersResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r AddHeadersResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -79393,8 +81670,6 @@ type UpdateHeadersResponse struct {
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79430,11 +81705,6 @@ func (r UpdateHeadersResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r UpdateHeadersResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r UpdateHeadersResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -79497,14 +81767,14 @@ type DeleteHeaderResponse429Headers struct {
 type DeleteHeaderResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79515,6 +81785,11 @@ type DeleteHeaderResponse struct {
 	JSON503 *N503ServiceUnavailable
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *DeleteHeaderResponse429Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteHeaderResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -79530,11 +81805,6 @@ func (r DeleteHeaderResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DeleteHeaderResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r DeleteHeaderResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -79599,8 +81869,12 @@ type ListInstancesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]ServiceInstance
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79618,9 +81892,19 @@ func (r ListInstancesResponse) GetJSON200() *[]ServiceInstance {
 	return r.JSON200
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListInstancesResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListInstancesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListInstancesResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -79689,6 +81973,8 @@ type ListJobResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79714,6 +82000,11 @@ func (r ListJobResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListJobResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListJobResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -79804,6 +82095,8 @@ type PostJobResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79851,6 +82144,11 @@ func (r PostJobResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r PostJobResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostJobResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -79941,6 +82239,8 @@ type RetrieveJobResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -79988,6 +82288,11 @@ func (r RetrieveJobResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveJobResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveJobResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -80078,6 +82383,8 @@ type CancelJobResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -80125,6 +82432,11 @@ func (r CancelJobResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CancelJobResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CancelJobResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -80287,8 +82599,8 @@ type PreviewServiceResponse429Headers struct {
 type PreviewServiceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ServiceAndDeploy
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ServiceAndDeploy
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -80307,9 +82619,9 @@ type PreviewServiceResponse struct {
 	Headers429 *PreviewServiceResponse429Headers
 }
 
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PreviewServiceResponse) GetJSON200() *ServiceAndDeploy {
-	return r.JSON200
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PreviewServiceResponse) GetJSON201() *ServiceAndDeploy {
+	return r.JSON201
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
@@ -80703,14 +83015,14 @@ type ListRoutesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]RouteWithCursor
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -80728,6 +83040,11 @@ func (r ListRoutesResponse) GetJSON200() *[]RouteWithCursor {
 	return r.JSON200
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListRoutesResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListRoutesResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
@@ -80741,11 +83058,6 @@ func (r ListRoutesResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r ListRoutesResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r ListRoutesResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -80818,8 +83130,6 @@ type AddRouteResponse struct {
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -80855,11 +83165,6 @@ func (r AddRouteResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r AddRouteResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r AddRouteResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -80932,8 +83237,6 @@ type PutRoutesResponse struct {
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -80969,11 +83272,6 @@ func (r PutRoutesResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r PutRoutesResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r PutRoutesResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -81036,14 +83334,14 @@ type DeleteRouteResponse429Headers struct {
 type DeleteRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -81054,6 +83352,11 @@ type DeleteRouteResponse struct {
 	JSON503 *N503ServiceUnavailable
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *DeleteRouteResponse429Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteRouteResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -81069,11 +83372,6 @@ func (r DeleteRouteResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r DeleteRouteResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r DeleteRouteResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -81137,17 +83435,15 @@ type PatchRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Headers *Route `json:"headers,omitempty"`
-	}
+	JSON200 *Route
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
-	// JSON406 the response for an HTTP 406 `application/json` response
-	JSON406 *N406NotAcceptable
 	// JSON410 the response for an HTTP 410 `application/json` response
 	JSON410 *N410Gone
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -81161,10 +83457,13 @@ type PatchRouteResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PatchRouteResponse) GetJSON200() *struct {
-	Headers *Route `json:"headers,omitempty"`
-} {
+func (r PatchRouteResponse) GetJSON200() *Route {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PatchRouteResponse) GetJSON400() *N400BadRequest {
+	return r.JSON400
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
@@ -81180,11 +83479,6 @@ func (r PatchRouteResponse) GetJSON403() *N403Forbidden {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r PatchRouteResponse) GetJSON404() *N404NotFound {
 	return r.JSON404
-}
-
-// GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r PatchRouteResponse) GetJSON406() *N406NotAcceptable {
-	return r.JSON406
 }
 
 // GetJSON410 returns the response for an HTTP 410 `application/json` response
@@ -81782,8 +84076,8 @@ type AddOrUpdateSecretFileResponse429Headers struct {
 type AddOrUpdateSecretFileResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *SecretFile
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecretFile
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -81806,9 +84100,9 @@ type AddOrUpdateSecretFileResponse struct {
 	Headers429 *AddOrUpdateSecretFileResponse429Headers
 }
 
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r AddOrUpdateSecretFileResponse) GetJSON201() *SecretFile {
-	return r.JSON201
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddOrUpdateSecretFileResponse) GetJSON200() *SecretFile {
+	return r.JSON200
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
@@ -82107,21 +84401,32 @@ type CreateTaskResponse struct {
 	JSON202 *struct {
 		Attempts []struct {
 			// Attempt The 0-indexed attempt number.
-			Attempt     int                                         `json:"attempt"`
-			CompletedAt *time.Time                                  `json:"completedAt,omitempty"`
-			EnqueuedAt  *time.Time                                  `json:"enqueuedAt,omitempty"`
-			StartedAt   time.Time                                   `json:"startedAt"`
-			Status      CreateTask202JSONResponseBodyAttemptsStatus `json:"status"`
+			Attempt     int        `json:"attempt"`
+			CompletedAt *time.Time `json:"completedAt,omitempty"`
+			EnqueuedAt  *time.Time `json:"enqueuedAt,omitempty"`
+
+			// Error Error message if the task attempt failed.
+			Error     *string                                     `json:"error,omitempty"`
+			Results   *[]interface{}                              `json:"results,omitempty"`
+			StartedAt time.Time                                   `json:"startedAt"`
+			Status    CreateTask202JSONResponseBodyAttemptsStatus `json:"status"`
 
 			// TaskRunId The ID of the task run this attempt belongs to.
 			TaskRunId *string `json:"taskRunId,omitempty"`
 		} `json:"attempts"`
 		CompletedAt *time.Time `json:"completedAt,omitempty"`
-		Id          string     `json:"id"`
+
+		// Error Error message if the task run failed.
+		Error *string `json:"error,omitempty"`
+		Id    string  `json:"id"`
+
+		// Input Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).
+		Input CreateTask202JSONResponseBody_Input `json:"input"`
 
 		// ParentTaskAttempt The 0-indexed attempt of the parent task run that spawned this task run. Omitted for root task runs and for task runs created before this field was introduced.
 		ParentTaskAttempt *int                                `json:"parentTaskAttempt,omitempty"`
 		ParentTaskRunId   string                              `json:"parentTaskRunId"`
+		Results           []interface{}                       `json:"results"`
 		Retries           int                                 `json:"retries"`
 		RootTaskRunId     string                              `json:"rootTaskRunId"`
 		StartedAt         *time.Time                          `json:"startedAt,omitempty"`
@@ -82150,21 +84455,32 @@ type CreateTaskResponse struct {
 func (r CreateTaskResponse) GetJSON202() *struct {
 	Attempts []struct {
 		// Attempt The 0-indexed attempt number.
-		Attempt     int                                         `json:"attempt"`
-		CompletedAt *time.Time                                  `json:"completedAt,omitempty"`
-		EnqueuedAt  *time.Time                                  `json:"enqueuedAt,omitempty"`
-		StartedAt   time.Time                                   `json:"startedAt"`
-		Status      CreateTask202JSONResponseBodyAttemptsStatus `json:"status"`
+		Attempt     int        `json:"attempt"`
+		CompletedAt *time.Time `json:"completedAt,omitempty"`
+		EnqueuedAt  *time.Time `json:"enqueuedAt,omitempty"`
+
+		// Error Error message if the task attempt failed.
+		Error     *string                                     `json:"error,omitempty"`
+		Results   *[]interface{}                              `json:"results,omitempty"`
+		StartedAt time.Time                                   `json:"startedAt"`
+		Status    CreateTask202JSONResponseBodyAttemptsStatus `json:"status"`
 
 		// TaskRunId The ID of the task run this attempt belongs to.
 		TaskRunId *string `json:"taskRunId,omitempty"`
 	} `json:"attempts"`
 	CompletedAt *time.Time `json:"completedAt,omitempty"`
-	Id          string     `json:"id"`
+
+	// Error Error message if the task run failed.
+	Error *string `json:"error,omitempty"`
+	Id    string  `json:"id"`
+
+	// Input Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).
+	Input CreateTask202JSONResponseBody_Input `json:"input"`
 
 	// ParentTaskAttempt The 0-indexed attempt of the parent task run that spawned this task run. Omitted for root task runs and for task runs created before this field was introduced.
 	ParentTaskAttempt *int                                `json:"parentTaskAttempt,omitempty"`
 	ParentTaskRunId   string                              `json:"parentTaskRunId"`
+	Results           []interface{}                       `json:"results"`
 	Retries           int                                 `json:"retries"`
 	RootTaskRunId     string                              `json:"rootTaskRunId"`
 	StartedAt         *time.Time                          `json:"startedAt,omitempty"`
@@ -82902,6 +85218,8 @@ type ListWebhooksResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -82927,6 +85245,11 @@ func (r ListWebhooksResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListWebhooksResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWebhooksResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -83006,6 +85329,8 @@ type CreateWebhookResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -83042,6 +85367,11 @@ func (r CreateWebhookResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateWebhookResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateWebhookResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -83106,6 +85436,8 @@ type DeleteWebhookResponse struct {
 	HTTPResponse *http.Response
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -83121,6 +85453,11 @@ type DeleteWebhookResponse struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DeleteWebhookResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteWebhookResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -83198,6 +85535,8 @@ type RetrieveWebhookResponse struct {
 	}
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -83229,6 +85568,11 @@ func (r RetrieveWebhookResponse) GetJSON200() *struct {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r RetrieveWebhookResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetrieveWebhookResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -83308,6 +85652,8 @@ type UpdateWebhookResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -83344,6 +85690,11 @@ func (r UpdateWebhookResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UpdateWebhookResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWebhookResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -83412,6 +85763,8 @@ type ListWebhookEventsResponse struct {
 	JSON400 *N400BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *N401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *N403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -83437,6 +85790,11 @@ func (r ListWebhookEventsResponse) GetJSON400() *N400BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListWebhookEventsResponse) GetJSON401() *N401Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWebhookEventsResponse) GetJSON403() *N403Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -84739,8 +87097,9 @@ func (c *ClientWithResponses) ListBuildsInBuildSourceWithResponse(ctx context.Co
 
 // TriggerBuildSourceBuildWithBodyWithResponse Trigger a build
 //
-// Start a new build of the build source at the current HEAD of its
-// branch, even if an up-to-date build already exists.
+// Start a new build of the build source, even if an up-to-date build
+// already exists. Builds at the current HEAD of the build source's branch
+// unless `commitId` is specified.
 //
 // By default, all services linked to the build source with autodeploy enabled
 // will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -84765,8 +87124,9 @@ func (c *ClientWithResponses) TriggerBuildSourceBuildWithBodyWithResponse(ctx co
 
 // TriggerBuildSourceBuildWithResponse Trigger a build
 //
-// Start a new build of the build source at the current HEAD of its
-// branch, even if an up-to-date build already exists.
+// Start a new build of the build source, even if an up-to-date build
+// already exists. Builds at the current HEAD of the build source's branch
+// unless `commitId` is specified.
 //
 // By default, all services linked to the build source with autodeploy enabled
 // will be deployed. Use `deploy.serviceScope` to override this and choose specific
@@ -85746,6 +88106,8 @@ func (c *ClientWithResponses) CreateEnvironmentWithResponse(ctx context.Context,
 // Delete the environment with the provided ID.
 //
 // Requires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response.
+//
+// A project's last environment can't be deleted: deletion fails with a `409` response. Delete the project instead.
 //
 // To delete a non-empty environment, do one of the following:
 // - First move or delete all contained services and other resources.
@@ -88016,7 +90378,7 @@ func (c *ClientWithResponses) ListSandboxGroupsWithResponse(ctx context.Context,
 
 // CreateSandboxGroupWithBodyWithResponse Create sandbox group
 //
-// Create a sandbox group. The first group in a workspace becomes its default.
+// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -88031,7 +90393,7 @@ func (c *ClientWithResponses) CreateSandboxGroupWithBodyWithResponse(ctx context
 
 // CreateSandboxGroupWithResponse Create sandbox group
 //
-// Create a sandbox group. The first group in a workspace becomes its default.
+// Create a sandbox group. The first group created outside an environment becomes the workspace's default.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -88515,6 +90877,66 @@ func (c *ClientWithResponses) ConnectSandboxFilesWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseConnectSandboxFilesResponse(rsp)
+}
+
+// ListSandboxPortsWithResponse List exposed sandbox ports
+//
+// List configured public ports and their HTTPS URLs. Returns an empty array if no ports are exposed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /sandboxes/{sandboxId}/ports (the `ListSandboxPorts` operationId).
+func (c *ClientWithResponses) ListSandboxPortsWithResponse(ctx context.Context, sandboxId string, params *ListSandboxPortsParams, reqEditors ...RequestEditorFn) (*ListSandboxPortsResponse, error) {
+	rsp, err := c.ListSandboxPorts(ctx, sandboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSandboxPortsResponse(rsp)
+}
+
+// HideSandboxPortWithResponse Hide a sandbox port
+//
+// Hide a configured port without waking a suspended sandbox. Ports are hidden by default. Works in any status but errored. Succeeds if the port is already closed. While the sandbox has a running VM, returns only after routing to the port is revoked and its open connections, including WebSockets and streaming responses, are disconnected. If that can't be confirmed, the port stays closed and the request fails with a 503; retrying confirms again.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /sandboxes/{sandboxId}/ports/{port} (the `HideSandboxPort` operationId).
+func (c *ClientWithResponses) HideSandboxPortWithResponse(ctx context.Context, sandboxId string, port int, params *HideSandboxPortParams, reqEditors ...RequestEditorFn) (*HideSandboxPortResponse, error) {
+	rsp, err := c.HideSandboxPort(ctx, sandboxId, port, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHideSandboxPortResponse(rsp)
+}
+
+// RetrieveSandboxPortWithResponse Retrieve an exposed sandbox port
+//
+// Return the configured HTTPS URL without changing exposure or checking application readiness.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /sandboxes/{sandboxId}/ports/{port} (the `RetrieveSandboxPort` operationId).
+func (c *ClientWithResponses) RetrieveSandboxPortWithResponse(ctx context.Context, sandboxId string, port int, params *RetrieveSandboxPortParams, reqEditors ...RequestEditorFn) (*RetrieveSandboxPortResponse, error) {
+	rsp, err := c.RetrieveSandboxPort(ctx, sandboxId, port, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetrieveSandboxPortResponse(rsp)
+}
+
+// ExposeSandboxPortWithResponse Expose a sandbox port
+//
+// Expose a port publicly. Works while the sandbox is creating, running, resuming, suspending or suspended; a sandbox without a running VM applies the port when it starts. Returns the same URL if already exposed. Changes propagate asynchronously. Render does not check application readiness.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /sandboxes/{sandboxId}/ports/{port} (the `ExposeSandboxPort` operationId).
+func (c *ClientWithResponses) ExposeSandboxPortWithResponse(ctx context.Context, sandboxId string, port int, params *ExposeSandboxPortParams, reqEditors ...RequestEditorFn) (*ExposeSandboxPortResponse, error) {
+	rsp, err := c.ExposeSandboxPort(ctx, sandboxId, port, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExposeSandboxPortResponse(rsp)
 }
 
 // ConnectSandboxRunWithResponse Create a connect token for a sandbox run
@@ -90979,6 +93401,13 @@ func ParseListBuildSourcesResponse(rsp *http.Response) (*ListBuildSourcesRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest N429RateLimit
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -91228,6 +93657,13 @@ func ParseDeleteBuildSourceResponse(rsp *http.Response) (*DeleteBuildSourceRespo
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest N429RateLimit
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -91364,6 +93800,13 @@ func ParseGetBuildSourceResponse(rsp *http.Response) (*GetBuildSourceResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -91767,6 +94210,11 @@ func ParseTriggerBuildSourceBuildResponse(rsp *http.Response) (*TriggerBuildSour
 				Ref                  *string `json:"ref,omitempty"`
 				RegistryCredentialId *string `json:"registryCredentialId,omitempty"`
 			} `json:"image,omitempty"`
+
+			// QueuedServices Services in `deploy.serviceScope` whose deploy waits in the service's queue behind a deploy in progress, because the workspace's overlapping deploy policy is Wait. The queued deploy starts when the one in progress ends.
+			QueuedServices []struct {
+				ServiceId string `json:"serviceId"`
+			} `json:"queuedServices"`
 
 			// SkippedServices Services in `deploy.serviceScope` that did not get a deploy, with the reason for each. The build still runs for the other services. For `autodeploy_only`, suspended services are not listed.
 			SkippedServices []struct {
@@ -93285,12 +95733,12 @@ func ParseAddOrUpdateBuildSourceSecretFileResponse(rsp *http.Response) (*AddOrUp
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SecretFile
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON201 = &dest
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest N400BadRequest
@@ -93577,6 +96025,13 @@ func ParseCancelCronJobRunResponse(rsp *http.Response) (*CancelCronJobRunRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -93671,6 +96126,13 @@ func ParseRunCronJobResponse(rsp *http.Response) (*RunCronJobResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
@@ -94963,12 +97425,12 @@ func ParseListSnapshotsResponse(rsp *http.Response) (*ListSnapshotsResponse, err
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []DiskSnapshot
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON201 = &dest
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest N400BadRequest
@@ -95220,7 +97682,7 @@ func ParseListEnvGroupsResponse(rsp *http.Response) (*ListEnvGroupsResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []EnvGroupMeta
+		var dest []EnvGroupWithCursor
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -95239,6 +97701,13 @@ func ParseListEnvGroupsResponse(rsp *http.Response) (*ListEnvGroupsResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -95342,6 +97811,13 @@ func ParseCreateEnvGroupResponse(rsp *http.Response) (*CreateEnvGroupResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95439,6 +97915,13 @@ func ParseDeleteEnvGroupResponse(rsp *http.Response) (*DeleteEnvGroupResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -95542,6 +98025,13 @@ func ParseRetrieveEnvGroupResponse(rsp *http.Response) (*RetrieveEnvGroupRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95644,6 +98134,13 @@ func ParseUpdateEnvGroupResponse(rsp *http.Response) (*UpdateEnvGroupResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95741,6 +98238,13 @@ func ParseDeleteEnvGroupEnvVarResponse(rsp *http.Response) (*DeleteEnvGroupEnvVa
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -95844,6 +98348,13 @@ func ParseRetrieveEnvGroupEnvVarResponse(rsp *http.Response) (*RetrieveEnvGroupE
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -95946,6 +98457,13 @@ func ParseUpdateEnvGroupEnvVarResponse(rsp *http.Response) (*UpdateEnvGroupEnvVa
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96043,6 +98561,13 @@ func ParseDeleteEnvGroupSecretFileResponse(rsp *http.Response) (*DeleteEnvGroupS
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -96146,6 +98671,13 @@ func ParseRetrieveEnvGroupSecretFileResponse(rsp *http.Response) (*RetrieveEnvGr
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96248,6 +98780,13 @@ func ParseUpdateEnvGroupSecretFileResponse(rsp *http.Response) (*UpdateEnvGroupS
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96329,8 +98868,12 @@ func ParseUnlinkServiceFromEnvGroupResponse(rsp *http.Response) (*UnlinkServiceF
 	}
 
 	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EnvGroup
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest N400BadRequest
@@ -96345,6 +98888,13 @@ func ParseUnlinkServiceFromEnvGroupResponse(rsp *http.Response) (*UnlinkServiceF
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -96448,6 +98998,13 @@ func ParseLinkServiceToEnvGroupResponse(rsp *http.Response) (*LinkServiceToEnvGr
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96549,6 +99106,13 @@ func ParseListEnvironmentsResponse(rsp *http.Response) (*ListEnvironmentsRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -96652,6 +99216,13 @@ func ParseCreateEnvironmentResponse(rsp *http.Response) (*CreateEnvironmentRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -96750,12 +99321,26 @@ func ParseDeleteEnvironmentResponse(rsp *http.Response) (*DeleteEnvironmentRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest N409Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest N429RateLimit
@@ -96851,6 +99436,13 @@ func ParseRetrieveEnvironmentResponse(rsp *http.Response) (*RetrieveEnvironmentR
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -96954,6 +99546,13 @@ func ParseUpdateEnvironmentResponse(rsp *http.Response) (*UpdateEnvironmentRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -97051,6 +99650,13 @@ func ParseRemoveResourcesFromEnvironmentResponse(rsp *http.Response) (*RemoveRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -97154,12 +99760,26 @@ func ParseAddResourcesToEnvironmentResponse(rsp *http.Response) (*AddResourcesTo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest N429RateLimit
@@ -97995,7 +100615,7 @@ func ParseListFlowRunStepsResponse(rsp *http.Response) (*ListFlowRunStepsRespons
 				ChildTaskRunId *string    `json:"childTaskRunId,omitempty"`
 				CompletedAt    *time.Time `json:"completedAt,omitempty"`
 
-				// Name For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps.
+				// Name The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps.
 				Name *string `json:"name,omitempty"`
 
 				// Seq The step's position in the flow run. Steps are numbered densely in the order the flow started them.
@@ -98008,7 +100628,7 @@ func ParseListFlowRunStepsResponse(rsp *http.Response) (*ListFlowRunStepsRespons
 				// StepKey The SDK's key for the step.
 				StepKey string `json:"stepKey"`
 
-				// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.
+				// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.
 				Type ListFlowRunSteps200JSONResponseBodyStepsType `json:"type"`
 
 				// WakeAt For sleep steps, when the sleep ends.
@@ -98143,7 +100763,7 @@ func ParseGetFlowRunStepResponse(rsp *http.Response) (*GetFlowRunStepResponse, e
 			// Input The step's input. For detached steps, the input of the child task run.
 			Input interface{} `json:"input,omitempty"`
 
-			// Name For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps.
+			// Name The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps.
 			Name *string `json:"name,omitempty"`
 
 			// Result The step's result. Present only when the step succeeded; null when the step returned no value.
@@ -98159,7 +100779,7 @@ func ParseGetFlowRunStepResponse(rsp *http.Response) (*GetFlowRunStepResponse, e
 			// StepKey The SDK's key for the step.
 			StepKey string `json:"stepKey"`
 
-			// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.
+			// Type The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.
 			Type GetFlowRunStep200JSONResponseBodyType `json:"type"`
 
 			// WakeAt For sleep steps, when the sleep ends.
@@ -98628,6 +101248,13 @@ func ParseListKeyValueResponse(rsp *http.Response) (*ListKeyValueResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -98737,6 +101364,13 @@ func ParseCreateKeyValueResponse(rsp *http.Response) (*CreateKeyValueResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -98834,6 +101468,13 @@ func ParseDeleteKeyValueResponse(rsp *http.Response) (*DeleteKeyValueResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -98937,6 +101578,13 @@ func ParseRetrieveKeyValueResponse(rsp *http.Response) (*RetrieveKeyValueRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -99038,6 +101686,13 @@ func ParseUpdateKeyValueResponse(rsp *http.Response) (*UpdateKeyValueResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -99147,6 +101802,13 @@ func ParseRetrieveKeyValueConnectionInfoResponse(rsp *http.Response) (*RetrieveK
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -99606,6 +102268,13 @@ func ParseDeleteOwnerLogStreamResponse(rsp *http.Response) (*DeleteOwnerLogStrea
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -100100,6 +102769,13 @@ func ParseDeleteResourceLogStreamResponse(rsp *http.Response) (*DeleteResourceLo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -101142,8 +103818,22 @@ func ParseDeleteOwnerMetricsStreamResponse(rsp *http.Response) (*DeleteOwnerMetr
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case rsp.StatusCode == 404:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
@@ -101152,6 +103842,40 @@ func ParseDeleteOwnerMetricsStreamResponse(rsp *http.Response) (*DeleteOwnerMetr
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers DeleteOwnerMetricsStreamResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101197,6 +103921,13 @@ func ParseGetOwnerMetricsStreamResponse(rsp *http.Response) (*GetOwnerMetricsStr
 	case rsp.StatusCode == 404:
 		break // No content-type
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101204,6 +103935,40 @@ func ParseGetOwnerMetricsStreamResponse(rsp *http.Response) (*GetOwnerMetricsStr
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetOwnerMetricsStreamResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101246,6 +104011,20 @@ func ParseUpsertOwnerMetricsStreamResponse(rsp *http.Response) (*UpsertOwnerMetr
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101253,6 +104032,40 @@ func ParseUpsertOwnerMetricsStreamResponse(rsp *http.Response) (*UpsertOwnerMetr
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UpsertOwnerMetricsStreamResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101314,6 +104127,13 @@ func ParseGetActiveConnectionsResponse(rsp *http.Response) (*GetActiveConnection
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101321,6 +104141,40 @@ func ParseGetActiveConnectionsResponse(rsp *http.Response) (*GetActiveConnection
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetActiveConnectionsResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101382,6 +104236,13 @@ func ParseGetBandwidthResponse(rsp *http.Response) (*GetBandwidthResponse, error
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101389,6 +104250,40 @@ func ParseGetBandwidthResponse(rsp *http.Response) (*GetBandwidthResponse, error
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetBandwidthResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101409,23 +104304,27 @@ func ParseGetBandwidthSourcesResponse(rsp *http.Response) (*GetBandwidthSourcesR
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Data *[]struct {
-				Labels *struct {
-					// Resource Example: srv-abc123
-					Resource *string `json:"resource,omitempty"`
+		var dest []struct {
+			// Labels List of labels describing the time series
+			Labels []struct {
+				// Field Example: service
+				Field string `json:"field"`
 
-					// TrafficSource Example: http
-					TrafficSource *GetBandwidthSources200JSONResponseBodyDataLabelsTrafficSource `json:"trafficSource,omitempty"`
-				} `json:"labels,omitempty"`
-				Values *[]struct {
-					// Timestamp Example: 1709856000
-					Timestamp *int `json:"timestamp,omitempty"`
+				// Value Example: srv-xxxxx
+				Value string `json:"value"`
+			} `json:"labels"`
 
-					// Value Example: 100
-					Value *float32 `json:"value,omitempty"`
-				} `json:"values,omitempty"`
-			} `json:"data,omitempty"`
+			// Unit Example: GB
+			Unit string `json:"unit"`
+
+			// Values The values of the time series
+			Values []struct {
+				// Timestamp Example: 2021-06-17T08:15:30Z
+				Timestamp time.Time `json:"timestamp"`
+
+				// Value Example: 1
+				Value float32 `json:"value"`
+			} `json:"values"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -101446,6 +104345,13 @@ func ParseGetBandwidthSourcesResponse(rsp *http.Response) (*GetBandwidthSourcesR
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101453,6 +104359,40 @@ func ParseGetBandwidthSourcesResponse(rsp *http.Response) (*GetBandwidthSourcesR
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetBandwidthSourcesResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101514,6 +104454,13 @@ func ParseGetCpuResponse(rsp *http.Response) (*GetCpuResponse, error) {
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101521,6 +104468,40 @@ func ParseGetCpuResponse(rsp *http.Response) (*GetCpuResponse, error) {
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetCpuResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101582,6 +104563,13 @@ func ParseGetCpuLimitResponse(rsp *http.Response) (*GetCpuLimitResponse, error) 
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101589,6 +104577,40 @@ func ParseGetCpuLimitResponse(rsp *http.Response) (*GetCpuLimitResponse, error) 
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetCpuLimitResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101650,6 +104672,13 @@ func ParseGetCpuTargetResponse(rsp *http.Response) (*GetCpuTargetResponse, error
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101657,6 +104686,40 @@ func ParseGetCpuTargetResponse(rsp *http.Response) (*GetCpuTargetResponse, error
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetCpuTargetResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101718,6 +104781,13 @@ func ParseGetDiskCapacityResponse(rsp *http.Response) (*GetDiskCapacityResponse,
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101725,6 +104795,40 @@ func ParseGetDiskCapacityResponse(rsp *http.Response) (*GetDiskCapacityResponse,
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetDiskCapacityResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101786,6 +104890,13 @@ func ParseGetDiskUsageResponse(rsp *http.Response) (*GetDiskUsageResponse, error
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101793,6 +104904,40 @@ func ParseGetDiskUsageResponse(rsp *http.Response) (*GetDiskUsageResponse, error
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetDiskUsageResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101836,6 +104981,13 @@ func ParseListApplicationFilterValuesResponse(rsp *http.Response) (*ListApplicat
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101843,6 +104995,40 @@ func ParseListApplicationFilterValuesResponse(rsp *http.Response) (*ListApplicat
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers ListApplicationFilterValuesResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101886,6 +105072,13 @@ func ParseListHttpFilterValuesResponse(rsp *http.Response) (*ListHttpFilterValue
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101893,6 +105086,40 @@ func ParseListHttpFilterValuesResponse(rsp *http.Response) (*ListHttpFilterValue
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers ListHttpFilterValuesResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -101933,6 +105160,13 @@ func ParseListPathFilterValuesResponse(rsp *http.Response) (*ListPathFilterValue
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -101940,6 +105174,47 @@ func ParseListPathFilterValuesResponse(rsp *http.Response) (*ListPathFilterValue
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest N503ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers ListPathFilterValuesResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102001,6 +105276,13 @@ func ParseGetHttpLatencyResponse(rsp *http.Response) (*GetHttpLatencyResponse, e
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102008,6 +105290,40 @@ func ParseGetHttpLatencyResponse(rsp *http.Response) (*GetHttpLatencyResponse, e
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetHttpLatencyResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102069,6 +105385,13 @@ func ParseGetHttpRequestsResponse(rsp *http.Response) (*GetHttpRequestsResponse,
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102076,6 +105399,40 @@ func ParseGetHttpRequestsResponse(rsp *http.Response) (*GetHttpRequestsResponse,
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetHttpRequestsResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102137,6 +105494,13 @@ func ParseGetInstanceCountResponse(rsp *http.Response) (*GetInstanceCountRespons
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102144,6 +105508,40 @@ func ParseGetInstanceCountResponse(rsp *http.Response) (*GetInstanceCountRespons
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetInstanceCountResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102205,6 +105603,13 @@ func ParseGetMemoryResponse(rsp *http.Response) (*GetMemoryResponse, error) {
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102212,6 +105617,40 @@ func ParseGetMemoryResponse(rsp *http.Response) (*GetMemoryResponse, error) {
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetMemoryResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102273,6 +105712,13 @@ func ParseGetMemoryLimitResponse(rsp *http.Response) (*GetMemoryLimitResponse, e
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102280,6 +105726,40 @@ func ParseGetMemoryLimitResponse(rsp *http.Response) (*GetMemoryLimitResponse, e
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetMemoryLimitResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102341,6 +105821,13 @@ func ParseGetMemoryTargetResponse(rsp *http.Response) (*GetMemoryTargetResponse,
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102348,6 +105835,40 @@ func ParseGetMemoryTargetResponse(rsp *http.Response) (*GetMemoryTargetResponse,
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetMemoryTargetResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102402,6 +105923,13 @@ func ParseGetPostgresDatabaseSizeResponse(rsp *http.Response) (*GetPostgresDatab
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102409,6 +105937,40 @@ func ParseGetPostgresDatabaseSizeResponse(rsp *http.Response) (*GetPostgresDatab
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetPostgresDatabaseSizeResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102463,6 +106025,13 @@ func ParseGetPostgresLoadResponse(rsp *http.Response) (*GetPostgresLoadResponse,
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102470,6 +106039,40 @@ func ParseGetPostgresLoadResponse(rsp *http.Response) (*GetPostgresLoadResponse,
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetPostgresLoadResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102524,6 +106127,13 @@ func ParseGetPostgresReplicationSlotActiveResponse(rsp *http.Response) (*GetPost
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102531,6 +106141,40 @@ func ParseGetPostgresReplicationSlotActiveResponse(rsp *http.Response) (*GetPost
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetPostgresReplicationSlotActiveResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102585,6 +106229,13 @@ func ParseGetPostgresReplicationSlotLagResponse(rsp *http.Response) (*GetPostgre
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102592,6 +106243,40 @@ func ParseGetPostgresReplicationSlotLagResponse(rsp *http.Response) (*GetPostgre
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetPostgresReplicationSlotLagResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102646,6 +106331,13 @@ func ParseGetPostgresReplicationSlotRetainedWalResponse(rsp *http.Response) (*Ge
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102653,6 +106345,40 @@ func ParseGetPostgresReplicationSlotRetainedWalResponse(rsp *http.Response) (*Ge
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetPostgresReplicationSlotRetainedWalResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102707,6 +106433,13 @@ func ParseGetPostgresTransactionIdExhaustionResponse(rsp *http.Response) (*GetPo
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102714,6 +106447,40 @@ func ParseGetPostgresTransactionIdExhaustionResponse(rsp *http.Response) (*GetPo
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetPostgresTransactionIdExhaustionResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102768,6 +106535,13 @@ func ParseGetPostgresTransactionIdExhaustionLimitResponse(rsp *http.Response) (*
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102775,6 +106549,40 @@ func ParseGetPostgresTransactionIdExhaustionLimitResponse(rsp *http.Response) (*
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetPostgresTransactionIdExhaustionLimitResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102836,6 +106644,13 @@ func ParseGetReplicationLagResponse(rsp *http.Response) (*GetReplicationLagRespo
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102843,6 +106658,40 @@ func ParseGetReplicationLagResponse(rsp *http.Response) (*GetReplicationLagRespo
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetReplicationLagResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102897,6 +106746,13 @@ func ParseGetTaskRunsCompletedResponse(rsp *http.Response) (*GetTaskRunsComplete
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102904,6 +106760,40 @@ func ParseGetTaskRunsCompletedResponse(rsp *http.Response) (*GetTaskRunsComplete
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetTaskRunsCompletedResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102958,6 +106848,13 @@ func ParseGetTaskRunsQueuedResponse(rsp *http.Response) (*GetTaskRunsQueuedRespo
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest N500InternalServerError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -102965,6 +106862,40 @@ func ParseGetTaskRunsQueuedResponse(rsp *http.Response) (*GetTaskRunsQueuedRespo
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetTaskRunsQueuedResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -102997,6 +106928,13 @@ func ParseListNotificationOverridesResponse(rsp *http.Response) (*ListNotificati
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
@@ -103097,6 +107035,13 @@ func ParseRetrieveServiceNotificationOverridesResponse(rsp *http.Response) (*Ret
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103195,6 +107140,13 @@ func ParsePatchServiceNotificationOverridesResponse(rsp *http.Response) (*PatchS
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
@@ -103297,6 +107249,13 @@ func ParseRetrieveOwnerNotificationSettingsResponse(rsp *http.Response) (*Retrie
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -103397,6 +107356,13 @@ func ParsePatchOwnerNotificationSettingsResponse(rsp *http.Response) (*PatchOwne
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
@@ -103943,6 +107909,13 @@ func ParseRetrieveOwnerMembersResponse(rsp *http.Response) (*RetrieveOwnerMember
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104280,6 +108253,13 @@ func ParseListPostgresResponse(rsp *http.Response) (*ListPostgresResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104389,6 +108369,13 @@ func ParseCreatePostgresResponse(rsp *http.Response) (*CreatePostgresResponse, e
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104486,6 +108473,13 @@ func ParseDeletePostgresResponse(rsp *http.Response) (*DeletePostgresResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -104589,6 +108583,13 @@ func ParseRetrievePostgresResponse(rsp *http.Response) (*RetrievePostgresRespons
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104690,6 +108691,13 @@ func ParseUpdatePostgresResponse(rsp *http.Response) (*UpdatePostgresResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -104800,6 +108808,13 @@ func ParseRetrievePostgresConnectionInfoResponse(rsp *http.Response) (*RetrieveP
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104907,6 +108922,13 @@ func ParseListPostgresUsersResponse(rsp *http.Response) (*ListPostgresUsersRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -104988,7 +109010,7 @@ func ParseCreatePostgresUserResponse(rsp *http.Response) (*CreatePostgresUserRes
 	}
 
 	switch {
-	case rsp.StatusCode == 202:
+	case rsp.StatusCode == 201:
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
@@ -105107,7 +109129,7 @@ func ParseDeletePostgresUserResponse(rsp *http.Response) (*DeletePostgresUserRes
 	}
 
 	switch {
-	case rsp.StatusCode == 200:
+	case rsp.StatusCode == 204:
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
@@ -105123,6 +109145,13 @@ func ParseDeletePostgresUserResponse(rsp *http.Response) (*DeletePostgresUserRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -105231,6 +109260,13 @@ func ParseListPostgresExportResponse(rsp *http.Response) (*ListPostgresExportRes
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -105592,6 +109628,13 @@ func ParseListPostgresProcessesResponse(rsp *http.Response) (*ListPostgresProces
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105702,6 +109745,13 @@ func ParseListPostgresSizesResponse(rsp *http.Response) (*ListPostgresSizesRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -105810,6 +109860,13 @@ func ParseListPostgresTableScansResponse(rsp *http.Response) (*ListPostgresTable
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -105935,6 +109992,13 @@ func ParseListPostgresTopQueriesResponse(rsp *http.Response) (*ListPostgresTopQu
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106040,6 +110104,13 @@ func ParseRetrievePostgresRecoveryInfoResponse(rsp *http.Response) (*RetrievePos
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -106623,6 +110694,13 @@ func ParseListProjectsResponse(rsp *http.Response) (*ListProjectsResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106725,6 +110803,13 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106822,6 +110907,13 @@ func ParseDeleteProjectResponse(rsp *http.Response) (*DeleteProjectResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -106925,6 +111017,13 @@ func ParseRetrieveProjectResponse(rsp *http.Response) (*RetrieveProjectResponse,
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107027,6 +111126,13 @@ func ParseUpdateProjectResponse(rsp *http.Response) (*UpdateProjectResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107128,6 +111234,13 @@ func ParseListRedisResponse(rsp *http.Response) (*ListRedisResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -107238,6 +111351,13 @@ func ParseCreateRedisResponse(rsp *http.Response) (*CreateRedisResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107335,6 +111455,13 @@ func ParseDeleteRedisResponse(rsp *http.Response) (*DeleteRedisResponse, error) 
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -107438,6 +111565,13 @@ func ParseRetrieveRedisResponse(rsp *http.Response) (*RetrieveRedisResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -107539,6 +111673,13 @@ func ParseUpdateRedisResponse(rsp *http.Response) (*UpdateRedisResponse, error) 
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -107648,6 +111789,13 @@ func ParseRetrieveRedisConnectionInfoResponse(rsp *http.Response) (*RetrieveRedi
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -111233,6 +115381,17 @@ func ParseCreateSandboxResponse(rsp *http.Response) (*CreateSandboxResponse, err
 			// Example: 2026-04-01T18:30:00Z
 			CreatedAt time.Time `json:"createdAt"`
 
+			// ExposedPorts The exposed ports and their URLs, present when the workspace can use sandbox ingress.
+			ExposedPorts *[]struct {
+				Port int `json:"port"`
+
+				// Protocol The transport protocol. Only TCP is supported.
+				Protocol CreateSandbox201JSONResponseBodyExposedPortsProtocol `json:"protocol"`
+
+				// Url The HTTPS URL for the exposed port.
+				Url string `json:"url"`
+			} `json:"exposedPorts,omitempty"`
+
 			// Id The ID of the sandbox.
 			//
 			// Example: sbx-1cd4gcph1rs3idesc73a2b2mg
@@ -111411,6 +115570,17 @@ func ParseRetrieveSandboxResponse(rsp *http.Response) (*RetrieveSandboxResponse,
 			//
 			// Example: 2026-04-01T18:30:00Z
 			CreatedAt time.Time `json:"createdAt"`
+
+			// ExposedPorts The exposed ports and their URLs, present when the workspace can use sandbox ingress.
+			ExposedPorts *[]struct {
+				Port int `json:"port"`
+
+				// Protocol The transport protocol. Only TCP is supported.
+				Protocol RetrieveSandbox200JSONResponseBodyExposedPortsProtocol `json:"protocol"`
+
+				// Url The HTTPS URL for the exposed port.
+				Url string `json:"url"`
+			} `json:"exposedPorts,omitempty"`
 
 			// Id The ID of the sandbox.
 			//
@@ -112050,6 +116220,462 @@ func ParseConnectSandboxFilesResponse(rsp *http.Response) (*ConnectSandboxFilesR
 	return response, nil
 }
 
+// ParseListSandboxPortsResponse parses an HTTP response from a ListSandboxPortsWithResponse call
+func ParseListSandboxPortsResponse(rsp *http.Response) (*ListSandboxPortsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSandboxPortsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			Port int `json:"port"`
+
+			// Protocol The transport protocol. Only TCP is supported.
+			Protocol ListSandboxPorts200JSONResponseBodyProtocol `json:"protocol"`
+
+			// Url The HTTPS URL for the exposed port.
+			Url string `json:"url"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest N401Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers ListSandboxPortsResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseHideSandboxPortResponse parses an HTTP response from a HideSandboxPortWithResponse call
+func ParseHideSandboxPortResponse(rsp *http.Response) (*HideSandboxPortResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HideSandboxPortResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest N401Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest N409Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers HideSandboxPortResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseRetrieveSandboxPortResponse parses an HTTP response from a RetrieveSandboxPortWithResponse call
+func ParseRetrieveSandboxPortResponse(rsp *http.Response) (*RetrieveSandboxPortResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RetrieveSandboxPortResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Port int `json:"port"`
+
+			// Protocol The transport protocol. Only TCP is supported.
+			Protocol RetrieveSandboxPort200JSONResponseBodyProtocol `json:"protocol"`
+
+			// Url The HTTPS URL for the exposed port.
+			Url string `json:"url"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest N401Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers RetrieveSandboxPortResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseExposeSandboxPortResponse parses an HTTP response from a ExposeSandboxPortWithResponse call
+func ParseExposeSandboxPortResponse(rsp *http.Response) (*ExposeSandboxPortResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExposeSandboxPortResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Port int `json:"port"`
+
+			// Protocol The transport protocol. Only TCP is supported.
+			Protocol ExposeSandboxPort200JSONResponseBodyProtocol `json:"protocol"`
+
+			// Url The HTTPS URL for the exposed port.
+			Url string `json:"url"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest N401Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ExposeSandboxPort409JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest N429RateLimit
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest N500InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers ExposeSandboxPortResponse429Headers
+		if values := rsp.Header.Values("RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitReset = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseConnectSandboxRunResponse parses an HTTP response from a ConnectSandboxRunWithResponse call
 func ParseConnectSandboxRunResponse(rsp *http.Response) (*ConnectSandboxRunResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -112586,6 +117212,13 @@ func ParseListServicesResponse(rsp *http.Response) (*ListServicesResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
 		var dest N406NotAcceptable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -112694,6 +117327,13 @@ func ParseCreateServiceResponse(rsp *http.Response) (*CreateServiceResponse, err
 			return nil, err
 		}
 		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -113412,7 +118052,7 @@ func ParsePurgeCacheResponse(rsp *http.Response) (*PurgeCacheResponse, error) {
 	}
 
 	switch {
-	case rsp.StatusCode == 202:
+	case rsp.StatusCode == 200:
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
@@ -113428,6 +118068,13 @@ func ParsePurgeCacheResponse(rsp *http.Response) (*PurgeCacheResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -114291,6 +118938,13 @@ func ParseCreateDeployResponse(rsp *http.Response) (*CreateDeployResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -115318,6 +119972,13 @@ func ParseListHeadersResponse(rsp *http.Response) (*ListHeadersResponse, error) 
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -115338,13 +119999,6 @@ func ParseListHeadersResponse(rsp *http.Response) (*ListHeadersResponse, error) 
 			return nil, err
 		}
 		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
@@ -115428,13 +120082,18 @@ func ParseAddHeadersResponse(rsp *http.Response) (*AddHeadersResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest struct {
-			Headers *Header `json:"headers,omitempty"`
-		}
+		var dest Header
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
@@ -115456,13 +120115,6 @@ func ParseAddHeadersResponse(rsp *http.Response) (*AddHeadersResponse, error) {
 			return nil, err
 		}
 		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
@@ -115580,13 +120232,6 @@ func ParseUpdateHeadersResponse(rsp *http.Response) (*UpdateHeadersResponse, err
 		}
 		response.JSON404 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -115671,6 +120316,13 @@ func ParseDeleteHeaderResponse(rsp *http.Response) (*DeleteHeaderResponse, error
 	case rsp.StatusCode == 204:
 		break // No content-type
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -115691,13 +120343,6 @@ func ParseDeleteHeaderResponse(rsp *http.Response) (*DeleteHeaderResponse, error
 			return nil, err
 		}
 		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
@@ -115787,12 +120432,26 @@ func ParseListInstancesResponse(rsp *http.Response) (*ListInstancesResponse, err
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -115895,6 +120554,13 @@ func ParseListJobResponse(rsp *http.Response) (*ListJobResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -116020,6 +120686,13 @@ func ParsePostJobResponse(rsp *http.Response) (*PostJobResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -116144,6 +120817,13 @@ func ParseRetrieveJobResponse(rsp *http.Response) (*RetrieveJobResponse, error) 
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -116267,6 +120947,13 @@ func ParseCancelJobResponse(rsp *http.Response) (*CancelJobResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -116458,12 +121145,12 @@ func ParsePreviewServiceResponse(rsp *http.Response) (*PreviewServiceResponse, e
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest ServiceAndDeploy
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON200 = &dest
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest N400BadRequest
@@ -116921,6 +121608,13 @@ func ParseListRoutesResponse(rsp *http.Response) (*ListRoutesResponse, error) {
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -116941,13 +121635,6 @@ func ParseListRoutesResponse(rsp *http.Response) (*ListRoutesResponse, error) {
 			return nil, err
 		}
 		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
@@ -117065,13 +121752,6 @@ func ParseAddRouteResponse(rsp *http.Response) (*AddRouteResponse, error) {
 		}
 		response.JSON404 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -117188,13 +121868,6 @@ func ParsePutRoutesResponse(rsp *http.Response) (*PutRoutesResponse, error) {
 		}
 		response.JSON404 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -117279,6 +121952,13 @@ func ParseDeleteRouteResponse(rsp *http.Response) (*DeleteRouteResponse, error) 
 	case rsp.StatusCode == 204:
 		break // No content-type
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -117299,13 +121979,6 @@ func ParseDeleteRouteResponse(rsp *http.Response) (*DeleteRouteResponse, error) 
 			return nil, err
 		}
 		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
@@ -117389,13 +122062,18 @@ func ParsePatchRouteResponse(rsp *http.Response) (*PatchRouteResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Headers *Route `json:"headers,omitempty"`
-		}
+		var dest Route
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest N400BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest N401Unauthorized
@@ -117417,13 +122095,6 @@ func ParsePatchRouteResponse(rsp *http.Response) (*PatchRouteResponse, error) {
 			return nil, err
 		}
 		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
-		var dest N406NotAcceptable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON406 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
 		var dest N410Gone
@@ -118092,12 +122763,12 @@ func ParseAddOrUpdateSecretFileResponse(rsp *http.Response) (*AddOrUpdateSecretF
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SecretFile
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON201 = &dest
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest N400BadRequest
@@ -118447,21 +123118,32 @@ func ParseCreateTaskResponse(rsp *http.Response) (*CreateTaskResponse, error) {
 		var dest struct {
 			Attempts []struct {
 				// Attempt The 0-indexed attempt number.
-				Attempt     int                                         `json:"attempt"`
-				CompletedAt *time.Time                                  `json:"completedAt,omitempty"`
-				EnqueuedAt  *time.Time                                  `json:"enqueuedAt,omitempty"`
-				StartedAt   time.Time                                   `json:"startedAt"`
-				Status      CreateTask202JSONResponseBodyAttemptsStatus `json:"status"`
+				Attempt     int        `json:"attempt"`
+				CompletedAt *time.Time `json:"completedAt,omitempty"`
+				EnqueuedAt  *time.Time `json:"enqueuedAt,omitempty"`
+
+				// Error Error message if the task attempt failed.
+				Error     *string                                     `json:"error,omitempty"`
+				Results   *[]interface{}                              `json:"results,omitempty"`
+				StartedAt time.Time                                   `json:"startedAt"`
+				Status    CreateTask202JSONResponseBodyAttemptsStatus `json:"status"`
 
 				// TaskRunId The ID of the task run this attempt belongs to.
 				TaskRunId *string `json:"taskRunId,omitempty"`
 			} `json:"attempts"`
 			CompletedAt *time.Time `json:"completedAt,omitempty"`
-			Id          string     `json:"id"`
+
+			// Error Error message if the task run failed.
+			Error *string `json:"error,omitempty"`
+			Id    string  `json:"id"`
+
+			// Input Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).
+			Input CreateTask202JSONResponseBody_Input `json:"input"`
 
 			// ParentTaskAttempt The 0-indexed attempt of the parent task run that spawned this task run. Omitted for root task runs and for task runs created before this field was introduced.
 			ParentTaskAttempt *int                                `json:"parentTaskAttempt,omitempty"`
 			ParentTaskRunId   string                              `json:"parentTaskRunId"`
+			Results           []interface{}                       `json:"results"`
 			Retries           int                                 `json:"retries"`
 			RootTaskRunId     string                              `json:"rootTaskRunId"`
 			StartedAt         *time.Time                          `json:"startedAt,omitempty"`
@@ -119275,6 +123957,13 @@ func ParseListWebhooksResponse(rsp *http.Response) (*ListWebhooksResponse, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -119388,6 +124077,13 @@ func ParseCreateWebhookResponse(rsp *http.Response) (*CreateWebhookResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -119478,6 +124174,13 @@ func ParseDeleteWebhookResponse(rsp *http.Response) (*DeleteWebhookResponse, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -119584,6 +124287,13 @@ func ParseRetrieveWebhookResponse(rsp *http.Response) (*RetrieveWebhookResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
@@ -119698,6 +124408,13 @@ func ParseUpdateWebhookResponse(rsp *http.Response) (*UpdateWebhookResponse, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -119799,6 +124516,13 @@ func ParseListWebhookEventsResponse(rsp *http.Response) (*ListWebhookEventsRespo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest N403Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest N404NotFound
