@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.19.1, 2026-12-16
+
+- Updated the doc comments on `UpdateEnvironment`, `UpdateEnvironmentWithBody` and their `...WithResponse` variants. They now say that enabling environment protection or network isolation requires Pro or higher, and that requests failing this plan check return `403`.
+
 ## v0.19.0, 2026-12-15
 
 - Added sandbox port methods to `ClientInterface`: `ListSandboxPorts`, `RetrieveSandboxPort`, `ExposeSandboxPort` and `HideSandboxPort`, with matching `...WithResponse` methods on `ClientWithResponsesInterface`.
