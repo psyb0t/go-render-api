@@ -2282,13 +2282,16 @@ func (e SandboxSnapshotWithCursorSnapshotKind) Valid() bool {
 
 // Defines values for SandboxSnapshotWithCursorSnapshotPlan0.
 const (
-	SandboxSnapshotWithCursorSnapshotPlan0Pro              SandboxSnapshotWithCursorSnapshotPlan0 = "pro"
-	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan1c2g  SandboxSnapshotWithCursorSnapshotPlan0 = "1c-2g"
-	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan2c4g  SandboxSnapshotWithCursorSnapshotPlan0 = "2c-4g"
-	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan4c8g  SandboxSnapshotWithCursorSnapshotPlan0 = "4c-8g"
-	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan8c16g SandboxSnapshotWithCursorSnapshotPlan0 = "8c-16g"
-	SandboxSnapshotWithCursorSnapshotPlan0Standard         SandboxSnapshotWithCursorSnapshotPlan0 = "standard"
-	SandboxSnapshotWithCursorSnapshotPlan0Starter          SandboxSnapshotWithCursorSnapshotPlan0 = "starter"
+	SandboxSnapshotWithCursorSnapshotPlan0Pro                SandboxSnapshotWithCursorSnapshotPlan0 = "pro"
+	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan16c32g  SandboxSnapshotWithCursorSnapshotPlan0 = "16c-32g"
+	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan1c2g    SandboxSnapshotWithCursorSnapshotPlan0 = "1c-2g"
+	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan2c4g    SandboxSnapshotWithCursorSnapshotPlan0 = "2c-4g"
+	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan32c128g SandboxSnapshotWithCursorSnapshotPlan0 = "32c-128g"
+	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan32c64g  SandboxSnapshotWithCursorSnapshotPlan0 = "32c-64g"
+	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan4c8g    SandboxSnapshotWithCursorSnapshotPlan0 = "4c-8g"
+	SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan8c16g   SandboxSnapshotWithCursorSnapshotPlan0 = "8c-16g"
+	SandboxSnapshotWithCursorSnapshotPlan0Standard           SandboxSnapshotWithCursorSnapshotPlan0 = "standard"
+	SandboxSnapshotWithCursorSnapshotPlan0Starter            SandboxSnapshotWithCursorSnapshotPlan0 = "starter"
 )
 
 // Valid indicates whether the value is a known member of the SandboxSnapshotWithCursorSnapshotPlan0 enum.
@@ -2296,9 +2299,15 @@ func (e SandboxSnapshotWithCursorSnapshotPlan0) Valid() bool {
 	switch e {
 	case SandboxSnapshotWithCursorSnapshotPlan0Pro:
 		return true
+	case SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan16c32g:
+		return true
 	case SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan1c2g:
 		return true
 	case SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan2c4g:
+		return true
+	case SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan32c128g:
+		return true
+	case SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan32c64g:
 		return true
 	case SandboxSnapshotWithCursorSnapshotPlan0SandboxPlan4c8g:
 		return true
@@ -2393,13 +2402,16 @@ func (e SandboxWithCursorSandboxNetworkPolicyType) Valid() bool {
 
 // Defines values for SandboxWithCursorSandboxPlan0.
 const (
-	SandboxWithCursorSandboxPlan0Pro              SandboxWithCursorSandboxPlan0 = "pro"
-	SandboxWithCursorSandboxPlan0SandboxPlan1c2g  SandboxWithCursorSandboxPlan0 = "1c-2g"
-	SandboxWithCursorSandboxPlan0SandboxPlan2c4g  SandboxWithCursorSandboxPlan0 = "2c-4g"
-	SandboxWithCursorSandboxPlan0SandboxPlan4c8g  SandboxWithCursorSandboxPlan0 = "4c-8g"
-	SandboxWithCursorSandboxPlan0SandboxPlan8c16g SandboxWithCursorSandboxPlan0 = "8c-16g"
-	SandboxWithCursorSandboxPlan0Standard         SandboxWithCursorSandboxPlan0 = "standard"
-	SandboxWithCursorSandboxPlan0Starter          SandboxWithCursorSandboxPlan0 = "starter"
+	SandboxWithCursorSandboxPlan0Pro                SandboxWithCursorSandboxPlan0 = "pro"
+	SandboxWithCursorSandboxPlan0SandboxPlan16c32g  SandboxWithCursorSandboxPlan0 = "16c-32g"
+	SandboxWithCursorSandboxPlan0SandboxPlan1c2g    SandboxWithCursorSandboxPlan0 = "1c-2g"
+	SandboxWithCursorSandboxPlan0SandboxPlan2c4g    SandboxWithCursorSandboxPlan0 = "2c-4g"
+	SandboxWithCursorSandboxPlan0SandboxPlan32c128g SandboxWithCursorSandboxPlan0 = "32c-128g"
+	SandboxWithCursorSandboxPlan0SandboxPlan32c64g  SandboxWithCursorSandboxPlan0 = "32c-64g"
+	SandboxWithCursorSandboxPlan0SandboxPlan4c8g    SandboxWithCursorSandboxPlan0 = "4c-8g"
+	SandboxWithCursorSandboxPlan0SandboxPlan8c16g   SandboxWithCursorSandboxPlan0 = "8c-16g"
+	SandboxWithCursorSandboxPlan0Standard           SandboxWithCursorSandboxPlan0 = "standard"
+	SandboxWithCursorSandboxPlan0Starter            SandboxWithCursorSandboxPlan0 = "starter"
 )
 
 // Valid indicates whether the value is a known member of the SandboxWithCursorSandboxPlan0 enum.
@@ -2407,9 +2419,15 @@ func (e SandboxWithCursorSandboxPlan0) Valid() bool {
 	switch e {
 	case SandboxWithCursorSandboxPlan0Pro:
 		return true
+	case SandboxWithCursorSandboxPlan0SandboxPlan16c32g:
+		return true
 	case SandboxWithCursorSandboxPlan0SandboxPlan1c2g:
 		return true
 	case SandboxWithCursorSandboxPlan0SandboxPlan2c4g:
+		return true
+	case SandboxWithCursorSandboxPlan0SandboxPlan32c128g:
+		return true
+	case SandboxWithCursorSandboxPlan0SandboxPlan32c64g:
 		return true
 	case SandboxWithCursorSandboxPlan0SandboxPlan4c8g:
 		return true
@@ -6557,13 +6575,16 @@ func (e RetrieveSandboxSnapshot200JSONResponseBodyKind) Valid() bool {
 
 // Defines values for RetrieveSandboxSnapshot200JSONResponseBodyPlan0.
 const (
-	RetrieveSandboxSnapshot200JSONResponseBodyPlan0Pro              RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "pro"
-	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan1c2g  RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "1c-2g"
-	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan2c4g  RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "2c-4g"
-	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan4c8g  RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "4c-8g"
-	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan8c16g RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "8c-16g"
-	RetrieveSandboxSnapshot200JSONResponseBodyPlan0Standard         RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "standard"
-	RetrieveSandboxSnapshot200JSONResponseBodyPlan0Starter          RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "starter"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0Pro                RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "pro"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan16c32g  RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "16c-32g"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan1c2g    RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "1c-2g"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan2c4g    RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "2c-4g"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan32c128g RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "32c-128g"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan32c64g  RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "32c-64g"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan4c8g    RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "4c-8g"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan8c16g   RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "8c-16g"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0Standard           RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "standard"
+	RetrieveSandboxSnapshot200JSONResponseBodyPlan0Starter            RetrieveSandboxSnapshot200JSONResponseBodyPlan0 = "starter"
 )
 
 // Valid indicates whether the value is a known member of the RetrieveSandboxSnapshot200JSONResponseBodyPlan0 enum.
@@ -6571,9 +6592,15 @@ func (e RetrieveSandboxSnapshot200JSONResponseBodyPlan0) Valid() bool {
 	switch e {
 	case RetrieveSandboxSnapshot200JSONResponseBodyPlan0Pro:
 		return true
+	case RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan16c32g:
+		return true
 	case RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan1c2g:
 		return true
 	case RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan2c4g:
+		return true
+	case RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan32c128g:
+		return true
+	case RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan32c64g:
 		return true
 	case RetrieveSandboxSnapshot200JSONResponseBodyPlan0SandboxPlan4c8g:
 		return true
@@ -6716,13 +6743,16 @@ func (e CreateSandboxJSONBodyNetworkPolicyType) Valid() bool {
 
 // Defines values for CreateSandboxJSONBodyPlan0.
 const (
-	CreateSandboxJSONBodyPlan0Pro              CreateSandboxJSONBodyPlan0 = "pro"
-	CreateSandboxJSONBodyPlan0SandboxPlan1c2g  CreateSandboxJSONBodyPlan0 = "1c-2g"
-	CreateSandboxJSONBodyPlan0SandboxPlan2c4g  CreateSandboxJSONBodyPlan0 = "2c-4g"
-	CreateSandboxJSONBodyPlan0SandboxPlan4c8g  CreateSandboxJSONBodyPlan0 = "4c-8g"
-	CreateSandboxJSONBodyPlan0SandboxPlan8c16g CreateSandboxJSONBodyPlan0 = "8c-16g"
-	CreateSandboxJSONBodyPlan0Standard         CreateSandboxJSONBodyPlan0 = "standard"
-	CreateSandboxJSONBodyPlan0Starter          CreateSandboxJSONBodyPlan0 = "starter"
+	CreateSandboxJSONBodyPlan0Pro                CreateSandboxJSONBodyPlan0 = "pro"
+	CreateSandboxJSONBodyPlan0SandboxPlan16c32g  CreateSandboxJSONBodyPlan0 = "16c-32g"
+	CreateSandboxJSONBodyPlan0SandboxPlan1c2g    CreateSandboxJSONBodyPlan0 = "1c-2g"
+	CreateSandboxJSONBodyPlan0SandboxPlan2c4g    CreateSandboxJSONBodyPlan0 = "2c-4g"
+	CreateSandboxJSONBodyPlan0SandboxPlan32c128g CreateSandboxJSONBodyPlan0 = "32c-128g"
+	CreateSandboxJSONBodyPlan0SandboxPlan32c64g  CreateSandboxJSONBodyPlan0 = "32c-64g"
+	CreateSandboxJSONBodyPlan0SandboxPlan4c8g    CreateSandboxJSONBodyPlan0 = "4c-8g"
+	CreateSandboxJSONBodyPlan0SandboxPlan8c16g   CreateSandboxJSONBodyPlan0 = "8c-16g"
+	CreateSandboxJSONBodyPlan0Standard           CreateSandboxJSONBodyPlan0 = "standard"
+	CreateSandboxJSONBodyPlan0Starter            CreateSandboxJSONBodyPlan0 = "starter"
 )
 
 // Valid indicates whether the value is a known member of the CreateSandboxJSONBodyPlan0 enum.
@@ -6730,9 +6760,15 @@ func (e CreateSandboxJSONBodyPlan0) Valid() bool {
 	switch e {
 	case CreateSandboxJSONBodyPlan0Pro:
 		return true
+	case CreateSandboxJSONBodyPlan0SandboxPlan16c32g:
+		return true
 	case CreateSandboxJSONBodyPlan0SandboxPlan1c2g:
 		return true
 	case CreateSandboxJSONBodyPlan0SandboxPlan2c4g:
+		return true
+	case CreateSandboxJSONBodyPlan0SandboxPlan32c128g:
+		return true
+	case CreateSandboxJSONBodyPlan0SandboxPlan32c64g:
 		return true
 	case CreateSandboxJSONBodyPlan0SandboxPlan4c8g:
 		return true
@@ -6821,13 +6857,16 @@ func (e CreateSandbox201JSONResponseBodyNetworkPolicyType) Valid() bool {
 
 // Defines values for CreateSandbox201JSONResponseBodyPlan0.
 const (
-	CreateSandbox201JSONResponseBodyPlan0Pro              CreateSandbox201JSONResponseBodyPlan0 = "pro"
-	CreateSandbox201JSONResponseBodyPlan0SandboxPlan1c2g  CreateSandbox201JSONResponseBodyPlan0 = "1c-2g"
-	CreateSandbox201JSONResponseBodyPlan0SandboxPlan2c4g  CreateSandbox201JSONResponseBodyPlan0 = "2c-4g"
-	CreateSandbox201JSONResponseBodyPlan0SandboxPlan4c8g  CreateSandbox201JSONResponseBodyPlan0 = "4c-8g"
-	CreateSandbox201JSONResponseBodyPlan0SandboxPlan8c16g CreateSandbox201JSONResponseBodyPlan0 = "8c-16g"
-	CreateSandbox201JSONResponseBodyPlan0Standard         CreateSandbox201JSONResponseBodyPlan0 = "standard"
-	CreateSandbox201JSONResponseBodyPlan0Starter          CreateSandbox201JSONResponseBodyPlan0 = "starter"
+	CreateSandbox201JSONResponseBodyPlan0Pro                CreateSandbox201JSONResponseBodyPlan0 = "pro"
+	CreateSandbox201JSONResponseBodyPlan0SandboxPlan16c32g  CreateSandbox201JSONResponseBodyPlan0 = "16c-32g"
+	CreateSandbox201JSONResponseBodyPlan0SandboxPlan1c2g    CreateSandbox201JSONResponseBodyPlan0 = "1c-2g"
+	CreateSandbox201JSONResponseBodyPlan0SandboxPlan2c4g    CreateSandbox201JSONResponseBodyPlan0 = "2c-4g"
+	CreateSandbox201JSONResponseBodyPlan0SandboxPlan32c128g CreateSandbox201JSONResponseBodyPlan0 = "32c-128g"
+	CreateSandbox201JSONResponseBodyPlan0SandboxPlan32c64g  CreateSandbox201JSONResponseBodyPlan0 = "32c-64g"
+	CreateSandbox201JSONResponseBodyPlan0SandboxPlan4c8g    CreateSandbox201JSONResponseBodyPlan0 = "4c-8g"
+	CreateSandbox201JSONResponseBodyPlan0SandboxPlan8c16g   CreateSandbox201JSONResponseBodyPlan0 = "8c-16g"
+	CreateSandbox201JSONResponseBodyPlan0Standard           CreateSandbox201JSONResponseBodyPlan0 = "standard"
+	CreateSandbox201JSONResponseBodyPlan0Starter            CreateSandbox201JSONResponseBodyPlan0 = "starter"
 )
 
 // Valid indicates whether the value is a known member of the CreateSandbox201JSONResponseBodyPlan0 enum.
@@ -6835,9 +6874,15 @@ func (e CreateSandbox201JSONResponseBodyPlan0) Valid() bool {
 	switch e {
 	case CreateSandbox201JSONResponseBodyPlan0Pro:
 		return true
+	case CreateSandbox201JSONResponseBodyPlan0SandboxPlan16c32g:
+		return true
 	case CreateSandbox201JSONResponseBodyPlan0SandboxPlan1c2g:
 		return true
 	case CreateSandbox201JSONResponseBodyPlan0SandboxPlan2c4g:
+		return true
+	case CreateSandbox201JSONResponseBodyPlan0SandboxPlan32c128g:
+		return true
+	case CreateSandbox201JSONResponseBodyPlan0SandboxPlan32c64g:
 		return true
 	case CreateSandbox201JSONResponseBodyPlan0SandboxPlan4c8g:
 		return true
@@ -6959,13 +7004,16 @@ func (e RetrieveSandbox200JSONResponseBodyNetworkPolicyType) Valid() bool {
 
 // Defines values for RetrieveSandbox200JSONResponseBodyPlan0.
 const (
-	RetrieveSandbox200JSONResponseBodyPlan0Pro              RetrieveSandbox200JSONResponseBodyPlan0 = "pro"
-	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan1c2g  RetrieveSandbox200JSONResponseBodyPlan0 = "1c-2g"
-	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan2c4g  RetrieveSandbox200JSONResponseBodyPlan0 = "2c-4g"
-	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan4c8g  RetrieveSandbox200JSONResponseBodyPlan0 = "4c-8g"
-	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan8c16g RetrieveSandbox200JSONResponseBodyPlan0 = "8c-16g"
-	RetrieveSandbox200JSONResponseBodyPlan0Standard         RetrieveSandbox200JSONResponseBodyPlan0 = "standard"
-	RetrieveSandbox200JSONResponseBodyPlan0Starter          RetrieveSandbox200JSONResponseBodyPlan0 = "starter"
+	RetrieveSandbox200JSONResponseBodyPlan0Pro                RetrieveSandbox200JSONResponseBodyPlan0 = "pro"
+	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan16c32g  RetrieveSandbox200JSONResponseBodyPlan0 = "16c-32g"
+	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan1c2g    RetrieveSandbox200JSONResponseBodyPlan0 = "1c-2g"
+	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan2c4g    RetrieveSandbox200JSONResponseBodyPlan0 = "2c-4g"
+	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan32c128g RetrieveSandbox200JSONResponseBodyPlan0 = "32c-128g"
+	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan32c64g  RetrieveSandbox200JSONResponseBodyPlan0 = "32c-64g"
+	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan4c8g    RetrieveSandbox200JSONResponseBodyPlan0 = "4c-8g"
+	RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan8c16g   RetrieveSandbox200JSONResponseBodyPlan0 = "8c-16g"
+	RetrieveSandbox200JSONResponseBodyPlan0Standard           RetrieveSandbox200JSONResponseBodyPlan0 = "standard"
+	RetrieveSandbox200JSONResponseBodyPlan0Starter            RetrieveSandbox200JSONResponseBodyPlan0 = "starter"
 )
 
 // Valid indicates whether the value is a known member of the RetrieveSandbox200JSONResponseBodyPlan0 enum.
@@ -6973,9 +7021,15 @@ func (e RetrieveSandbox200JSONResponseBodyPlan0) Valid() bool {
 	switch e {
 	case RetrieveSandbox200JSONResponseBodyPlan0Pro:
 		return true
+	case RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan16c32g:
+		return true
 	case RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan1c2g:
 		return true
 	case RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan2c4g:
+		return true
+	case RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan32c128g:
+		return true
+	case RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan32c64g:
 		return true
 	case RetrieveSandbox200JSONResponseBodyPlan0SandboxPlan4c8g:
 		return true
@@ -7166,13 +7220,16 @@ func (e CreateSandboxSnapshot202JSONResponseBodyKind) Valid() bool {
 
 // Defines values for CreateSandboxSnapshot202JSONResponseBodyPlan0.
 const (
-	CreateSandboxSnapshot202JSONResponseBodyPlan0Pro              CreateSandboxSnapshot202JSONResponseBodyPlan0 = "pro"
-	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan1c2g  CreateSandboxSnapshot202JSONResponseBodyPlan0 = "1c-2g"
-	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan2c4g  CreateSandboxSnapshot202JSONResponseBodyPlan0 = "2c-4g"
-	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan4c8g  CreateSandboxSnapshot202JSONResponseBodyPlan0 = "4c-8g"
-	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan8c16g CreateSandboxSnapshot202JSONResponseBodyPlan0 = "8c-16g"
-	CreateSandboxSnapshot202JSONResponseBodyPlan0Standard         CreateSandboxSnapshot202JSONResponseBodyPlan0 = "standard"
-	CreateSandboxSnapshot202JSONResponseBodyPlan0Starter          CreateSandboxSnapshot202JSONResponseBodyPlan0 = "starter"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0Pro                CreateSandboxSnapshot202JSONResponseBodyPlan0 = "pro"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan16c32g  CreateSandboxSnapshot202JSONResponseBodyPlan0 = "16c-32g"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan1c2g    CreateSandboxSnapshot202JSONResponseBodyPlan0 = "1c-2g"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan2c4g    CreateSandboxSnapshot202JSONResponseBodyPlan0 = "2c-4g"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan32c128g CreateSandboxSnapshot202JSONResponseBodyPlan0 = "32c-128g"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan32c64g  CreateSandboxSnapshot202JSONResponseBodyPlan0 = "32c-64g"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan4c8g    CreateSandboxSnapshot202JSONResponseBodyPlan0 = "4c-8g"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan8c16g   CreateSandboxSnapshot202JSONResponseBodyPlan0 = "8c-16g"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0Standard           CreateSandboxSnapshot202JSONResponseBodyPlan0 = "standard"
+	CreateSandboxSnapshot202JSONResponseBodyPlan0Starter            CreateSandboxSnapshot202JSONResponseBodyPlan0 = "starter"
 )
 
 // Valid indicates whether the value is a known member of the CreateSandboxSnapshot202JSONResponseBodyPlan0 enum.
@@ -7180,9 +7237,15 @@ func (e CreateSandboxSnapshot202JSONResponseBodyPlan0) Valid() bool {
 	switch e {
 	case CreateSandboxSnapshot202JSONResponseBodyPlan0Pro:
 		return true
+	case CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan16c32g:
+		return true
 	case CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan1c2g:
 		return true
 	case CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan2c4g:
+		return true
+	case CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan32c128g:
+		return true
+	case CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan32c64g:
 		return true
 	case CreateSandboxSnapshot202JSONResponseBodyPlan0SandboxPlan4c8g:
 		return true
@@ -9946,6 +10009,7 @@ type Environment struct {
 
 // EnvironmentPATCHInput defines model for environmentPATCHInput.
 type EnvironmentPATCHInput struct {
+	// IpAllowList IP allow list for this environment. Available to Enterprise and Scale workspaces.
 	IpAllowList *[]CidrBlockAndDescription `json:"ipAllowList,omitempty"`
 	Name        *string                    `json:"name,omitempty"`
 
@@ -9958,6 +10022,7 @@ type EnvironmentPATCHInput struct {
 
 // EnvironmentPOSTInput defines model for environmentPOSTInput.
 type EnvironmentPOSTInput struct {
+	// IpAllowList IP allow list for this environment. Available to Enterprise and Scale workspaces.
 	IpAllowList *[]CidrBlockAndDescription `json:"ipAllowList,omitempty"`
 	Name        string                     `json:"name"`
 
@@ -10798,6 +10863,7 @@ type ProjectPATCHInput struct {
 
 // ProjectPOSTEnvironmentInput defines model for projectPOSTEnvironmentInput.
 type ProjectPOSTEnvironmentInput struct {
+	// IpAllowList IP allow list for this environment. Available to Enterprise and Scale workspaces.
 	IpAllowList *[]CidrBlockAndDescription `json:"ipAllowList,omitempty"`
 	Name        string                     `json:"name"`
 
@@ -15440,7 +15506,7 @@ type GetTaskRunsCompletedParams struct {
 	// ResolutionSeconds The resolution of the returned data
 	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
 
-	// Resource Task ID to query. When multiple task IDs are provided, they are ORed together
+	// Resource Workflow ID to query. When several workflow IDs are provided, their counts are summed. All of them must belong to one workspace and one region.
 	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
 
 	// State The state of task runs to filter to. When multiple state query params are provided, they are ORed together
@@ -15461,7 +15527,7 @@ type GetTaskRunsQueuedParams struct {
 	// ResolutionSeconds The resolution of the returned data
 	ResolutionSeconds *float32 `form:"resolutionSeconds,omitempty" json:"resolutionSeconds,omitempty"`
 
-	// Resource Task ID to query. When multiple task IDs are provided, they are ORed together
+	// Resource Workflow ID to query. When several workflow IDs are provided, their counts are summed. All of them must belong to one workspace and one region.
 	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
 }
 
@@ -24436,6 +24502,8 @@ type ClientInterface interface {
 	//
 	// Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
 	//
+	// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
+	//
 	// If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 	//
 	// Takes any type of body and a specified content type.
@@ -24446,6 +24514,8 @@ type ClientInterface interface {
 	// CreateSandboxBuild Create sandbox build
 	//
 	// Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
+	//
+	// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
 	//
 	// If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 	//
@@ -29863,6 +29933,8 @@ func (c *Client) ListSandboxBuilds(ctx context.Context, sandboxGroupId string, p
 //
 // Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
 //
+// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
+//
 // If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 //
 // Takes any type of body and a specified content type.
@@ -29883,6 +29955,8 @@ func (c *Client) CreateSandboxBuildWithBody(ctx context.Context, sandboxGroupId 
 // CreateSandboxBuild Create sandbox build
 //
 // Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
+//
+// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
 //
 // If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 //
@@ -52754,6 +52828,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
 	//
+	// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
+	//
 	// If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -52764,6 +52840,8 @@ type ClientWithResponsesInterface interface {
 	// CreateSandboxBuildWithResponse Create sandbox build
 	//
 	// Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
+	//
+	// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
 	//
 	// If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 	//
@@ -68291,6 +68369,8 @@ type GetTaskRunsCompletedResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400TaskRunMetricsBadRequest
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -68328,6 +68408,11 @@ func (r GetTaskRunsCompletedResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetTaskRunsCompletedResponse) GetJSON400() *N400TaskRunMetricsBadRequest {
 	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetTaskRunsCompletedResponse) GetJSON404() *N404NotFound {
+	return r.JSON404
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
@@ -68405,6 +68490,8 @@ type GetTaskRunsQueuedResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *N400TaskRunMetricsBadRequest
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *N404NotFound
 	// JSON429 the response for an HTTP 429 `application/json` response
 	JSON429 *N429RateLimit
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -68442,6 +68529,11 @@ func (r GetTaskRunsQueuedResponse) GetJSON200() *[]struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetTaskRunsQueuedResponse) GetJSON400() *N400TaskRunMetricsBadRequest {
 	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetTaskRunsQueuedResponse) GetJSON404() *N404NotFound {
+	return r.JSON404
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
@@ -90494,6 +90586,8 @@ func (c *ClientWithResponses) ListSandboxBuildsWithResponse(ctx context.Context,
 //
 // Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
 //
+// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
+//
 // If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -90510,6 +90604,8 @@ func (c *ClientWithResponses) CreateSandboxBuildWithBodyWithResponse(ctx context
 // CreateSandboxBuildWithResponse Create sandbox build
 //
 // Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.
+//
+// Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.
 //
 // If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.
 //
@@ -106770,6 +106866,13 @@ func ParseGetTaskRunsCompletedResponse(rsp *http.Response) (*GetTaskRunsComplete
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest N404NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest N429RateLimit
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -106871,6 +106974,13 @@ func ParseGetTaskRunsQueuedResponse(rsp *http.Response) (*GetTaskRunsQueuedRespo
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest N404NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest N429RateLimit

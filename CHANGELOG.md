@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.19.2, 2026-12-18
+
+- Added the sandbox plan values `16c32g`, `32c64g` and `32c128g`, as new `...Plan0SandboxPlan16c32g`, `...Plan0SandboxPlan32c64g` and `...Plan0SandboxPlan32c128g` constants for `CreateSandboxJSONBody`, `CreateSandbox201JSONResponseBody`, `RetrieveSandbox200JSONResponseBody`, `CreateSandboxSnapshot202JSONResponseBody`, `RetrieveSandboxSnapshot200JSONResponseBody`, `SandboxWithCursor` and `SandboxSnapshotWithCursor`.
+- Added `JSON404` and `GetJSON404` to `GetTaskRunsCompletedResponse` and `GetTaskRunsQueuedResponse`. The client now parses a `404` JSON body into `N404NotFound`.
+- Changed the doc comment on the task runs `Resource` query parameter. It now takes workflow IDs, which are summed and must share one workspace and region.
+- Added doc comments on the `IpAllowList` environment field (Enterprise and Scale workspaces) and a note on custom Debian and Ubuntu images that need `https://` apt sources under an `allow-list` network policy.
+
 ## v0.19.1, 2026-12-16
 
 - Updated the doc comments on `UpdateEnvironment`, `UpdateEnvironmentWithBody` and their `...WithResponse` variants. They now say that enabling environment protection or network isolation requires Pro or higher, and that requests failing this plan check return `403`.
