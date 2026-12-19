@@ -54994,7 +54994,7 @@ type ListBuildSourcesResponse struct {
 			// ProjectId ID of the project this build source is scoped to, if any.
 			ProjectId *string `json:"projectId,omitempty"`
 
-			// ServiceLinks Services currently linked to this build source.
+			// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 			ServiceLinks []struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`
@@ -55062,7 +55062,7 @@ func (r ListBuildSourcesResponse) GetJSON200() *[]struct {
 		// ProjectId ID of the project this build source is scoped to, if any.
 		ProjectId *string `json:"projectId,omitempty"`
 
-		// ServiceLinks Services currently linked to this build source.
+		// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 		ServiceLinks []struct {
 			Id   string `json:"id"`
 			Name string `json:"name"`
@@ -55183,7 +55183,7 @@ type CreateBuildSourceResponse struct {
 		// ProjectId ID of the project this build source is scoped to, if any.
 		ProjectId *string `json:"projectId,omitempty"`
 
-		// ServiceLinks Services currently linked to this build source.
+		// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 		ServiceLinks []struct {
 			Id   string `json:"id"`
 			Name string `json:"name"`
@@ -55250,7 +55250,7 @@ func (r CreateBuildSourceResponse) GetJSON201() *struct {
 	// ProjectId ID of the project this build source is scoped to, if any.
 	ProjectId *string `json:"projectId,omitempty"`
 
-	// ServiceLinks Services currently linked to this build source.
+	// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 	ServiceLinks []struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -55467,7 +55467,7 @@ type GetBuildSourceResponse struct {
 		// ProjectId ID of the project this build source is scoped to, if any.
 		ProjectId *string `json:"projectId,omitempty"`
 
-		// ServiceLinks Services currently linked to this build source.
+		// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 		ServiceLinks []struct {
 			Id   string `json:"id"`
 			Name string `json:"name"`
@@ -55534,7 +55534,7 @@ func (r GetBuildSourceResponse) GetJSON200() *struct {
 	// ProjectId ID of the project this build source is scoped to, if any.
 	ProjectId *string `json:"projectId,omitempty"`
 
-	// ServiceLinks Services currently linked to this build source.
+	// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 	ServiceLinks []struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -55658,7 +55658,7 @@ type UpdateBuildSourceResponse struct {
 		// ProjectId ID of the project this build source is scoped to, if any.
 		ProjectId *string `json:"projectId,omitempty"`
 
-		// ServiceLinks Services currently linked to this build source.
+		// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 		ServiceLinks []struct {
 			Id   string `json:"id"`
 			Name string `json:"name"`
@@ -55725,7 +55725,7 @@ func (r UpdateBuildSourceResponse) GetJSON200() *struct {
 	// ProjectId ID of the project this build source is scoped to, if any.
 	ProjectId *string `json:"projectId,omitempty"`
 
-	// ServiceLinks Services currently linked to this build source.
+	// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 	ServiceLinks []struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -93493,7 +93493,7 @@ func ParseListBuildSourcesResponse(rsp *http.Response) (*ListBuildSourcesRespons
 				// ProjectId ID of the project this build source is scoped to, if any.
 				ProjectId *string `json:"projectId,omitempty"`
 
-				// ServiceLinks Services currently linked to this build source.
+				// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 				ServiceLinks []struct {
 					Id   string `json:"id"`
 					Name string `json:"name"`
@@ -93639,7 +93639,7 @@ func ParseCreateBuildSourceResponse(rsp *http.Response) (*CreateBuildSourceRespo
 			// ProjectId ID of the project this build source is scoped to, if any.
 			ProjectId *string `json:"projectId,omitempty"`
 
-			// ServiceLinks Services currently linked to this build source.
+			// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 			ServiceLinks []struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`
@@ -93895,7 +93895,7 @@ func ParseGetBuildSourceResponse(rsp *http.Response) (*GetBuildSourceResponse, e
 			// ProjectId ID of the project this build source is scoped to, if any.
 			ProjectId *string `json:"projectId,omitempty"`
 
-			// ServiceLinks Services currently linked to this build source.
+			// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 			ServiceLinks []struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`
@@ -94046,7 +94046,7 @@ func ParseUpdateBuildSourceResponse(rsp *http.Response) (*UpdateBuildSourceRespo
 			// ProjectId ID of the project this build source is scoped to, if any.
 			ProjectId *string `json:"projectId,omitempty"`
 
-			// ServiceLinks Services currently linked to this build source.
+			// ServiceLinks Services currently linked to this build source, leaving out PR previews.
 			ServiceLinks []struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`

@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.19.3, 2026-12-19
+
+- Changed the doc comment on the `ServiceLinks` field of the build source responses. It now says the list leaves out PR previews. This covers `ListBuildSourcesResponse.JSON200`, `CreateBuildSourceResponse.JSON201`, `GetBuildSourceResponse.JSON200` and `UpdateBuildSourceResponse.JSON200`, and the matching `Parse...Response` functions. No types or signatures change.
+- Generated from spec version 1.0.0.
+
 ## v0.19.2, 2026-12-18
 
 - Added the sandbox plan values `16c32g`, `32c64g` and `32c128g`, as new `...Plan0SandboxPlan16c32g`, `...Plan0SandboxPlan32c64g` and `...Plan0SandboxPlan32c128g` constants for `CreateSandboxJSONBody`, `CreateSandbox201JSONResponseBody`, `RetrieveSandbox200JSONResponseBody`, `CreateSandboxSnapshot202JSONResponseBody`, `RetrieveSandboxSnapshot200JSONResponseBody`, `SandboxWithCursor` and `SandboxSnapshotWithCursor`.
