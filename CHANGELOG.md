@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.19.4, 2026-12-23
+
+- Changed the doc comment on `CreateSandboxGroupCredential` and `CreateSandboxGroupCredentialWithBody`. It no longer says the call requires an admin. This covers the methods on `Client`, `ClientWithResponses`, `ClientInterface` and `ClientWithResponsesInterface`, including the `...WithResponse` variants. No types or signatures change.
+- Generated from spec version 1.0.0.
+
 ## v0.19.3, 2026-12-19
 
 - Changed the doc comment on the `ServiceLinks` field of the build source responses. It now says the list leaves out PR previews. This covers `ListBuildSourcesResponse.JSON200`, `CreateBuildSourceResponse.JSON201`, `GetBuildSourceResponse.JSON200` and `UpdateBuildSourceResponse.JSON200`, and the matching `Parse...Response` functions. No types or signatures change.
